@@ -1,0 +1,164 @@
+{
+  "quotes": {
+    "running": [
+      "The first step is the hardest. You already took it.",
+      "Run even when it hurts. Stop when you finish.",
+      "Your feet know the way. Follow them.",
+      "It's not about speed. It's about consistency.",
+      "Every kilometer makes you different.",
+      "Pain is temporary. Pride lasts forever.",
+      "Go out. Run. Come back stronger.",
+      "You don't need a perfect pace. You need to move.",
+      "The road is waiting. You decide when.",
+      "Farther than yesterday. That's all.",
+      "Breathe. Move. Don't stop.",
+      "Running isn't easy. That's why it's worth it.",
+      "You're not running against anyone. You're running for yourself.",
+      "One kilometer today. Two tomorrow.",
+      "Fatigue is temporary. The distance is real.",
+      "No bad workout if you finished it.",
+      "Shoes on. Excuses out.",
+      "Your body can do more than you think.",
+      "Start slow. Finish strong.",
+      "The road doesn't judge. Run."
+    ],
+    "gym": [
+      "Iron in hands. Fire in mind.",
+      "You didn't come to rest. You came to grow.",
+      "Every rep counts. All of them.",
+      "Muscle doesn't grow on the couch.",
+      "Lift more than yesterday. Even one kilo.",
+      "The gym isn't punishment. It's your hour.",
+      "Sweat today. Strength tomorrow.",
+      "It's not vanity. It's discipline.",
+      "Your limit is farther than you feel.",
+      "The bar doesn't move itself. Move it.",
+      "Train like nobody's watching.",
+      "Slow progress is still progress.",
+      "Set one. The hardest one. Do it.",
+      "Don't count the days. Make the days count.",
+      "Your only rival is in the mirror.",
+      "Muscle soreness is evidence.",
+      "Walk in with purpose. Walk out with results.",
+      "One more workout. No excuses.",
+      "More weight, more reps, more you.",
+      "The body you want is built right here."
+    ],
+    "yoga": [
+      "Breathe. Everything else follows.",
+      "Flexibility starts in the mind.",
+      "One minute on the mat beats nothing.",
+      "You compete with no one. Not even yourself.",
+      "Calm isn't weakness. It's control.",
+      "Your body speaks. Practice teaches you to listen.",
+      "Every pose is a challenge. Accept it.",
+      "Present. Here. Now. Just that.",
+      "Balance is trained. Every day.",
+      "Slow isn't giving up. It's focusing.",
+      "Flow even when it's hard. Especially then.",
+      "The mat is yours. Use it without judgment.",
+      "Inhale strength. Exhale what you don't need.",
+      "You're not seeking perfection. You're seeking presence.",
+      "One day of yoga is one day won.",
+      "Consistency transforms body and mind.",
+      "Bend without breaking. That's real strength.",
+      "Start on the ground. Go wherever you want.",
+      "Silence is also training.",
+      "Yoga isn't a pose. It's an attitude."
+    ],
+    "cycling": [
+      "Pedal even when your lungs burn.",
+      "Hills build legs. Climb them.",
+      "On a bike, no excuses. Just kilometers.",
+      "Wheel by wheel. Kilometer by kilometer.",
+      "Headwind is free resistance.",
+      "Every climb has a descent. Earn it.",
+      "Don't stop on the hill. That's where you grow.",
+      "The bike doesn't lie. Neither should you.",
+      "Power from the legs. Energy from within.",
+      "One more kilometer is worth more than one less.",
+      "Steady cadence. Fixed mind.",
+      "The hardest route gives the best view.",
+      "Cycling is meditation at high speed.",
+      "No leg pain, no real progress.",
+      "Ride out. Come back with pride.",
+      "The cyclist you were yesterday isn't enough anymore.",
+      "Every brake is a decision. Keep going.",
+      "Your legs are the engine. Feed them.",
+      "The bike is waiting. You decide when to ride.",
+      "Wheels spinning. Doubts disappearing."
+    ]
+  },
+  "onboarding": {
+    "welcome": {
+      "quote": "\u201CThe only bad workout\nis the one you didn\u2019t do.\u201D",
+      "subtitle": "Your body will thank you.",
+      "button": "Get started \u2192"
+    },
+    "sport": {
+      "title": "What are you starting with?",
+      "button": "Continue \u2192",
+      "sports": {
+        "running": "Running",
+        "gym": "Gym",
+        "yoga": "Yoga",
+        "cycling": "Cycling"
+      }
+    },
+    "notifications": {
+      "title": "When do you want your quote?",
+      "subtitle": "Choose the time of day",
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "night": "Night",
+      "arrival": "Your quote will arrive at",
+      "activate": "Activate \u2192",
+      "skip": "Not now",
+      "permission_denied": "We need permission to send you the notification"
+    },
+    "ready": {
+      "subtitle": "Your first quote is waiting",
+      "button": "Enter the app \u2192",
+      "quotes": {
+        "running": "Every mile you run brings you closer to who you want to be.",
+        "gym": "Iron doesn't lie. Neither does your effort.",
+        "yoga": "Calm is the most powerful force that exists.",
+        "cycling": "Pedal toward who you want to become.",
+        "default": "The only bad workout is the one you didn't do."
+      }
+    }
+  },
+  "home": {
+    "sport_label": "RUNNING",
+    "streak": "STREAK",
+    "views": "VIEWS",
+    "today": "TODAY",
+    "share": "Share",
+    "quotes": {
+      "0": "The only bad workout is the one you didn't do.",
+      "1": "Every mile you run brings you closer to who you want to be.",
+      "2": "Don't stop when you're tired. Stop when you're done.",
+      "3": "Your only competitor is yesterday's you.",
+      "4": "Today's pain is tomorrow's strength.",
+      "5": "Run when you can, walk if you have to, never stop.",
+      "6": "The most important distance is from the couch to the door.",
+      "7": "Every stride is a victory over laziness."
+    },
+    "streak_modal": {
+      "title": "Your streak",
+      "days": "days",
+      "message": "You've kept going for %{days} days! Keep it up."
+    }
+  },
+  "calendar": {
+    "days": {
+      "0": "S",
+      "1": "M",
+      "2": "T",
+      "3": "W",
+      "4": "T",
+      "5": "F",
+      "6": "S"
+    }
+  }
+}

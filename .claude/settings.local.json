@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx expo:*)",
+      "Bash(npm install:*)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\({k:d[k] for k in [''''main'''',''''module'''',''''exports'''',''''react-native''''] if k in d}, indent=2\\)\\)\")",
+      "Bash(node -e \"const p=require\\(''/c/Users/jonto/OneDrive/Desktop/proyectos/MotivaApp/node_modules/expo-notifications/package.json''\\); console.log\\(JSON.stringify\\({main:p.main,module:p.module,exports:p.exports,''react-native'':p[''react-native'']},null,2\\)\\)\")"
+    ]
+  }
+}
