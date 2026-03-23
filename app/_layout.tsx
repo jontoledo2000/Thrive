@@ -17,7 +17,8 @@ export default function RootLayout() {
       <Stack.Screen name="onboarding/sport" />
       <Stack.Screen name="onboarding/notifications" />
       <Stack.Screen name="onboarding/ready" />
-      <Stack.Screen name="home" />
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="settings" />
     </Stack>
   );
 }

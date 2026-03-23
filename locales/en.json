@@ -148,6 +148,28 @@
       "title": "Your streak",
       "days": "days",
       "message": "You've kept going for %{days} days! Keep it up."
+    },
+    "save": "Save",
+    "saved": "Saved"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "sport": "Sport",
+    "notification_time": "Notification time",
+    "notifications": "Daily notifications",
+    "language": "Language",
+    "rate_app": "Rate the app",
+    "version": "Version",
+    "sections": {
+      "training": "Your training",
+      "notifications": "Notifications",
+      "language": "Language",
+      "about": "About"
+    },
+    "languages": {
+      "es": "Español",
+      "en": "English"
     }
   },
   "calendar": {
@@ -160,5 +182,10 @@
       "5": "F",
       "6": "S"
     }
+  },
+  "saved": {
+    "title": "Saved",
+    "empty": "You haven't saved any quotes yet",
+    "empty_hint": "Tap the bookmark on any quote to save it"
   }
 }

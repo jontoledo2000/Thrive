@@ -7,6 +7,7 @@ const KEYS = {
   STREAK: "streak",
   LAST_OPEN: "last_open",
   TOTAL_VIEWS: "total_views",
+  LANGUAGE: "app_language",
 };
 
 export const Storage = {
@@ -32,4 +33,33 @@ export const Storage = {
     AsyncStorage.setItem(KEYS.TOTAL_VIEWS, String(n)),
   getTotalViews: async () =>
     parseInt((await AsyncStorage.getItem(KEYS.TOTAL_VIEWS)) ?? "0"),
+
+  setLanguage: (lang: string) => AsyncStorage.setItem(KEYS.LANGUAGE, lang),
+  getLanguage: () => AsyncStorage.getItem(KEYS.LANGUAGE),
+  clearNotificationHour: () => AsyncStorage.removeItem(KEYS.NOTIFICATION_HOUR),
+
+  getSavedQuotes: async (): Promise<string[]> => {
+    const raw = await AsyncStorage.getItem("saved_quotes");
+    return raw ? JSON.parse(raw) : [];
+  },
+  saveQuote: async (quote: string) => {
+    const current = await Storage.getSavedQuotes();
+    if (!current.includes(quote)) {
+      await AsyncStorage.setItem(
+        "saved_quotes",
+        JSON.stringify([...current, quote]),
+      );
+    }
+  },
+  removeQuote: async (quote: string) => {
+    const current = await Storage.getSavedQuotes();
+    await AsyncStorage.setItem(
+      "saved_quotes",
+      JSON.stringify(current.filter((q) => q !== quote)),
+    );
+  },
+  isQuoteSaved: async (quote: string): Promise<boolean> => {
+    const current = await Storage.getSavedQuotes();
+    return current.includes(quote);
+  },
 };

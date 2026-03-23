@@ -1,10 +1,11 @@
 import * as Notifications from "expo-notifications";
-import { Storage } from "./storage";
 import { getRandomQuote } from "./quotes";
+import { Storage } from "./storage";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: false,
     shouldSetBadge: false,
   }),

@@ -148,6 +148,28 @@
       "title": "Tu racha",
       "days": "días",
       "message": "¡Llevas %{days} días seguidos! Sigue así."
+    },
+    "save": "Guardar",
+    "saved": "Guardada"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "profile": "Perfil",
+    "sport": "Deporte",
+    "notification_time": "Hora de notificación",
+    "notifications": "Notificaciones diarias",
+    "language": "Idioma",
+    "rate_app": "Valorar la app",
+    "version": "Versión",
+    "sections": {
+      "training": "Tu entrenamiento",
+      "notifications": "Notificaciones",
+      "language": "Idioma",
+      "about": "Sobre la app"
+    },
+    "languages": {
+      "es": "Español",
+      "en": "English"
     }
   },
   "calendar": {
@@ -160,5 +182,10 @@
       "5": "V",
       "6": "S"
     }
+  },
+  "saved": {
+    "title": "Guardadas",
+    "empty": "Aún no has guardado ninguna frase",
+    "empty_hint": "Pulsa el marcador en cualquier frase para guardarla"
   }
 }
