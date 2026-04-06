@@ -27,6 +27,7 @@ export default function TabLayout() {
         name="home"
         options={{
           tabBarLabel: "Inicio",
+          tabBarStyle: { display: "none" },
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="flame-outline" size={size} color={color} />
           ),
@@ -36,6 +37,7 @@ export default function TabLayout() {
         name="saved"
         options={{
           tabBarLabel: "Guardadas",
+          tabBarStyle: { display: "none" },
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="bookmark-outline" size={size} color={color} />
           ),

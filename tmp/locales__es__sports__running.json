@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "running_suave_general_pre_001",
+    "mode": "suave_general",
+    "context": "pre",
+    "text": "Hoy basta con salir. Lo demás se ordena en el camino.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_pre_002",
+    "mode": "suave_general",
+    "context": "pre",
+    "text": "Empieza suave. El cuerpo agradece los comienzos amables.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_pre_003",
+    "mode": "suave_general",
+    "context": "pre",
+    "text": "No necesitas una gran sesión. Necesitas empezar.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_pre_004",
+    "mode": "suave_general",
+    "context": "pre",
+    "text": "Hoy corre con calma y deja que el ritmo te encuentre.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_005",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Cada salida tranquila suma mucho más de lo que parece.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_during_006",
+    "mode": "suave_general",
+    "context": "during",
+    "text": "Corre a un ritmo que te permita quedarte un poco más.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_during_007",
+    "mode": "suave_general",
+    "context": "during",
+    "text": "Respira largo. Hoy no hay prisa.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_during_008",
+    "mode": "suave_general",
+    "context": "during",
+    "text": "Tu zancada no tiene que impresionar. Solo sostenerte.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_009",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Lo suave también construye fondo.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_010",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Si el cuerpo pide calma, la calma también cuenta.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_011",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Hoy el objetivo no es correr mucho. Es correr bien contigo.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_during_012",
+    "mode": "suave_general",
+    "context": "during",
+    "text": "El aire en la cara ya es parte del premio.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_during_013",
+    "mode": "suave_general",
+    "context": "during",
+    "text": "Cuando aflojas el ritmo, a veces escuchas mejor al cuerpo.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_014",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "No subestimes los días sencillos. También forman al corredor.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_during_015",
+    "mode": "suave_general",
+    "context": "during",
+    "text": "Muévete con suavidad y deja que el cuerpo entre en calor.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_pre_016",
+    "mode": "suave_general",
+    "context": "pre",
+    "text": "Hoy salir a trotar ya es una forma de cuidarte.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_017",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Ve paso a paso. El cuerpo entiende ese idioma.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_018",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Correr tranquilo también es avanzar en serio.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_019",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "No tienes que demostrar nada hoy. Solo estar en movimiento.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_during_020",
+    "mode": "suave_general",
+    "context": "during",
+    "text": "Terminar ligero también es terminar bien.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_pre_001",
+    "mode": "suave_humor",
+    "context": "pre",
+    "text": "Correr suave sigue siendo correr. Maratón de sofá, no.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_pre_002",
+    "mode": "suave_humor",
+    "context": "pre",
+    "text": "Hoy no vienes a volar. Vienes a moverte con dignidad.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_003",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "Tu reloj quiere épica. Tus piernas quieren tranquilidad. Negociad.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_004",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "Si adelantas a un perro paseando, ya puedes darte por satisfecho.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_pre_005",
+    "mode": "suave_humor",
+    "context": "pre",
+    "text": "El calentamiento oficial de hoy es convencerte de haber salido.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_006",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "Vas a ritmo conversación. Siempre que nadie te haga preguntas largas.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_007",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "No eres lento. Eres edición extendida.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_008",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "Si hoy corres suave, mañana podrás presumir de recuperación inteligente.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_pre_009",
+    "mode": "suave_humor",
+    "context": "pre",
+    "text": "Tus zapatillas ya se habían empezado a tomar esto como algo personal.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_010",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "Hoy vas tan suave que hasta tu respiración está de buenas.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_pre_011",
+    "mode": "suave_humor",
+    "context": "pre",
+    "text": "Salir ya te da más mérito que seguir discutiendo con la almohada.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_012",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "Si el trote parece paseo rápido, perfecto: era el plan.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_013",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "Hoy corres para sentirte bien, no para asustar al GPS.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_014",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "Ni lento ni rápido: ritmo premium de domingo.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_015",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "Cada metro de hoy vale doble porque lo estás haciendo sin drama.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_016",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "Tus piernas no protestan. Están tan sorprendidas como tú.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_017",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "Esto no es sufrir. Esto es cardio con buenos modales.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_018",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "Hoy el objetivo secreto es llegar con energía para contarlo.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_019",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "Si te sientes demasiado cómodo, tranquilo: ya habrá cuestas otro día.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_020",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "Hoy sales a correr para ganarte el derecho a decir: hice algo sano.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_001",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Un trote suave también es una forma de volver a ti.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_002",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "La lentitud consciente también conoce el progreso.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_during_003",
+    "mode": "suave_filosofia",
+    "context": "during",
+    "text": "Correr suave es escuchar sin interrumpir al cuerpo.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_004",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "No toda fuerza hace ruido. A veces se parece a un trote tranquilo.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_005",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Cada salida amable le enseña paciencia a la ambición.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_006",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Hay días para empujar y días para permanecer. Ambos te forman.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_007",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "El corredor también madura cuando decide no forzar.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_during_008",
+    "mode": "suave_filosofia",
+    "context": "during",
+    "text": "La calma en movimiento tiene su propia sabiduría.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_009",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "El ritmo fácil no es una renuncia. Es una elección con propósito.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_010",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "A veces avanzar se parece más a sostener que a acelerar.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_011",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Quien aprende a ir suave, aprende a llegar lejos.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_012",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "No hay paso insignificante cuando te acerca a una vida en movimiento.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_pre_013",
+    "mode": "suave_filosofia",
+    "context": "pre",
+    "text": "Salir sin exigirte demasiado también es una forma de respeto.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_014",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "La constancia suele vestirse de sesiones sencillas.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_during_015",
+    "mode": "suave_filosofia",
+    "context": "during",
+    "text": "Cuando trotas sin prisa, el mundo también baja un poco el volumen.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_016",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "La suavidad bien elegida no resta valor al esfuerzo.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_017",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Cada salida tranquila recuerda que el cuerpo no es una máquina, sino compañía.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_018",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "El ritmo suave también pule el carácter, solo que en silencio.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_019",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "No todo lo valioso ocurre al límite.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_020",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "El corredor que sabe cuidarse suele durar más que el que solo sabe exigirse.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_pre_001",
+    "mode": "intenso_general",
+    "context": "pre",
+    "text": "Hoy toca apretar y confiar en lo que ya has construido.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_pre_002",
+    "mode": "intenso_general",
+    "context": "pre",
+    "text": "Acércate a ese ritmo que te exige atención completa.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_pre_003",
+    "mode": "intenso_general",
+    "context": "pre",
+    "text": "No salgas a medias. Hoy vienes a trabajar.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_004",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Sostén el ritmo un poco más. Ahí empieza lo bueno.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_005",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Respira dentro del esfuerzo. No fuera de él.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_both_006",
+    "mode": "intenso_general",
+    "context": "both",
+    "text": "Tu cuerpo aguanta más cuando tu cabeza deja de discutir.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_007",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Un cambio pequeño de ritmo puede marcar una gran diferencia.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_008",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "No suavices justo ahora. Este tramo es el que cuenta.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_both_009",
+    "mode": "intenso_general",
+    "context": "both",
+    "text": "Cuando incomoda, sabes que estás tocando la zona de cambio.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_010",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Aprieta con control. Intensidad no es desorden.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_pre_011",
+    "mode": "intenso_general",
+    "context": "pre",
+    "text": "Hoy no hace falta comodidad. Hace falta compromiso.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_012",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Mantén la forma, incluso cuando el pulso suba.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_both_013",
+    "mode": "intenso_general",
+    "context": "both",
+    "text": "Cada minuto exigente deja una adaptación real.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_014",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "No regales el tramo duro. Atraviésalo.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_both_015",
+    "mode": "intenso_general",
+    "context": "both",
+    "text": "Tu margen crece cada vez que sigues unos segundos más.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_016",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "No luches contra el ritmo. Domínalo.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_both_017",
+    "mode": "intenso_general",
+    "context": "both",
+    "text": "Las sesiones serias se recuerdan porque te cambian.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_pre_018",
+    "mode": "intenso_general",
+    "context": "pre",
+    "text": "Hoy toca correr con intención, no por inercia.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_both_019",
+    "mode": "intenso_general",
+    "context": "both",
+    "text": "La fatiga de hoy puede ser la confianza de mañana.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_020",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Termina firme. Que el final se note.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_001",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Si hablar te parece mala idea, probablemente vas al ritmo correcto.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_002",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Tus piernas están redactando una queja formal. Ignórala.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_003",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Esto ya no es trote. Esto es negociación dura con el oxígeno.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_004",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Tu reloj dice fuerte. Tu cara también.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_005",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Corre rápido, que el descanso no se va a conquistar solo.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_both_006",
+    "mode": "intenso_humor",
+    "context": "both",
+    "text": "Si hoy acabas despeinado por dentro, habrá merecido la pena.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_007",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Esa cuesta te está faltando al respeto. Responde con ritmo.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_008",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Respiras como dragón. Eso suele significar entrenamiento serio.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_009",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "No te estás hundiendo. Estás haciendo cardio avanzado.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_pre_010",
+    "mode": "intenso_humor",
+    "context": "pre",
+    "text": "Hoy no vienes a posturear. Vienes a jadear con propósito.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_011",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Tus gemelos están dudando. Tú no seas como ellos.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_012",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Si ahora mismo no te cae simpático nadie, vas en zona buena.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_both_013",
+    "mode": "intenso_humor",
+    "context": "both",
+    "text": "Cada minuto de esto te da derecho a exagerarlo luego un poco.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_014",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "La parte buena es que si vas más rápido, dejas de sufrir antes.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_015",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Tu playlist está dando el 100%. Te toca empatarle.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_016",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Ese resoplido ya parece marca personal de sonido.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_017",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "No mires el reloj cada tres segundos. No va a tener piedad.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_both_018",
+    "mode": "intenso_humor",
+    "context": "both",
+    "text": "Hoy acabas con dignidad o sin ella, pero acabas fuerte.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_019",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Esto no es una crisis. Es una serie bien hecha.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_both_020",
+    "mode": "intenso_humor",
+    "context": "both",
+    "text": "Tu yo de mañana va a presumir de esto con bastante entusiasmo.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_001",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "La intensidad no solo mide el esfuerzo. Mide la decisión de permanecer.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_002",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Hay un conocimiento que solo aparece cuando el ritmo aprieta.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_003",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "No creces lejos del esfuerzo sostenido.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_004",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "El cuerpo enseña límites; la voluntad enseña a tratarlos.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_005",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "La incomodidad, bien leída, puede ser una forma de verdad.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_006",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Corres distinto después de haber atravesado un tramo difícil.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_007",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "La resistencia mental rara vez nace en lo cómodo.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_008",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Cada sesión exigente deja una versión más sobria y fuerte de ti.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_009",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "La mente se afila cuando el cuerpo aprende a sostener.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_010",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Lo difícil no siempre te rompe; muchas veces te ordena.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_011",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Un corredor se conoce mejor cuando no tiene ganas de seguir y sigue.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_012",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "El borde del esfuerzo también puede ser un lugar de claridad.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_013",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Seguir no siempre es heroico. A veces es simplemente honesto.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_014",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Hay fuerza en elegir el esfuerzo adecuado y sostenerlo sin excusas.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_015",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "La voluntad se vuelve creíble cuando el pulso se vuelve alto.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_016",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Cada repetición exigente es una conversación seria contigo mismo.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_017",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "El carácter no aparece solo en la meta; aparece mientras decides no bajar.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_018",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "El esfuerzo sostenido cambia más que la inspiración pasajera.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_019",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "No todo límite merece obediencia inmediata.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_020",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Cuando eliges continuar con sentido, también eliges quién te estás volviendo.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_pre_001",
+    "mode": "bestia_general",
+    "context": "pre",
+    "text": "Hoy vienes a correr fuerte, no a pedir permiso.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_pre_002",
+    "mode": "bestia_general",
+    "context": "pre",
+    "text": "No salgas a tantear. Sal a imponer tu ritmo.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_both_003",
+    "mode": "bestia_general",
+    "context": "both",
+    "text": "Aprieta desde la intención y termina con autoridad.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_004",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Cuando arda, no aflojes: responde.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_005",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "No dejes segundos gratis sobre el asfalto.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_006",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Tu cuerpo todavía tiene una marcha más. Búscala.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_both_007",
+    "mode": "bestia_general",
+    "context": "both",
+    "text": "Hoy el cansancio no manda. Mandas tú.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_008",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Sostén ese ritmo con hambre de meta.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_both_009",
+    "mode": "bestia_general",
+    "context": "both",
+    "text": "No corras a ver qué pasa. Corre a hacer que pase.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_both_010",
+    "mode": "bestia_general",
+    "context": "both",
+    "text": "Si el ritmo intimida, es que has elegido bien.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_both_011",
+    "mode": "bestia_general",
+    "context": "both",
+    "text": "Cada metro duro de hoy se queda contigo.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_012",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Empuja donde otros dudan.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_013",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "No le des tregua a la parte de ti que quiere aflojar.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_014",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Corre con agresividad limpia y cabeza fría.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_pre_015",
+    "mode": "bestia_general",
+    "context": "pre",
+    "text": "Hoy no viniste a completar. Viniste a romper inercias.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_016",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "El tramo final también se corre con orgullo.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_017",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Corre como si tu mejor versión fuera justo delante.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_both_018",
+    "mode": "bestia_general",
+    "context": "both",
+    "text": "Cuando aprietas de verdad, el cuerpo aprende otro idioma.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_019",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Más ritmo, menos concesiones.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_both_020",
+    "mode": "bestia_general",
+    "context": "both",
+    "text": "Que hoy se note que pasaste por aquí.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_001",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Corre como si te persiguiera alguien con ganas de hablar de trabajo.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_002",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Si ahora mismo tu cara no inspira confianza, vas bien.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_003",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Tus pulmones están montando un drama. Déjalos actuar.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_004",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Vas tan fuerte que hasta el reloj está incómodo.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_005",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Esa cuesta no es una cuesta. Es una falta de respeto con pendiente.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_both_006",
+    "mode": "bestia_humor",
+    "context": "both",
+    "text": "Si hoy acabas viendo estrellas, al menos que sean por una buena serie.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_007",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Tus piernas han pedido una reunión urgente. Se la deniegas.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_both_008",
+    "mode": "bestia_humor",
+    "context": "both",
+    "text": "Hoy no trotas: hoy asustas al asfalto.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_both_009",
+    "mode": "bestia_humor",
+    "context": "both",
+    "text": "Corre fuerte, que luego siempre queda mejor contado.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_010",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Tu respiración suena a documental de supervivencia. Excelente señal.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_011",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Más rápido. Imagina que cierran tu cafetería favorita.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_both_012",
+    "mode": "bestia_humor",
+    "context": "both",
+    "text": "Si esto no sale en Strava, igualmente tus piernas lo van a recordar.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_013",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "No es sufrimiento. Es una inversión muy ruidosa.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_both_014",
+    "mode": "bestia_humor",
+    "context": "both",
+    "text": "El que te vea pasar pensará dos cosas: respeto y qué necesidad.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_015",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "A este ritmo ya no sudas: negocias en estado líquido.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_016",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Tu GPS quiere calma. Tú le has elegido violencia estadística.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_both_017",
+    "mode": "bestia_humor",
+    "context": "both",
+    "text": "Hoy corres como si hubieras leído los comentarios y fueran personales.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_018",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Si puedes sonreír ahora, probablemente aún te queda margen para apretar.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_019",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "La parte positiva de ir tan fuerte es que no te da tiempo a pensar demasiado.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_both_020",
+    "mode": "bestia_humor",
+    "context": "both",
+    "text": "Cuando acabes esto, tendrás derecho legal a exagerar un poco la épica.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_001",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "La dureza bien elegida revela más de ti que cualquier discurso.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_002",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Hay una verdad especial en el esfuerzo al que no le quedan adornos.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_003",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Cuando el cuerpo pide tregua, el carácter entra en escena.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_004",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "No todo el mundo quiere conocer su límite. Tú hoy has venido a mirarlo.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_005",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "El esfuerzo extremo no siempre te da respuestas; a veces te convierte en una.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_006",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "La ambición se vuelve seria cuando acepta el precio de sostenerse.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_007",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Hay corredores que buscan comodidad y otros que buscan transformarse.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_008",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Seguir a fondo es una forma radical de confianza.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_009",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "El asfalto no distingue excusas; solo registra pasos.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_010",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Quien insiste cerca del límite aprende una disciplina difícil de fingir.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_011",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "No hay versión ligera de ciertas conquistas interiores.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_012",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Lo feroz no está en el gesto; está en la continuidad cuando duele.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_013",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Un corredor cambia de verdad cuando deja de negociar con su mejor intento.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_014",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "La grandeza deportiva suele parecerse a repetir el coraje un paso más.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_015",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "El límite no siempre es una pared; a veces es una puerta que exige precio.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_016",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Los días duros no garantizan gloria, pero sí profundidad.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_017",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Hay una forma de libertad en dejarlo todo sobre la sesión correcta.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_018",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "El dolor del esfuerzo no siempre reduce; a veces define.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_019",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Solo quien se atreve a ir a fondo entiende cuánto espacio tenía aún dentro.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_020",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Correr al límite no es solo buscar rendimiento; también es buscar verdad.",
+    "enabled": true
+  }
+]

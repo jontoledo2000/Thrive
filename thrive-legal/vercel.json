@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/privacy-en", "destination": "/privacy-en.html" },
+    { "source": "/terms-en", "destination": "/terms-en.html" }
+  ]
+}

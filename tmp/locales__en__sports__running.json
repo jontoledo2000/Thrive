@@ -1,0 +1,947 @@
+[
+  {
+    "id": "running_suave_general_both_001",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Every step counts, no matter how small.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_pre_002",
+    "mode": "suave_general",
+    "context": "pre",
+    "text": "Getting out the door today is already a win.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_003",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "The pace doesn’t matter. What matters is that you move.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_004",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Your body will thank you tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_005",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Run at your pace, in your own time.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_pre_006",
+    "mode": "suave_general",
+    "context": "pre",
+    "text": "The journey starts with a single step.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_007",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "You’re stronger than you think today.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_008",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Don’t compete with anyone but yourself.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_009",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Breathe, move, enjoy it.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_010",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Every kilometer is a gift you give yourself.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_011",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "There’s no bad run if you made it out there.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_012",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Fresh air is reward enough.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_013",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "Go slow if you want, just keep moving.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_both_014",
+    "mode": "suave_general",
+    "context": "both",
+    "text": "A little running is better than none at all.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_general_pre_015",
+    "mode": "suave_general",
+    "context": "pre",
+    "text": "Putting your shoes on today is already an achievement.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_pre_001",
+    "mode": "suave_humor",
+    "context": "pre",
+    "text": "Running slow is still running. Sitting on the couch is something else.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_002",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "At least you’re moving more than a lot of people today.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_003",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "If your feet hurt, it means they’re doing their job. Great news.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_004",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "You’re not slow, you’re built for the long game.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_005",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "Going for a run today already earns bonus points.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_pre_006",
+    "mode": "suave_humor",
+    "context": "pre",
+    "text": "Your dog respects you a little more every time you go for a run.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_007",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "If you can read this while running, you might have a little more speed in you.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_008",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "The sweatshirt doesn’t lie: yep, you’re running.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_009",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "You’re more active than 60% of your group chat.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_010",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "Don’t stop. Or stop for a second. Then keep going.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_011",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "Run just enough to justify dessert. That’s the plan.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_pre_012",
+    "mode": "suave_humor",
+    "context": "pre",
+    "text": "If you’re already wearing workout clothes, you’re halfway there.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_during_013",
+    "mode": "suave_humor",
+    "context": "during",
+    "text": "Your GPS says 3K. Your body says that’s enough. Time to negotiate.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_pre_014",
+    "mode": "suave_humor",
+    "context": "pre",
+    "text": "A slow run still counts. And hey, you already put your shoes on.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_humor_both_015",
+    "mode": "suave_humor",
+    "context": "both",
+    "text": "Maybe today you’re only running so you can say you ran. Still counts.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_pre_001",
+    "mode": "suave_filosofia",
+    "context": "pre",
+    "text": "A journey of a thousand miles begins with a single step. — Lao Tzu",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_002",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "It’s not speed that matters, but direction.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_003",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "The body can do what the mind believes is possible.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_during_004",
+    "mode": "suave_filosofia",
+    "context": "during",
+    "text": "Running is meditation in motion.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_005",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Consistency is the athlete’s quietest virtue.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_006",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Don’t chase the end of the road. Focus on the next step.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_007",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Every kilometer is a conversation with yourself.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_008",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Steady effort always leaves its mark.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_009",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "You learn your character in the moment you choose to keep going.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_010",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "The runner who keeps going finds out who they really are.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_011",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Movement is the body’s most honest answer to life.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_012",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "No step is too slow if it’s taking you forward.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_013",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "There’s depth hidden in the simplicity of movement.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_014",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Going out on the hard days carries its own kind of meaning.",
+    "enabled": true
+  },
+  {
+    "id": "running_suave_filosofia_both_015",
+    "mode": "suave_filosofia",
+    "context": "both",
+    "text": "Running reminds us that progress is always possible.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_001",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Hold the pace a little longer. You’ve got more.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_pre_002",
+    "mode": "intenso_general",
+    "context": "pre",
+    "text": "Today is about effort. Show up fully.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_003",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Lean into the discomfort. That’s where progress lives.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_004",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Don’t slow down when it gets tough. That’s the moment that counts.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_both_005",
+    "mode": "intenso_general",
+    "context": "both",
+    "text": "Your body can handle more than your mind thinks.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_006",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Stay with it. One more push, one more step.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_007",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Focus. Breathe. Drive forward.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_008",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "This is where you get stronger—right here.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_both_009",
+    "mode": "intenso_general",
+    "context": "both",
+    "text": "Go a little harder than yesterday.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_both_010",
+    "mode": "intenso_general",
+    "context": "both",
+    "text": "The effort you put in now shows up later.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_011",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "The moment you want to stop is the moment to keep going.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_012",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Stay strong through the discomfort.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_013",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "You’re building something every second you don’t quit.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_014",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Push the pace, but stay in control.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_general_during_015",
+    "mode": "intenso_general",
+    "context": "during",
+    "text": "Finish strong. You’re closer than you think.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_001",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "If it burns, congratulations—you’re doing it right.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_002",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Breathing like that? Must be a serious effort.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_003",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Your legs are negotiating. You’re not.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_004",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "This pace isn’t comfortable—and that’s the point.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_005",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "The faster you go, the sooner you’re done. Just saying.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_006",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "If you can think clearly, you can probably go faster.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_007",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Your playlist believes in you. Keep up.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_008",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "This is the part where you question everything. Keep going anyway.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_both_009",
+    "mode": "intenso_humor",
+    "context": "both",
+    "text": "Sweat now, brag later.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_010",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "You chose this. Keep choosing it for a few more minutes.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_both_011",
+    "mode": "intenso_humor",
+    "context": "both",
+    "text": "Your future self is already impressed.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_012",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "That hill didn’t choose you—you chose the hill.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_013",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "If it feels endless, you’re probably doing it right.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_014",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "You’re not dying. You’re adapting.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_humor_during_015",
+    "mode": "intenso_humor",
+    "context": "during",
+    "text": "Almost there. Or at least closer than before.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_001",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Growth begins where comfort ends.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_002",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Effort reveals what you’re capable of.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_003",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "The limit is not where you think it is.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_004",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Discomfort is not the enemy—it’s the teacher.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_005",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Every hard step reshapes who you are.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_006",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "The mind grows stronger each time the body keeps going.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_007",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Endurance is built one difficult moment at a time.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_008",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "What feels impossible now becomes your baseline later.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_009",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "You meet yourself most honestly when it gets hard.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_010",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Strength is built in the moments you don’t quit.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_011",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "The edge is where you discover your capacity.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_012",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Effort is the bridge between where you are and where you want to be.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_013",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "The struggle shapes the result.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_014",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "Pushing through teaches you more than holding back ever could.",
+    "enabled": true
+  },
+  {
+    "id": "running_intenso_filosofia_both_015",
+    "mode": "intenso_filosofia",
+    "context": "both",
+    "text": "You become who you are in the moments you choose to continue.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_pre_001",
+    "mode": "bestia_general",
+    "context": "pre",
+    "text": "Move now. Today is not for negotiating.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_both_002",
+    "mode": "bestia_general",
+    "context": "both",
+    "text": "No excuses. No let-up. Go get it.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_both_003",
+    "mode": "bestia_general",
+    "context": "both",
+    "text": "Run all in. Quitting isn’t on the table today.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_004",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "When it starts to burn, that’s when the real work begins.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_005",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "You didn’t come this far to stop now. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_006",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Your legs have more. Don’t listen to the doubt.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_007",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Every second you keep going matters.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_008",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Push with everything. Right now.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_009",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "When others fade, you keep moving.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_010",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Run strong. Breathe deep. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_011",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Don’t give the fatigue a single second for free.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_012",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Every hard kilometer is building you.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_both_013",
+    "mode": "bestia_general",
+    "context": "both",
+    "text": "Go chase that PR.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_014",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "Run like today really matters.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_general_during_015",
+    "mode": "bestia_general",
+    "context": "during",
+    "text": "What you refuse to give up today, you earn tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_001",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Run like someone is chasing you just to start a long conversation on a Sunday.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_002",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "If you’re breathing like that, it better be for a legendary split.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_003",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Your legs are complaining. Perfect. That means they’re working.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_004",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Comfortable? No. Effective? Absolutely.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_005",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "The one behind you is hurting too. Let them keep watching from a distance.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_006",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Run so hard even your sweat shows up late.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_007",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "If you’ve got time for excuses, you’ve got time to push harder.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_both_008",
+    "mode": "bestia_humor",
+    "context": "both",
+    "text": "Your couch misses you, but it doesn’t get to win today.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_009",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Hurts, doesn’t it? Welcome to the serious part of the workout.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_010",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Faster! Pretend the buffet’s about to close.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_011",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Your breathing sounds intense. Good sign.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_012",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Run hard enough to make the dogs look at you funny.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_013",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "If it stings today, it’ll look great on Strava tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_014",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "The one who looked relaxed can’t keep up with you anymore.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_humor_during_015",
+    "mode": "bestia_humor",
+    "context": "during",
+    "text": "Sweat like you mean it. Let the pavement know you were here.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_001",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Champions aren’t made in easy moments.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_during_002",
+    "mode": "bestia_filosofia",
+    "context": "during",
+    "text": "There’s no glory without effort. Embrace every hard step.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_003",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Whoever faces the effort understands victory more deeply.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_004",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Only those who get close to the limit find out how much they can give.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_005",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Adversity doesn’t build character. It reveals it.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_006",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "When the body wants to stop, the mind decides who you are.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_007",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Many stop where it hurts. Others begin there.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_008",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "The impossible gets smaller the moment you stop bargaining with effort.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_009",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Victory belongs to the most relentless.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_010",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "An elite runner doesn’t run on legs alone, but on conviction.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_011",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Glory rarely waits for the one who eases up when it gets hardest.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_012",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "No champion ever made it without pushing on when everything said stop.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_013",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "The physical limit is a doorway into character.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_014",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "On the hardest days, you find out what you’re made of.",
+    "enabled": true
+  },
+  {
+    "id": "running_bestia_filosofia_both_015",
+    "mode": "bestia_filosofia",
+    "context": "both",
+    "text": "Run with fire, run with faith, run without looking back.",
+    "enabled": true
+  }
+]

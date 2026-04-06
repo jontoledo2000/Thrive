@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "cycling_calma_pre_001",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Take it easy today. It still counts.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_002",
+    "mode": "calma",
+    "context": "pre",
+    "text": "The ride begins when you get on the saddle.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_003",
+    "mode": "calma",
+    "context": "pre",
+    "text": "You do not need to go far. You just need to go.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_004",
+    "mode": "calma",
+    "context": "pre",
+    "text": "A short loop is still a real ride.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_005",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Roll out. The rest will come.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_006",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Every kilometer starts with one pedal stroke.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_007",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Wind on your face is reason enough.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_008",
+    "mode": "calma",
+    "context": "pre",
+    "text": "You have nothing to prove today.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_009",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Helmet on. You are halfway there.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_010",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Your bike is waiting, no judgment.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_011",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Five minutes moving can change your whole mood.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_012",
+    "mode": "calma",
+    "context": "pre",
+    "text": "No route is a bad one if you get moving.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_013",
+    "mode": "calma",
+    "context": "pre",
+    "text": "This ride is for you, no one else.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_014",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Showing up is already a win. Everything else is bonus.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_015",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Easy spin. Your mind will thank you.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_001",
+    "mode": "calma",
+    "context": "during",
+    "text": "Breathe. Your legs know what to do.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_002",
+    "mode": "calma",
+    "context": "during",
+    "text": "This pace is exactly right.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_003",
+    "mode": "calma",
+    "context": "during",
+    "text": "Every pedal stroke is real progress.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_004",
+    "mode": "calma",
+    "context": "during",
+    "text": "Do not think about what is left. Notice where you are.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_005",
+    "mode": "calma",
+    "context": "during",
+    "text": "Let your body speak. Listen without panic.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_006",
+    "mode": "calma",
+    "context": "during",
+    "text": "You are doing great. You always were.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_007",
+    "mode": "calma",
+    "context": "during",
+    "text": "Let the scenery in, too.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_008",
+    "mode": "calma",
+    "context": "during",
+    "text": "No rush. The finish line is not going anywhere.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_009",
+    "mode": "calma",
+    "context": "during",
+    "text": "This moment already makes the ride worth it.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_010",
+    "mode": "calma",
+    "context": "during",
+    "text": "Hold your rhythm, not your fear.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_011",
+    "mode": "calma",
+    "context": "during",
+    "text": "Pedal. Leave everything else outside.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_012",
+    "mode": "calma",
+    "context": "during",
+    "text": "Quiet consistency wins in the long run.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_013",
+    "mode": "calma",
+    "context": "during",
+    "text": "You are here. That already means everything.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_014",
+    "mode": "calma",
+    "context": "during",
+    "text": "Flow with the cadence. Do not force it.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_015",
+    "mode": "calma",
+    "context": "during",
+    "text": "Every climb has a descent. Always.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_001",
+    "mode": "calma",
+    "context": "both",
+    "text": "The bike does not judge. Neither should you.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_002",
+    "mode": "calma",
+    "context": "both",
+    "text": "Movement is the answer. Always.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_003",
+    "mode": "calma",
+    "context": "both",
+    "text": "You do not need to be fast. You need to go.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_004",
+    "mode": "calma",
+    "context": "both",
+    "text": "Consistency is invisible, and still it builds everything.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_005",
+    "mode": "calma",
+    "context": "both",
+    "text": "Today counts. Tomorrow too.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_006",
+    "mode": "calma",
+    "context": "both",
+    "text": "A bad ride is still a ride.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_007",
+    "mode": "calma",
+    "context": "both",
+    "text": "This is not a race. It is your time.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_008",
+    "mode": "calma",
+    "context": "both",
+    "text": "What matters is that you keep rolling.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_009",
+    "mode": "calma",
+    "context": "both",
+    "text": "Long roads are built one pedal stroke at a time.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_010",
+    "mode": "calma",
+    "context": "both",
+    "text": "Keep the feeling, not just the data.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_011",
+    "mode": "calma",
+    "context": "both",
+    "text": "Slow and steady still goes far.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_012",
+    "mode": "calma",
+    "context": "both",
+    "text": "You set the pace today. Nobody else.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_013",
+    "mode": "calma",
+    "context": "both",
+    "text": "Every ride leaves you better than before.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_014",
+    "mode": "calma",
+    "context": "both",
+    "text": "No comparisons. Just your process.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_015",
+    "mode": "calma",
+    "context": "both",
+    "text": "Keep rolling. Everything else sorts itself out.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_001",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The bike will not ride itself. Move.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_002",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "No excuses today. Get out.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_003",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The one who rides when they do not feel like it really wins.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_004",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Shoes, helmet, out the door. Now.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_005",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Your next version starts with this first pedal stroke.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_006",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Waiting will not get you fit. Riding will.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_007",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "People who go far start on days they do not want to.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_008",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "You will be glad you went out today.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_009",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The couch cannot give you what the road can.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_010",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Five minutes outside and there is no turning back.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_011",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Go now. Regret comes from staying home.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_012",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "No one remembers the day they stayed on the couch.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_013",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Unused legs rust.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_014",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The route is yours today. Go claim it.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_015",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Get on. Pedal. Win the day.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_001",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Your legs have more in them than you think.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_002",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Do not stop now. You can stop at the end.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_003",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Get up that climb. The descent is waiting.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_004",
+    "mode": "impulso",
+    "context": "during",
+    "text": "The pain is temporary. So is the climb.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_005",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Shift up. Now.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_006",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Every stroke you skip comes due on the next one.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_007",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Do not ease up now that you found your rhythm.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_008",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Push. This is what you train for.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_009",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Your mind wants to quit. Your body can do more.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_010",
+    "mode": "impulso",
+    "context": "during",
+    "text": "You are taking that last rise all the way.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_011",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Do not watch the map. Look ahead.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_012",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Today's effort is tomorrow's level.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_013",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Pedal hard now. Rest later.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_014",
+    "mode": "impulso",
+    "context": "during",
+    "text": "You do not back off when the finish is close.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_015",
+    "mode": "impulso",
+    "context": "during",
+    "text": "More cadence. Less complaining. Go.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_001",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The difference is showing up anyway.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_002",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Nobody gets fit by staying still.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_003",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Do today what makes you better tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_004",
+    "mode": "impulso",
+    "context": "both",
+    "text": "More kilometers, more gains.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_005",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Every day on the bike is a day won.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_006",
+    "mode": "impulso",
+    "context": "both",
+    "text": "No movement, no progress. Simple as that.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_007",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Your level rises when you stop settling.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_008",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Steady riding. Steady results.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_009",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Every route you complete makes you stronger.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_010",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The one who does not stop gets there.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_011",
+    "mode": "impulso",
+    "context": "both",
+    "text": "More road. Fewer excuses.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_012",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Every kilometer today is an edge tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_013",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Do not wait for motivation. Build the habit.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_014",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Progress does not announce itself. It just appears.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_015",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Move your legs. The rest follows.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_001",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your bike is dusty. That is a hint.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_002",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your jersey is not pajamas. Go ride.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_003",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your legs are asking, \"So... when are we leaving?\"",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_004",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Get out now. Netflix will still be there later.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_005",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your saddle misses you. Seriously.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_006",
+    "mode": "humor",
+    "context": "pre",
+    "text": "A short spin will not break records. It does not need to.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_007",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Cycling kit is not home decor.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_008",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Pump those tires. There goes your technical excuse.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_009",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Global warming is not a valid \"too hot\" excuse.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_010",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Leave before laziness wins the debate.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_011",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Fitness apps do not log kilometers by themselves.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_012",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your legs sent an invoice. Pay up.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_013",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Nobody got strong by watching bike videos.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_014",
+    "mode": "humor",
+    "context": "pre",
+    "text": "A headwind builds character. Go.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_015",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Today's excuse is not as good as you think.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_001",
+    "mode": "humor",
+    "context": "during",
+    "text": "Whoever invented climbs clearly did not ride bikes.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_002",
+    "mode": "humor",
+    "context": "during",
+    "text": "Sweating like this cleans the conscience too.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_003",
+    "mode": "humor",
+    "context": "during",
+    "text": "If you are seeing double, maybe drink some water.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_004",
+    "mode": "humor",
+    "context": "during",
+    "text": "That heavy breathing is basically a soundtrack for birds.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_005",
+    "mode": "humor",
+    "context": "during",
+    "text": "The hill is not laughing at you. Laugh at it.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_006",
+    "mode": "humor",
+    "context": "during",
+    "text": "You are going so slow your GPS is rethinking life.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_007",
+    "mode": "humor",
+    "context": "during",
+    "text": "Every kilometer gets you closer to the shower. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_008",
+    "mode": "humor",
+    "context": "during",
+    "text": "Your face says suffering, but you are loving it.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_009",
+    "mode": "humor",
+    "context": "during",
+    "text": "That energy gel tastes awful. Keep pedaling.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_010",
+    "mode": "humor",
+    "context": "during",
+    "text": "Pedal like this hill owes you money.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_011",
+    "mode": "humor",
+    "context": "during",
+    "text": "Your face says stop. Your legs say absolutely not.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_012",
+    "mode": "humor",
+    "context": "during",
+    "text": "Save some air for the finish. Talk less.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_013",
+    "mode": "humor",
+    "context": "during",
+    "text": "That overtake had style. Almost.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_014",
+    "mode": "humor",
+    "context": "during",
+    "text": "The more this hurts, the better the post-ride beer.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_015",
+    "mode": "humor",
+    "context": "during",
+    "text": "You are not slow. You are in auteur pace.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_001",
+    "mode": "humor",
+    "context": "both",
+    "text": "Cycling cures bad moods. Science.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_002",
+    "mode": "humor",
+    "context": "both",
+    "text": "Pedaling is free. The physio, not so much.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_003",
+    "mode": "humor",
+    "context": "both",
+    "text": "Two wheels. Zero drama. Let us go.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_004",
+    "mode": "humor",
+    "context": "both",
+    "text": "If a dog chases you, sprint. Bonus training.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_005",
+    "mode": "humor",
+    "context": "both",
+    "text": "A helmet flattens your hair but saves your head.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_006",
+    "mode": "humor",
+    "context": "both",
+    "text": "Some days are hero days, some are survival days. Both count.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_007",
+    "mode": "humor",
+    "context": "both",
+    "text": "Your GPS lies. You do not.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_008",
+    "mode": "humor",
+    "context": "both",
+    "text": "On a bike, everything has a fix. Except a flat at the worst time.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_009",
+    "mode": "humor",
+    "context": "both",
+    "text": "Saddle soreness is the official unit of hill dignity.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_010",
+    "mode": "humor",
+    "context": "both",
+    "text": "Tight jersey, strong spirit.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_011",
+    "mode": "humor",
+    "context": "both",
+    "text": "You are a cyclist. No extra explanation needed.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_012",
+    "mode": "humor",
+    "context": "both",
+    "text": "Your bike always waits. And never complains.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_013",
+    "mode": "humor",
+    "context": "both",
+    "text": "Pedaling gives you honest hunger. Earn that meal.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_014",
+    "mode": "humor",
+    "context": "both",
+    "text": "A tailwind is the universe giving you a hug.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_015",
+    "mode": "humor",
+    "context": "both",
+    "text": "Any excuse works to start. None can stop you.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_001",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Get off the couch. Now.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_002",
+    "mode": "militar",
+    "context": "pre",
+    "text": "There is no bad weather, only bad gear. Suit up.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_003",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Every day you skip, someone else trains.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_004",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Laziness does not build fitness. The route does.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_005",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No excuses. No detours. Ride.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_006",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Resting today puts you behind tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_007",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Move your legs or fold them. No middle ground.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_008",
+    "mode": "militar",
+    "context": "pre",
+    "text": "People who go far did not wait to feel like it.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_009",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Go. You can solve the rest while pedaling.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_010",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Zero negotiation with laziness. Zero.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_011",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Skip today and you will feel it in a month.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_012",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Your body can do it. Your mind is lying.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_013",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Decide now. Future you will thank you.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_014",
+    "mode": "militar",
+    "context": "pre",
+    "text": "There is no perfect time. There is will or there is not.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_015",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Ride. This is not a suggestion.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_001",
+    "mode": "militar",
+    "context": "during",
+    "text": "Do not stop. Nobody asked you to.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_002",
+    "mode": "militar",
+    "context": "during",
+    "text": "That climb does not beat you. You decide.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_003",
+    "mode": "militar",
+    "context": "during",
+    "text": "Stop on the climb and you climb it twice.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_004",
+    "mode": "militar",
+    "context": "during",
+    "text": "More power. Now. No debate.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_005",
+    "mode": "militar",
+    "context": "during",
+    "text": "It hurts. Good. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_006",
+    "mode": "militar",
+    "context": "during",
+    "text": "When the body says stop, the mind gives orders.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_007",
+    "mode": "militar",
+    "context": "during",
+    "text": "Nobody worth becoming eases up on the rise.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_008",
+    "mode": "militar",
+    "context": "during",
+    "text": "Push now. You can rest at home.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_009",
+    "mode": "militar",
+    "context": "during",
+    "text": "Do not quit now that you already paid the price.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_010",
+    "mode": "militar",
+    "context": "during",
+    "text": "The hardest pedal strokes are the ones that count.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_011",
+    "mode": "militar",
+    "context": "during",
+    "text": "Lower the bars. Raise the pace.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_012",
+    "mode": "militar",
+    "context": "during",
+    "text": "Do not look back. You did not come here for that.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_013",
+    "mode": "militar",
+    "context": "during",
+    "text": "This is what separates who improves from who does not.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_014",
+    "mode": "militar",
+    "context": "during",
+    "text": "Finish the route. No shortcuts.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_015",
+    "mode": "militar",
+    "context": "during",
+    "text": "You are close. Not an excuse to ease up.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_001",
+    "mode": "militar",
+    "context": "both",
+    "text": "You either train or you stagnate. Choose.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_002",
+    "mode": "militar",
+    "context": "both",
+    "text": "No discipline, no fitness. No fitness, nothing.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_003",
+    "mode": "militar",
+    "context": "both",
+    "text": "Motivation is extra. Habit is mandatory.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_004",
+    "mode": "militar",
+    "context": "both",
+    "text": "Your body can take more than you think. Prove it.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_005",
+    "mode": "militar",
+    "context": "both",
+    "text": "No shortcuts. Just kilometers.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_006",
+    "mode": "militar",
+    "context": "both",
+    "text": "You train when you want to improve. Or when you refuse to decline.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_007",
+    "mode": "militar",
+    "context": "both",
+    "text": "You built your current level. Raise the bar.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_008",
+    "mode": "militar",
+    "context": "both",
+    "text": "Comfortable does not get you fit. Uncomfortable does.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_009",
+    "mode": "militar",
+    "context": "both",
+    "text": "Consistency is not negotiated. It is executed.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_010",
+    "mode": "militar",
+    "context": "both",
+    "text": "Excuses are endless. Kilometers are up to you.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_011",
+    "mode": "militar",
+    "context": "both",
+    "text": "Every day you do not ride, you slide backward. That is the rule.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_012",
+    "mode": "militar",
+    "context": "both",
+    "text": "Nobody will hand you the fitness you have to build.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_013",
+    "mode": "militar",
+    "context": "both",
+    "text": "Move your legs. Or stop complaining.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_014",
+    "mode": "militar",
+    "context": "both",
+    "text": "The more you ride, the more you can do. Always.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_015",
+    "mode": "militar",
+    "context": "both",
+    "text": "No real effort, no real result.",
+    "enabled": true
+  }
+]

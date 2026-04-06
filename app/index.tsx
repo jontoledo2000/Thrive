@@ -7,7 +7,7 @@ export default function Index() {
 
   useEffect(() => {
     Storage.isOnboardingDone().then((done) => {
-      setTarget(done ? "/home" : "/onboarding/welcome");
+      setTarget(done ? "/home" : "/onboarding/01-problem");
     });
   }, []);
 

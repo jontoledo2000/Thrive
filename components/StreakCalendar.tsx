@@ -1,15 +1,19 @@
+import { t } from "@/src/i18n";
 import { useEffect, useRef } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
-import { t } from "@/src/i18n";
 
 // Day labels keyed by getDay() index (0=Sunday), loaded from locale
 const getDayLabel = (dayIndex: number) => t(`calendar.days.${dayIndex}`);
 
 type Props = {
   completedDays: number; // consecutive days completed, today included
+  light?: boolean; // light variant (for crema backgrounds)
 };
 
-export default function StreakCalendar({ completedDays }: Props) {
+export default function StreakCalendar({
+  completedDays,
+  light = false,
+}: Props) {
   const scaleAnim = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
@@ -34,8 +38,8 @@ export default function StreakCalendar({ completedDays }: Props) {
     const date = new Date();
     date.setDate(date.getDate() - (6 - i));
     const isToday = i === 6;
-    // Days before today are completed if they fall within the streak window
-    const isCompleted = !isToday && 6 - i < completedDays;
+    // Today and past days within the streak window are completed
+    const isCompleted = 6 - i < completedDays;
     return { label: getDayLabel(date.getDay()), isToday, isCompleted };
   });
 
@@ -43,22 +47,53 @@ export default function StreakCalendar({ completedDays }: Props) {
     <View style={styles.row}>
       {days.map(({ label, isToday, isCompleted }, i) => (
         <View key={i} style={styles.col}>
-          {isToday ? (
+          {isToday && isCompleted ? (
             <Animated.View
-              style={[styles.circle, styles.circleToday, { transform: [{ scale: scaleAnim }] }]}
+              style={[
+                styles.circle,
+                light && styles.circleSmall,
+                styles.circleCompleted,
+                styles.circleTodayBorder,
+                { transform: [{ scale: scaleAnim }] },
+              ]}
             >
-              <Text style={styles.todayLabel}>{label}</Text>
+              <Text style={[styles.checkText, light && styles.checkTextSmall]}>
+                ✓
+              </Text>
             </Animated.View>
+          ) : isToday ? (
+            <Animated.View
+              style={[
+                styles.circle,
+                light && styles.circleSmall,
+                styles.circleToday,
+                { transform: [{ scale: scaleAnim }] },
+              ]}
+            />
           ) : isCompleted ? (
-            <View style={[styles.circle, styles.circleCompleted]}>
-              <Text style={styles.checkText}>✓</Text>
+            <View
+              style={[
+                styles.circle,
+                light && styles.circleSmall,
+                styles.circleCompleted,
+              ]}
+            >
+              <Text style={[styles.checkText, light && styles.checkTextSmall]}>
+                ✓
+              </Text>
             </View>
           ) : (
-            <View style={[styles.circle, styles.circleEmpty]}>
-              <Text style={styles.emptyLabel}>{label}</Text>
-            </View>
+            <View
+              style={[
+                styles.circle,
+                light && styles.circleSmall,
+                light ? styles.circleEmptyLight : styles.circleEmpty,
+              ]}
+            />
           )}
-          <Text style={styles.dayLabel}>{label}</Text>
+          <Text style={[styles.dayLabel, light && styles.dayLabelLight]}>
+            {label}
+          </Text>
         </View>
       ))}
     </View>
@@ -81,6 +116,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  circleSmall: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+  },
   circleCompleted: {
     backgroundColor: "#D4521C",
   },
@@ -89,27 +129,31 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: "#D4521C",
   },
+  circleTodayBorder: {
+    borderWidth: 2,
+    borderColor: "#FFFFFF",
+  },
   circleEmpty: {
-    backgroundColor: "#E8DCC8",
+    backgroundColor: "#3A3226",
+  },
+  circleEmptyLight: {
+    backgroundColor: "#C8A882",
   },
   checkText: {
     fontSize: 14,
     color: "#FFFFFF",
     fontWeight: "700",
   },
-  todayLabel: {
-    fontSize: 10,
-    fontWeight: "700",
-    color: "#D4521C",
+  checkTextSmall: {
+    fontSize: 11,
   },
-  emptyLabel: {
-    fontSize: 10,
-    fontWeight: "500",
-    color: "#8B5E3C",
-  },
+
   dayLabel: {
     fontSize: 9,
     color: "#8B5E3C",
     fontWeight: "500",
+  },
+  dayLabelLight: {
+    color: "#6B5A40",
   },
 });

@@ -1,0 +1,713 @@
+[
+  {
+    "id": "pilates_calma_pre_001",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Mindful movement transforms the body from within.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_pre_002",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Before moving the body, quiet the mind.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_pre_003",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Each breath is the beginning of a new possibility.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_pre_004",
+    "mode": "calma",
+    "context": "pre",
+    "text": "True strength is born in stillness and concentration.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_pre_005",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Today you compete with no one. Just listen to your body.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_pre_006",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Control precedes freedom of movement.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_pre_007",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Breathe deep. The real work is about to begin.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_pre_008",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Today the session starts with intention, not with rush.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_pre_009",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Every movement has a purpose. Give it yours.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_pre_010",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Your body knows more than you think. Listen to it today.",
+    "enabled": true
+  },
+
+  {
+    "id": "pilates_calma_during_001",
+    "mode": "calma",
+    "context": "during",
+    "text": "Feel your center working. That's where all your strength lives.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_during_002",
+    "mode": "calma",
+    "context": "during",
+    "text": "Don't force it. Flow with each rep.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_during_003",
+    "mode": "calma",
+    "context": "during",
+    "text": "Every exhale is a chance to release tension.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_during_004",
+    "mode": "calma",
+    "context": "during",
+    "text": "Precision is worth more than speed.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_during_005",
+    "mode": "calma",
+    "context": "during",
+    "text": "Stay calm even when the exercise gets hard.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_during_006",
+    "mode": "calma",
+    "context": "during",
+    "text": "Connect with your body through every inch of the movement.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_during_007",
+    "mode": "calma",
+    "context": "during",
+    "text": "An active core is your anchor. Never forget it.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_during_008",
+    "mode": "calma",
+    "context": "during",
+    "text": "Less is more when technique is perfect.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_during_009",
+    "mode": "calma",
+    "context": "during",
+    "text": "Breathe. Move. Done with intention.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_during_010",
+    "mode": "calma",
+    "context": "during",
+    "text": "Your mind leads. Your body follows. Together they're unstoppable.",
+    "enabled": true
+  },
+
+  {
+    "id": "pilates_calma_both_001",
+    "mode": "calma",
+    "context": "both",
+    "text": "Pilates isn't about what you do — it's about how you do it.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_both_002",
+    "mode": "calma",
+    "context": "both",
+    "text": "Quiet consistency builds extraordinary bodies.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_both_003",
+    "mode": "calma",
+    "context": "both",
+    "text": "Where attention goes, energy flows.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_both_004",
+    "mode": "calma",
+    "context": "both",
+    "text": "A well-aligned body is a free body.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_calma_both_005",
+    "mode": "calma",
+    "context": "both",
+    "text": "Calm isn't weakness. It's the foundation of everything else.",
+    "enabled": true
+  },
+
+  {
+    "id": "pilates_impulso_pre_001",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Today you'll find out just how strong your core really is.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_pre_002",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The work you do today shows up in weeks. Don't stop.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_pre_003",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Switch your body on. Start with everything you've got.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_pre_004",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Every Pilates session gives you back control of your body.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_pre_005",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Today you train what nobody sees: deep strength.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_pre_006",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Engage, breathe, push. Your powerhouse will thank you.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_pre_007",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Ready to feel every muscle working? Let's go.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_pre_008",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Today's discipline is tomorrow's freedom.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_pre_009",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Control the movement. Don't let the movement control you.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_pre_010",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Every clean rep builds perfect posture.",
+    "enabled": true
+  },
+
+  {
+    "id": "pilates_impulso_during_001",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Hold the tension. This is where the change happens.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_during_002",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Don't let it drop. Core active, always.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_during_003",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Feel the burn. It means it's working.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_during_004",
+    "mode": "impulso",
+    "context": "during",
+    "text": "One more rep. Just one more. You can do it.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_during_005",
+    "mode": "impulso",
+    "context": "during",
+    "text": "The body says stop. You decide to keep going.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_during_006",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Full focus. Here and now. Nothing else matters.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_during_007",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Every inch of controlled movement counts.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_during_008",
+    "mode": "impulso",
+    "context": "during",
+    "text": "The discomfort is temporary. The strength you gain is permanent.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_during_009",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Breathe harder. Work harder.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_during_010",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Your core is stronger than you think. Prove it.",
+    "enabled": true
+  },
+
+  {
+    "id": "pilates_impulso_both_001",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Pilates changes bodies other workouts can't.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_both_002",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Consistency is the only trick there is.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_both_003",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Small movements. Big results.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_both_004",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Your posture speaks before you open your mouth. Take care of it.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_impulso_both_005",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The strength no one sees is the one that matters most.",
+    "enabled": true
+  },
+
+  {
+    "id": "pilates_humor_pre_001",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Pilates: where you discover muscles you didn't know existed.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_pre_002",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Today you'll pretend you know what 'powerhouse' means.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_pre_003",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Prepare to look like a wet noodle in some exercises.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_pre_004",
+    "mode": "humor",
+    "context": "pre",
+    "text": "The instructor says 'neutral spine.' You think: which spine?",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_pre_005",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Today I'm stretching so much I might gain an inch.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_pre_006",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Pilates: the only class where staying still is the hardest exercise.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_pre_007",
+    "mode": "humor",
+    "context": "pre",
+    "text": "If the Reformer speaks to me, I'll listen.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_pre_008",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Spoiler: tomorrow you'll be sore in muscles you didn't know about.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_pre_009",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Off to Pilates. Like the gym, but make it elegant.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_pre_010",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Today's challenge: not passing gas during the Hundred.",
+    "enabled": true
+  },
+
+  {
+    "id": "pilates_humor_during_001",
+    "mode": "humor",
+    "context": "during",
+    "text": "Nobody was born knowing the Teaser. Least of all me.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_during_002",
+    "mode": "humor",
+    "context": "during",
+    "text": "If you're shaking, it's working. That's what I tell myself.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_during_003",
+    "mode": "humor",
+    "context": "during",
+    "text": "My abs are in there. They're just shy.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_during_004",
+    "mode": "humor",
+    "context": "during",
+    "text": "'Scoop your belly.' Sure. Into where exactly?",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_during_005",
+    "mode": "humor",
+    "context": "during",
+    "text": "This looks easy from the outside. From the inside, different story.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_during_006",
+    "mode": "humor",
+    "context": "during",
+    "text": "My hip says hi. I tell it: stay in your lane.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_during_007",
+    "mode": "humor",
+    "context": "during",
+    "text": "I'm not shaking. My body is just vibrating at a higher frequency.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_during_008",
+    "mode": "humor",
+    "context": "during",
+    "text": "Two reps left. Lie. Ten reps left. But you survive.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_during_009",
+    "mode": "humor",
+    "context": "during",
+    "text": "If the body protests, it's been too long. Double the credit.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_during_010",
+    "mode": "humor",
+    "context": "during",
+    "text": "I do Pilates to balance out everything else. Perfectly balanced.",
+    "enabled": true
+  },
+
+  {
+    "id": "pilates_humor_both_001",
+    "mode": "humor",
+    "context": "both",
+    "text": "Pilates: the sport that makes you feel like a dancer even in sweats.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_both_002",
+    "mode": "humor",
+    "context": "both",
+    "text": "My core and I have a complicated relationship, but we're working on it.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_both_003",
+    "mode": "humor",
+    "context": "both",
+    "text": "The body has muscle memory. Mine seems to have amnesia.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_both_004",
+    "mode": "humor",
+    "context": "both",
+    "text": "Looks like rest. Your fascia disagrees.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_humor_both_005",
+    "mode": "humor",
+    "context": "both",
+    "text": "Pilates makes you aware of muscles you used to happily ignore.",
+    "enabled": true
+  },
+
+  {
+    "id": "pilates_militar_pre_001",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No excuses. The mat is waiting. Move.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_pre_002",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Today there's no negotiating with the pain. You go through it.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_pre_003",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Correct posture isn't asked for. It's demanded.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_pre_004",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Every session you skip is a step back. Not today.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_pre_005",
+    "mode": "militar",
+    "context": "pre",
+    "text": "A weak body is built on excuses. A strong one, on Pilates.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_pre_006",
+    "mode": "militar",
+    "context": "pre",
+    "text": "You didn't come to take photos. You came to work.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_pre_007",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Total control. From rep one to rep last.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_pre_008",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Results aren't given. They're earned on the mat.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_pre_009",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Train today even if you don't feel like it. Tomorrow you'll thank yourself.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_pre_010",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Put the phone down. Focus. Begin.",
+    "enabled": true
+  },
+
+  {
+    "id": "pilates_militar_during_001",
+    "mode": "militar",
+    "context": "during",
+    "text": "Don't drop that belly. Not one centimeter.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_during_002",
+    "mode": "militar",
+    "context": "during",
+    "text": "The shake means it's working. Hold.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_during_003",
+    "mode": "militar",
+    "context": "during",
+    "text": "Finish the set. No pauses. No excuses.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_during_004",
+    "mode": "militar",
+    "context": "during",
+    "text": "The discomfort you feel right now is progress. Don't give in.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_during_005",
+    "mode": "militar",
+    "context": "during",
+    "text": "Core engaged is not optional. It's the foundation of everything.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_during_006",
+    "mode": "militar",
+    "context": "during",
+    "text": "Two more reps. Fatigue doesn't exist yet.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_during_007",
+    "mode": "militar",
+    "context": "during",
+    "text": "Perfect technique or you repeat it. No middle ground.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_during_008",
+    "mode": "militar",
+    "context": "during",
+    "text": "Focus. If your mind wanders, your body gives up. Come back.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_during_009",
+    "mode": "militar",
+    "context": "during",
+    "text": "Don't breathe chaotically. Control the air like you control the movement.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_during_010",
+    "mode": "militar",
+    "context": "during",
+    "text": "Muscle burn is feedback. Listen and keep going.",
+    "enabled": true
+  },
+
+  {
+    "id": "pilates_militar_both_001",
+    "mode": "militar",
+    "context": "both",
+    "text": "The body you want demands the work you avoid.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_both_002",
+    "mode": "militar",
+    "context": "both",
+    "text": "Discipline in Pilates spreads to every other area of your life.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_both_003",
+    "mode": "militar",
+    "context": "both",
+    "text": "Without consistency there is no transformation. Full stop.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_both_004",
+    "mode": "militar",
+    "context": "both",
+    "text": "An aligned body isn't a luxury. It's an obligation to yourself.",
+    "enabled": true
+  },
+  {
+    "id": "pilates_militar_both_005",
+    "mode": "militar",
+    "context": "both",
+    "text": "Either you control your body, or time does. Choose.",
+    "enabled": true
+  }
+]

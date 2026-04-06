@@ -1,10 +1,10 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getLocales } from "expo-localization";
 import { I18n } from "i18n-js/dist/require";
-import en from "../locales/en.json";
-import es from "../locales/es.json";
+import enCommon from "../locales/en/common.json";
+import esCommon from "../locales/es/common.json";
 
-const i18n = new I18n({ es, en });
+const i18n = new I18n({ es: esCommon, en: enCommon });
 i18n.locale = getLocales()[0]?.languageCode ?? "es";
 i18n.enableFallback = true;
 i18n.defaultLocale = "es";

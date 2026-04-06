@@ -1,70 +1,80 @@
+import { ScreenHeader } from "@/components/ScreenHeader";
 import StreakCalendar from "@/components/StreakCalendar";
 import i18n, { t } from "@/src/i18n";
-import {
-    cancelNotifications,
-    requestPermissions,
-    scheduleDailyNotification,
-} from "@/src/notifications";
+import { scheduleReminders } from "@/src/notifications";
+import { Mode } from "@/src/quotes";
 import { Storage } from "@/src/storage";
+import { useTheme } from "@/src/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import * as Haptics from "expo-haptics";
 import * as Linking from "expo-linking";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
     Animated,
+    Dimensions,
+    Keyboard,
+    KeyboardAvoidingView,
     Modal,
+    Platform,
     ScrollView,
     StyleSheet,
-    Switch,
     Text,
+    TextInput,
     TouchableOpacity,
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const SPORT_KEYS = ["running", "gym", "yoga", "cycling"] as const;
+const { width: screenWidth } = Dimensions.get("window");
+const CARD_WIDTH = (screenWidth - 52) / 2;
+
+const SPORT_KEYS = [
+  "running",
+  "gym",
+  "yoga",
+  "cycling",
+  "pilates",
+  "crossfit",
+] as const;
 type SportKey = (typeof SPORT_KEYS)[number];
+
+const MODE_KEYS: Mode[] = ["calma", "impulso", "humor", "militar"];
 
 const LANG_KEYS = ["es", "en"] as const;
 type LangKey = (typeof LANG_KEYS)[number];
 
-function formatTime(date: Date): string {
-  if (!(date instanceof Date) || isNaN(date.getTime())) return "07:00";
-  const h = date.getHours().toString().padStart(2, "0");
-  const m = date.getMinutes().toString().padStart(2, "0");
-  return `${h}:${m}`;
-}
+type ColorScheme = "light" | "dark" | "system";
 
-// ─── Flame icon ───────────────────────────────────────────────────────────────
+const SPORT_ICONS: Record<SportKey, keyof typeof Ionicons.glyphMap> = {
+  running: "walk-outline",
+  gym: "barbell-outline",
+  yoga: "body-outline",
+  cycling: "bicycle-outline",
+  pilates: "fitness-outline",
+  crossfit: "flash-outline",
+};
 
-function FlameIcon() {
-  return (
-    <View style={{ alignItems: "center" }}>
-      <View
-        style={{
-          width: 0,
-          height: 0,
-          borderLeftWidth: 8,
-          borderRightWidth: 8,
-          borderBottomWidth: 16,
-          borderLeftColor: "transparent",
-          borderRightColor: "transparent",
-          borderBottomColor: "#D4521C",
-        }}
-      />
-      <View
-        style={{
-          width: 14,
-          height: 7,
-          backgroundColor: "#D4521C",
-          borderBottomLeftRadius: 4,
-          borderBottomRightRadius: 4,
-        }}
-      />
-    </View>
-  );
-}
+const MODES_META: Record<Mode, { labelKey: string; descKey: string }> = {
+  calma: { labelKey: "modes.calma", descKey: "modes.desc_calma" },
+  impulso: { labelKey: "modes.impulso", descKey: "modes.desc_impulso" },
+  humor: { labelKey: "modes.humor", descKey: "modes.desc_humor" },
+  militar: { labelKey: "modes.militar", descKey: "modes.desc_militar" },
+};
+
+const THEMES_META: {
+  id: ColorScheme;
+  labelKey: string;
+  icon: keyof typeof Ionicons.glyphMap;
+}[] = [
+  { id: "light", labelKey: "profile.theme_light", icon: "sunny-outline" },
+  { id: "dark", labelKey: "profile.theme_dark", icon: "moon-outline" },
+  {
+    id: "system",
+    labelKey: "profile.theme_system",
+    icon: "phone-portrait-outline",
+  },
+];
 
 // ─── Animated bottom sheet ────────────────────────────────────────────────────
 
@@ -77,6 +87,7 @@ function BottomSheet({
   onClose: () => void;
   children: React.ReactNode;
 }) {
+  const { theme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const slideAnim = useRef(new Animated.Value(300)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
@@ -113,7 +124,7 @@ function BottomSheet({
         }),
       ]).start(() => setMounted(false));
     }
-  }, [visible]);
+  }, [fadeAnim, mounted, slideAnim, visible]);
 
   if (!mounted) return null;
 
@@ -124,355 +135,663 @@ function BottomSheet({
       transparent
       onRequestClose={onClose}
     >
-      <View style={sheet.root}>
-        {/* Tap-to-close area */}
+      <Animated.View
+        style={[StyleSheet.absoluteFill, sheet.overlay, { opacity: fadeAnim }]}
+        pointerEvents="none"
+      />
+      <KeyboardAvoidingView
+        style={sheet.root}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
         <TouchableOpacity
-          style={StyleSheet.absoluteFill}
+          style={{ flex: 1 }}
           activeOpacity={1}
           onPress={onClose}
         />
-        {/* Animated dim overlay — visual only */}
         <Animated.View
           style={[
-            StyleSheet.absoluteFill,
-            sheet.overlay,
-            { opacity: fadeAnim },
+            sheet.container,
+            {
+              backgroundColor: theme.background,
+              transform: [{ translateY: slideAnim }],
+            },
           ]}
-          pointerEvents="none"
-        />
-        {/* Animated sheet */}
-        <Animated.View
-          style={[sheet.container, { transform: [{ translateY: slideAnim }] }]}
-          onStartShouldSetResponder={() => true}
         >
           {children}
         </Animated.View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
 
-// ─── Settings item ────────────────────────────────────────────────────────────
-
-function SettingsItem({
-  label,
-  value,
+function SheetOption({
+  title,
+  description,
+  selected,
   onPress,
-  right,
-  isLast,
 }: {
-  label: string;
-  value?: string;
-  onPress?: () => void;
-  right?: React.ReactNode;
-  isLast?: boolean;
+  title: string;
+  description: string;
+  selected: boolean;
+  onPress: () => void;
 }) {
+  const { theme } = useTheme();
   return (
-    <>
-      <TouchableOpacity
-        style={styles.item}
-        onPress={onPress}
-        disabled={!onPress}
-        activeOpacity={0.7}
+    <TouchableOpacity
+      style={[
+        styles.sheetOption,
+        {
+          backgroundColor: selected
+            ? theme.backgroundDark
+            : theme.backgroundCard,
+        },
+      ]}
+      onPress={() => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+        onPress();
+      }}
+      activeOpacity={0.8}
+    >
+      <View style={styles.sheetOptionRow}>
+        <Text
+          style={[
+            styles.sheetOptionTitle,
+            selected && styles.sheetOptionTitleSelected,
+          ]}
+        >
+          {title}
+        </Text>
+        <View
+          style={[
+            styles.sheetOptionCircle,
+            selected && styles.sheetOptionCircleSelected,
+          ]}
+        />
+      </View>
+      <Text
+        style={[
+          styles.sheetOptionDesc,
+          selected && styles.sheetOptionDescSelected,
+        ]}
       >
-        <Text style={styles.itemLabel}>{label}</Text>
-        {right ??
-          (value !== undefined ? (
-            <Text style={styles.itemValue}>{value}</Text>
-          ) : null)}
-      </TouchableOpacity>
-      {!isLast && <View style={styles.separator} />}
-    </>
+        {description}
+      </Text>
+    </TouchableOpacity>
   );
 }
 
 // ─── Screen ───────────────────────────────────────────────────────────────────
 
 export default function Settings() {
+  const { theme, themeMode, setThemeMode } = useTheme();
   const [sport, setSport] = useState<SportKey>("running");
-  const [notificationHour, setNotificationHour] = useState<string | null>(null);
-  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
-  const [language, setLanguage] = useState<LangKey>("es");
+  const [modes, setModes] = useState<Mode[]>(["impulso"]);
   const [streak, setStreak] = useState(0);
+  const [userName, setUserName] = useState("");
+  const [language, setLanguage] = useState<LangKey>("es");
 
-  const [sportModalVisible, setSportModalVisible] = useState(false);
-  const [timeModalVisible, setTimeModalVisible] = useState(false);
-  const [langModalVisible, setLangModalVisible] = useState(false);
+  const [sportSheetVisible, setSportSheetVisible] = useState(false);
+  const [modeSheetVisible, setModeSheetVisible] = useState(false);
+  const [nameSheetVisible, setNameSheetVisible] = useState(false);
+  const [themeSheetVisible, setThemeSheetVisible] = useState(false);
+  const [langSheetVisible, setLangSheetVisible] = useState(false);
 
-  const [pickerTime, setPickerTime] = useState<Date>(() => {
-    const d = new Date();
-    d.setHours(7, 0, 0, 0);
-    return d;
-  });
+  const [nameInput, setNameInput] = useState("");
+
+  const modeShakeAnims = useRef(
+    Object.fromEntries(
+      MODE_KEYS.map((k) => [k, new Animated.Value(0)]),
+    ) as Record<Mode, Animated.Value>,
+  ).current;
+
+  function triggerShake(anim: Animated.Value) {
+    Animated.sequence([
+      Animated.timing(anim, {
+        toValue: 6,
+        duration: 50,
+        useNativeDriver: true,
+      }),
+      Animated.timing(anim, {
+        toValue: -6,
+        duration: 50,
+        useNativeDriver: true,
+      }),
+      Animated.timing(anim, {
+        toValue: 4,
+        duration: 50,
+        useNativeDriver: true,
+      }),
+      Animated.timing(anim, {
+        toValue: -4,
+        duration: 50,
+        useNativeDriver: true,
+      }),
+      Animated.timing(anim, {
+        toValue: 0,
+        duration: 50,
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }
 
   useEffect(() => {
     (async () => {
-      const [storedSport, storedHour, storedLang, storedStreak] =
+      const [storedSport, storedStreak, storedModes, storedName, storedLang] =
         await Promise.all([
           Storage.getSport(),
-          Storage.getNotificationHour(),
-          Storage.getLanguage(),
           Storage.getStreak(),
+          Storage.getModes(),
+          Storage.getName(),
+          Storage.getLanguage(),
         ]);
       if (storedSport) setSport(storedSport as SportKey);
-      if (storedHour) {
-        setNotificationHour(storedHour);
-        setNotificationsEnabled(true);
-        const [h, m] = storedHour.split(":").map(Number);
-        const d = new Date();
-        d.setHours(h, m, 0, 0);
-        setPickerTime(d);
-      }
-      setLanguage(((storedLang ?? i18n.locale) as LangKey) ?? "es");
+      setModes(storedModes);
       setStreak(storedStreak);
+      setUserName(storedName ?? "");
+      setNameInput(storedName ?? "");
+      setLanguage(((storedLang ?? i18n.locale) as LangKey) ?? "es");
     })();
   }, []);
 
   const handleSelectSport = async (key: SportKey) => {
     await Storage.setSport(key);
     setSport(key);
-    const hour = await Storage.getNotificationHour();
-    if (hour) await scheduleDailyNotification(hour);
-    setSportModalVisible(false);
+    const reminders = await Storage.getReminders();
+    const active = reminders.filter((r) => r.enabled);
+    if (active.length > 0) await scheduleReminders(active, key);
+    setSportSheetVisible(false);
   };
 
-  const handleConfirmTime = async () => {
-    const formatted = formatTime(pickerTime);
-    const granted = await requestPermissions();
-    if (granted) {
-      await Storage.setNotificationHour(formatted);
-      await scheduleDailyNotification(formatted);
-      setNotificationHour(formatted);
-      setNotificationsEnabled(true);
-    }
-    setTimeModalVisible(false);
+  const handleToggleMode = (key: Mode) => {
+    setModes((prev) => {
+      if (prev.includes(key)) {
+        if (prev.length === 1) {
+          triggerShake(modeShakeAnims[key]);
+          return prev;
+        }
+        return prev.filter((k) => k !== key);
+      }
+      return [...prev, key];
+    });
   };
 
-  const handleToggleNotifications = async (value: boolean) => {
-    if (value) {
-      setTimeModalVisible(true);
-    } else {
-      await cancelNotifications();
-      await Storage.clearNotificationHour();
-      setNotificationHour(null);
-      setNotificationsEnabled(false);
-    }
+  const handleCloseModeSheet = async () => {
+    await Storage.setModes(modes);
+    setModeSheetVisible(false);
+  };
+
+  const handleSaveName = async () => {
+    const trimmed = nameInput.trim();
+    if (!trimmed) return;
+    await Storage.setName(trimmed);
+    setUserName(trimmed);
+    Keyboard.dismiss();
+    setNameSheetVisible(false);
+  };
+
+  const handleSelectColorScheme = async (id: ColorScheme) => {
+    await setThemeMode(id);
+    setThemeSheetVisible(false);
   };
 
   const handleSelectLanguage = async (key: LangKey) => {
     await Storage.setLanguage(key);
     setLanguage(key);
     i18n.locale = key;
-    setLangModalVisible(false);
+    setLangSheetVisible(false);
   };
 
-  return (
-    <SafeAreaView style={styles.safe}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity
-          onPress={() => router.back()}
-          style={styles.backBtn}
-          activeOpacity={0.7}
-        >
-          <Text style={styles.backIcon}>←</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>{t("settings.profile")}</Text>
-      </View>
+  // Computed labels
+  const sportLabel = t(`onboarding.sport.${sport}`) as string;
+  const modesLabel = modes.map((k) => t(`modes.${k}`) as string).join(" · ");
+  const themeLabel = t(`profile.theme_${themeMode}`) as string;
+  const langLabel = t(`settings.languages.${language}`) as string;
 
-      {/* Profile — streak section */}
-      <View style={styles.profileSection}>
-        <View style={styles.profileStreakCard}>
-          <View style={styles.profileLeft}>
-            <View style={styles.profileAvatar}>
-              <Ionicons name="person" size={18} color="#F5F0E8" />
-            </View>
-            <View>
-              <Text style={styles.profileTitle}>{t("settings.profile")}</Text>
-              <Text style={styles.profileSubtitle}>
-                {t("settings.sections.training")}
-              </Text>
-            </View>
-          </View>
-          <View style={styles.profileStreakBadge}>
-            <FlameIcon />
-            <Text style={styles.profileStreakNum}>{streak}</Text>
-            <Text style={styles.profileStreakCap}>
-              {t("home.streak_modal.days")}
-            </Text>
-          </View>
-        </View>
-        <View style={styles.profileCalendarCard}>
-          <StreakCalendar completedDays={streak} />
-        </View>
-        {streak > 0 && (
-          <Text style={styles.profileMsg}>
-            {t("home.streak_modal.message", { days: streak })}
-          </Text>
-        )}
-      </View>
+  const CONFIG_ITEMS = [
+    {
+      icon: "person-outline" as const,
+      labelKey: "profile.name",
+      value: userName,
+      onPress: () => {
+        setNameInput(userName);
+        setNameSheetVisible(true);
+      },
+    },
+    {
+      icon: "barbell-outline" as const,
+      labelKey: "profile.sport",
+      value: sportLabel,
+      onPress: () => setSportSheetVisible(true),
+    },
+    {
+      icon: "flash-outline" as const,
+      labelKey: "profile.mode",
+      value: modesLabel,
+      onPress: () => setModeSheetVisible(true),
+    },
+    {
+      icon: "contrast-outline" as const,
+      labelKey: "profile.theme",
+      value: themeLabel,
+      onPress: () => setThemeSheetVisible(true),
+    },
+    {
+      icon: "language-outline" as const,
+      labelKey: "profile.language",
+      value: langLabel,
+      onPress: () => setLangSheetVisible(true),
+    },
+  ] as const;
+
+  const QUICK_ACTIONS = [
+    {
+      icon: "apps-outline" as const,
+      labelKey: "settings.app_icon",
+      badge: true,
+    },
+    {
+      icon: "notifications-outline" as const,
+      labelKey: "settings.reminders",
+      route: "/reminders",
+    },
+    {
+      icon: "grid-outline" as const,
+      labelKey: "profile.widgets",
+      badge: true,
+    },
+  ];
+
+  return (
+    <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
+      <ScreenHeader
+        title={t("settings.profile")}
+        onBack={() => router.back()}
+      />
 
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
       >
-        {/* Tu entrenamiento */}
-        <Text style={styles.sectionHeader}>
-          {t("settings.sections.training").toUpperCase()}
-        </Text>
-        <View style={styles.card}>
-          <SettingsItem
-            label={t("settings.sport")}
-            value={t(`onboarding.sport.sports.${sport}`)}
-            onPress={() => setSportModalVisible(true)}
+        {/* Tu racha */}
+        <View
+          style={[styles.streakCard, { backgroundColor: theme.backgroundDark }]}
+        >
+          <View style={styles.streakTopRow}>
+            <Ionicons name="flame" size={36} color="#D4521C" />
+            <Text style={styles.streakNum}>{streak}</Text>
+            <Text style={styles.streakDaysLabel}>
+              {t("home.streak_modal.days")}
+            </Text>
+          </View>
+          <Text style={[styles.streakTitle, { color: theme.textMuted }]}>
+            {t("home.streak_modal.title")}
+          </Text>
+          <View
+            style={[styles.streakSeparator, { backgroundColor: theme.border }]}
           />
-          <View style={styles.separator} />
-          <SettingsItem
-            label={t("settings.notification_time")}
-            value={notificationHour ?? "—"}
-            onPress={() => setTimeModalVisible(true)}
-            isLast
-          />
+          <StreakCalendar completedDays={streak} />
         </View>
 
-        {/* Notificaciones */}
-        <Text style={styles.sectionHeader}>
-          {t("settings.sections.notifications").toUpperCase()}
+        {/* Acciones rápidas */}
+        <Text style={[styles.sectionHeader, { color: theme.textMuted }]}>
+          {(t("profile.quick_actions") as string).toUpperCase()}
         </Text>
-        <View style={styles.card}>
-          <SettingsItem
-            label={t("settings.notifications")}
-            right={
-              <Switch
-                value={notificationsEnabled}
-                onValueChange={handleToggleNotifications}
-                trackColor={{ false: "#D4C5A9", true: "#D4521C" }}
-                thumbColor="#FFFFFF"
-              />
-            }
-            isLast
-          />
+        <View style={styles.quickGrid}>
+          {QUICK_ACTIONS.map((item) => {
+            const hasRoute = "route" in item;
+            return (
+              <TouchableOpacity
+                key={item.labelKey}
+                style={[
+                  styles.quickCard,
+                  { width: CARD_WIDTH, backgroundColor: theme.backgroundCard },
+                ]}
+                onPress={
+                  hasRoute
+                    ? () => {
+                        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                        if (item.labelKey === "saved.title") {
+                          router.push({
+                            pathname: "/(tabs)/saved" as any,
+                            params: { from: "settings" },
+                          });
+                        } else {
+                          router.push(item.route as string);
+                        }
+                      }
+                    : undefined
+                }
+                disabled={!hasRoute}
+                activeOpacity={hasRoute ? 0.8 : 1}
+              >
+                <Ionicons name={item.icon} size={22} color="#D4521C" />
+                <View>
+                  <Text style={[styles.quickCardLabel, { color: theme.text }]}>
+                    {t(item.labelKey) as string}
+                  </Text>
+                  {"badge" in item && item.badge && (
+                    <View style={styles.badge}>
+                      <Text style={styles.badgeText}>
+                        {t("saved.coming_soon") as string}
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              </TouchableOpacity>
+            );
+          })}
         </View>
 
-        {/* Idioma */}
-        <Text style={styles.sectionHeader}>
-          {t("settings.sections.language").toUpperCase()}
+        {/* Configuración */}
+        <Text style={[styles.sectionHeader, { color: theme.textMuted }]}>
+          {(t("profile.configuration") as string).toUpperCase()}
         </Text>
-        <View style={styles.card}>
-          <SettingsItem
-            label={t("settings.language")}
-            value={t(`settings.languages.${language}`)}
-            onPress={() => setLangModalVisible(true)}
-            isLast
-          />
+        <View style={[styles.card, { backgroundColor: theme.backgroundCard }]}>
+          {CONFIG_ITEMS.map((item, idx) => (
+            <View key={item.labelKey}>
+              <TouchableOpacity
+                style={styles.configItem}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                  item.onPress();
+                }}
+                activeOpacity={0.7}
+              >
+                <Ionicons
+                  name={item.icon}
+                  size={18}
+                  color={theme.textMuted}
+                  style={styles.configIcon}
+                />
+                <Text style={[styles.configLabel, { color: theme.text }]}>
+                  {t(item.labelKey) as string}
+                </Text>
+                <Text
+                  style={[styles.configValue, { color: theme.textMuted }]}
+                  numberOfLines={1}
+                >
+                  {item.value}
+                </Text>
+                <Text
+                  style={[styles.configChevron, { color: theme.textMuted }]}
+                >
+                  ›
+                </Text>
+              </TouchableOpacity>
+              {idx < CONFIG_ITEMS.length - 1 && (
+                <View
+                  style={[
+                    styles.separator,
+                    { backgroundColor: theme.separator },
+                  ]}
+                />
+              )}
+            </View>
+          ))}
         </View>
 
-        {/* Sobre la app */}
-        <Text style={styles.sectionHeader}>
-          {t("settings.sections.about").toUpperCase()}
+        {/* Legal */}
+        <Text style={[styles.sectionHeader, { color: theme.textMuted }]}>
+          {(t("profile.legal") as string).toUpperCase()}
         </Text>
-        <View style={styles.card}>
-          <SettingsItem
-            label={t("settings.rate_app")}
-            value="›"
-            onPress={() =>
+        <View style={[styles.card, { backgroundColor: theme.backgroundCard }]}>
+          <TouchableOpacity
+            style={styles.configItem}
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
               Linking.openURL(
-                "https://apps.apple.com/app/motivaapp/id0000000000",
-              )
-            }
+                "https://project-tr21h.vercel.app/privacy-en.html",
+              );
+            }}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.configLabel, { color: theme.text }]}>
+              {t("profile.privacy") as string}
+            </Text>
+            <Text style={[styles.configChevron, { color: theme.textMuted }]}>
+              ›
+            </Text>
+          </TouchableOpacity>
+          <View
+            style={[styles.separator, { backgroundColor: theme.separator }]}
           />
-          <View style={styles.separator} />
-          <SettingsItem label={t("settings.version")} value="1.0.0" isLast />
+          <TouchableOpacity
+            style={styles.configItem}
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              Linking.openURL("https://project-tr21h.vercel.app/terms-en.html");
+            }}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.configLabel, { color: theme.text }]}>
+              {t("profile.terms") as string}
+            </Text>
+            <Text style={[styles.configChevron, { color: theme.textMuted }]}>
+              ›
+            </Text>
+          </TouchableOpacity>
+          <View
+            style={[styles.separator, { backgroundColor: theme.separator }]}
+          />
+          <TouchableOpacity
+            style={styles.configItem}
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              Linking.openURL(
+                "https://apps.apple.com/app/thrive-sport/id0000000000",
+              );
+            }}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.configLabel, { color: theme.text }]}>
+              {t("profile.rate") as string}
+            </Text>
+            <Text style={[styles.configChevron, { color: theme.textMuted }]}>
+              ›
+            </Text>
+          </TouchableOpacity>
+          <View
+            style={[styles.separator, { backgroundColor: theme.separator }]}
+          />
+          <View style={styles.configItem}>
+            <Text style={[styles.configLabel, { color: theme.text }]}>
+              {t("profile.version") as string}
+            </Text>
+            <Text style={[styles.configValue, { color: theme.textMuted }]}>
+              1.0.0
+            </Text>
+          </View>
         </View>
       </ScrollView>
 
+      {/* Name sheet */}
+      <BottomSheet
+        visible={nameSheetVisible}
+        onClose={() => setNameSheetVisible(false)}
+      >
+        <View style={[styles.handle, { backgroundColor: theme.border }]} />
+        <Text style={[styles.sheetTitle, { color: theme.text }]}>
+          {t("profile.name") as string}
+        </Text>
+        <TextInput
+          style={[
+            styles.nameInput,
+            { backgroundColor: theme.backgroundCard, color: theme.text },
+          ]}
+          value={nameInput}
+          onChangeText={setNameInput}
+          placeholder={t("onboarding.name.placeholder") as string}
+          placeholderTextColor={theme.textMuted}
+          autoFocus
+          returnKeyType="done"
+          onSubmitEditing={handleSaveName}
+        />
+        <TouchableOpacity
+          style={styles.confirmBtn}
+          onPress={handleSaveName}
+          activeOpacity={0.9}
+        >
+          <Text style={styles.confirmBtnText}>
+            {t("my_quotes.save") as string}
+          </Text>
+        </TouchableOpacity>
+      </BottomSheet>
+
       {/* Sport sheet */}
       <BottomSheet
-        visible={sportModalVisible}
-        onClose={() => setSportModalVisible(false)}
+        visible={sportSheetVisible}
+        onClose={() => setSportSheetVisible(false)}
       >
-        <View style={styles.handle} />
-        <Text style={styles.sheetTitle}>{t("settings.sport")}</Text>
+        <View style={[styles.handle, { backgroundColor: theme.border }]} />
+        <Text style={[styles.sheetTitle, { color: theme.text }]}>
+          {t("profile.sport") as string}
+        </Text>
         {SPORT_KEYS.map((key) => (
           <TouchableOpacity
             key={key}
             style={[
               styles.sheetItem,
-              sport === key && styles.sheetItemSelected,
+              {
+                backgroundColor:
+                  sport === key ? theme.backgroundDark : theme.backgroundCard,
+              },
             ]}
-            onPress={() => handleSelectSport(key)}
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              handleSelectSport(key);
+            }}
             activeOpacity={0.8}
           >
             <Text
               style={[
                 styles.sheetItemText,
-                sport === key && styles.sheetItemTextSelected,
+                { color: sport === key ? "#FFFFFF" : theme.textSecondary },
               ]}
             >
-              {t(`onboarding.sport.sports.${key}`)}
+              {t(`onboarding.sport.${key}`) as string}
             </Text>
           </TouchableOpacity>
         ))}
       </BottomSheet>
 
-      {/* Time picker sheet */}
-      <BottomSheet
-        visible={timeModalVisible}
-        onClose={() => setTimeModalVisible(false)}
-      >
-        <View style={styles.handle} />
-        <Text style={styles.sheetTitle}>{t("settings.notification_time")}</Text>
-        <View style={styles.pickerCard}>
-          <DateTimePicker
-            value={pickerTime}
-            mode="time"
-            display="spinner"
-            themeVariant="dark"
-            onChange={(_, selected) => {
-              if (selected) setPickerTime(selected);
-            }}
-            style={styles.picker}
-          />
-        </View>
-        <Text style={styles.arrivalText}>
-          {t("onboarding.notifications.arrival")}{" "}
-          <Text style={styles.arrivalTime}>{formatTime(pickerTime)}</Text>
+      {/* Mode sheet */}
+      <BottomSheet visible={modeSheetVisible} onClose={handleCloseModeSheet}>
+        <View style={[styles.handle, { backgroundColor: theme.border }]} />
+        <Text style={[styles.sheetTitle, { color: theme.text }]}>
+          {t("modes.title") as string}
         </Text>
-        <TouchableOpacity
-          style={styles.confirmBtn}
-          onPress={handleConfirmTime}
-          activeOpacity={0.85}
-        >
-          <Text style={styles.confirmBtnText}>
-            {t("onboarding.notifications.activate")}
-          </Text>
-        </TouchableOpacity>
+        {MODE_KEYS.map((key) => (
+          <Animated.View
+            key={key}
+            style={{ transform: [{ translateX: modeShakeAnims[key] }] }}
+          >
+            <SheetOption
+              title={t(MODES_META[key].labelKey) as string}
+              description={t(MODES_META[key].descKey) as string}
+              selected={modes.includes(key)}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                handleToggleMode(key);
+              }}
+            />
+          </Animated.View>
+        ))}
+      </BottomSheet>
+
+      {/* Theme sheet */}
+      <BottomSheet
+        visible={themeSheetVisible}
+        onClose={() => setThemeSheetVisible(false)}
+      >
+        <View style={[styles.handle, { backgroundColor: theme.border }]} />
+        <Text style={[styles.sheetTitle, { color: theme.text }]}>
+          {t("profile.theme") as string}
+        </Text>
+        {THEMES_META.map((themeItem) => (
+          <TouchableOpacity
+            key={themeItem.id}
+            style={[
+              styles.sheetItem,
+              styles.sheetItemRow,
+              {
+                backgroundColor:
+                  themeMode === themeItem.id
+                    ? theme.backgroundDark
+                    : theme.backgroundCard,
+              },
+            ]}
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              handleSelectColorScheme(themeItem.id);
+            }}
+            activeOpacity={0.8}
+          >
+            <View style={styles.themeItemLeft}>
+              <Ionicons
+                name={themeItem.icon}
+                size={18}
+                color={
+                  themeMode === themeItem.id ? "#FFFFFF" : theme.textSecondary
+                }
+              />
+              <Text
+                style={[
+                  styles.sheetItemText,
+                  {
+                    color:
+                      themeMode === themeItem.id
+                        ? "#FFFFFF"
+                        : theme.textSecondary,
+                  },
+                ]}
+              >
+                {t(themeItem.labelKey) as string}
+              </Text>
+            </View>
+            <View
+              style={[
+                styles.sheetOptionCircle,
+                themeMode === themeItem.id && styles.sheetOptionCircleSelected,
+              ]}
+            />
+          </TouchableOpacity>
+        ))}
       </BottomSheet>
 
       {/* Language sheet */}
       <BottomSheet
-        visible={langModalVisible}
-        onClose={() => setLangModalVisible(false)}
+        visible={langSheetVisible}
+        onClose={() => setLangSheetVisible(false)}
       >
-        <View style={styles.handle} />
-        <Text style={styles.sheetTitle}>{t("settings.language")}</Text>
+        <View style={[styles.handle, { backgroundColor: theme.border }]} />
+        <Text style={[styles.sheetTitle, { color: theme.text }]}>
+          {t("profile.language") as string}
+        </Text>
         {LANG_KEYS.map((key) => (
           <TouchableOpacity
             key={key}
             style={[
               styles.sheetItem,
-              language === key && styles.sheetItemSelected,
+              {
+                backgroundColor:
+                  language === key
+                    ? theme.backgroundDark
+                    : theme.backgroundCard,
+              },
             ]}
-            onPress={() => handleSelectLanguage(key)}
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              handleSelectLanguage(key);
+            }}
             activeOpacity={0.8}
           >
             <Text
               style={[
                 styles.sheetItemText,
-                language === key && styles.sheetItemTextSelected,
+                { color: language === key ? "#FFFFFF" : theme.textSecondary },
               ]}
             >
-              {t(`settings.languages.${key}`)}
+              {t(`settings.languages.${key}`) as string}
             </Text>
           </TouchableOpacity>
         ))}
@@ -492,7 +811,6 @@ const sheet = StyleSheet.create({
     backgroundColor: "rgba(0,0,0,0.5)",
   },
   container: {
-    backgroundColor: "#F5F0E8",
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 24,
@@ -506,66 +824,125 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#F5F0E8",
   },
-  header: {
+  scroll: {
+    paddingBottom: 40,
+  },
+  // ── Section header ──
+  sectionHeader: {
+    fontSize: 11,
+    fontWeight: "500",
+    letterSpacing: 1,
+    color: "#8B5E3C",
+    marginHorizontal: 24,
+    marginTop: 24,
+    marginBottom: 12,
+  },
+  // ── Quick actions grid ──
+  quickGrid: {
     flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 20,
-    paddingTop: 8,
-    paddingBottom: 16,
-    gap: 12,
+    flexWrap: "wrap",
+    gap: 10,
+    marginHorizontal: 20,
   },
-  backBtn: {
-    padding: 4,
+  quickCard: {
+    height: 90,
+    backgroundColor: "#E8DCC8",
+    borderRadius: 16,
+    padding: 14,
+    justifyContent: "space-between",
   },
-  backIcon: {
-    fontSize: 22,
-    color: "#2D1F0E",
-  },
-  headerTitle: {
-    fontSize: 22,
+  quickCardLabel: {
+    fontSize: 13,
     fontWeight: "500",
     color: "#2D1F0E",
   },
-  scroll: {
-    paddingHorizontal: 20,
-    paddingBottom: 40,
+  // ── Badge ──
+  badge: {
+    alignSelf: "flex-start",
+    backgroundColor: "#D4C5A9",
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    marginTop: 4,
+  },
+  badgeText: {
+    fontSize: 9,
+    color: "#6B5A40",
+    fontWeight: "500",
+  },
+  // ── Streak card ──
+  streakCard: {
+    backgroundColor: "#2D1F0E",
+    borderRadius: 20,
+    marginHorizontal: 20,
+    marginTop: 24,
+    padding: 20,
+  },
+  streakTopRow: {
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
   },
-  sectionHeader: {
-    fontSize: 11,
-    fontWeight: "700",
-    letterSpacing: 1.2,
-    color: "#8B5E3C",
-    marginTop: 20,
-    marginBottom: 8,
-    marginLeft: 4,
+  streakNum: {
+    fontSize: 36,
+    fontWeight: "500",
+    color: "#F5F0E8",
+    lineHeight: 42,
   },
+  streakDaysLabel: {
+    fontSize: 14,
+    color: "#8B5E3C",
+    alignSelf: "flex-end",
+    marginBottom: 4,
+  },
+  streakTitle: {
+    fontSize: 13,
+    color: "#8B5E3C",
+    marginTop: 2,
+  },
+  streakSeparator: {
+    height: 0.5,
+    backgroundColor: "#3A3226",
+    marginVertical: 14,
+  },
+  // ── Config card ──
   card: {
     backgroundColor: "#E8DCC8",
     borderRadius: 16,
     overflow: "hidden",
+    marginHorizontal: 20,
   },
-  item: {
+  configItem: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
-    padding: 16,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
   },
-  itemLabel: {
-    fontSize: 16,
+  configIcon: {
+    marginRight: 10,
+  },
+  configLabel: {
+    flex: 1,
+    fontSize: 15,
     color: "#2D1F0E",
     fontWeight: "400",
   },
-  itemValue: {
-    fontSize: 16,
+  configValue: {
+    fontSize: 14,
     color: "#8B5E3C",
-    fontWeight: "400",
+    maxWidth: CARD_WIDTH,
+  },
+  configChevron: {
+    fontSize: 18,
+    color: "#8B5E3C",
+    marginLeft: 6,
   },
   separator: {
     height: 0.5,
     backgroundColor: "#D4C5A9",
     marginHorizontal: 16,
   },
+  // ── Sheet internals ──
   handle: {
     width: 40,
     height: 4,
@@ -585,6 +962,11 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 18,
   },
+  sheetItemRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
   sheetItemSelected: {
     backgroundColor: "#2D1F0E",
   },
@@ -596,104 +978,72 @@ const styles = StyleSheet.create({
   sheetItemTextSelected: {
     color: "#FFFFFF",
   },
-  pickerCard: {
+  themeItemLeft: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+  sheetOption: {
+    backgroundColor: "#E8DCC8",
+    borderRadius: 16,
+    padding: 18,
+    gap: 6,
+  },
+  sheetOptionSelected: {
     backgroundColor: "#2D1F0E",
-    borderRadius: 20,
-    overflow: "hidden",
+  },
+  sheetOptionRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "center",
   },
-  picker: {
-    width: "100%",
-    height: 160,
+  sheetOptionTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#2D1F0E",
   },
-  arrivalText: {
-    fontSize: 15,
+  sheetOptionTitleSelected: {
+    color: "#FFFFFF",
+  },
+  sheetOptionCircle: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    borderWidth: 2,
+    borderColor: "#C8A882",
+  },
+  sheetOptionCircleSelected: {
+    backgroundColor: "#D4521C",
+    borderColor: "#D4521C",
+  },
+  sheetOptionDesc: {
+    fontSize: 13,
     color: "#6B5A40",
-    textAlign: "center",
+    lineHeight: 18,
   },
-  arrivalTime: {
-    color: "#D4521C",
-    fontWeight: "700",
+  sheetOptionDescSelected: {
+    color: "#F5F0E8",
+  },
+  // ── Name input ──
+  nameInput: {
+    backgroundColor: "#E8DCC8",
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    fontSize: 16,
+    color: "#2D1F0E",
+    borderWidth: 2,
+    borderColor: "#D4521C",
   },
   confirmBtn: {
     backgroundColor: "#D4521C",
     borderRadius: 14,
     padding: 18,
     alignItems: "center",
-    marginTop: 4,
   },
   confirmBtnText: {
-    color: "#FFF5EE",
-    fontWeight: "600",
-    fontSize: 17,
-    letterSpacing: 0.3,
-  },
-  profileSection: {
-    marginHorizontal: 20,
-    marginBottom: 10,
-    gap: 12,
-  },
-  profileStreakCard: {
-    backgroundColor: "#2D1F0E",
-    borderRadius: 20,
-    padding: 18,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  profileLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-  },
-  profileAvatar: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: "rgba(212,82,28,0.6)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  profileTitle: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#F5F0E8",
-  },
-  profileSubtitle: {
-    fontSize: 12,
-    fontWeight: "500",
-    color: "#C8A882",
-  },
-  profileStreakBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    backgroundColor: "rgba(245,240,232,0.08)",
-    borderRadius: 14,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-  },
-  profileCalendarCard: {
-    backgroundColor: "#E8DCC8",
-    borderRadius: 16,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  profileStreakNum: {
-    fontSize: 24,
-    fontWeight: "600",
-    color: "#F5F0E8",
-    lineHeight: 28,
-  },
-  profileStreakCap: {
-    fontSize: 11,
-    fontWeight: "600",
-    color: "#C8A882",
-  },
-  profileMsg: {
-    fontSize: 13,
-    color: "#6B5A40",
-    lineHeight: 18,
-    paddingHorizontal: 4,
+    color: "#FFF5EE",
   },
 });

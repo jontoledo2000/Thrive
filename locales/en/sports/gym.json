@@ -1,0 +1,2522 @@
+[
+  {
+    "id": "gym_calma_pre_001",
+    "mode": "calma",
+    "context": "pre",
+    "text": "You don't have to be perfect. Just show up.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_002",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Start slow. Slow still moves forward.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_003",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Today, all you need to do is put on your shoes.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_004",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Your body remembers every time you take care of it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_005",
+    "mode": "calma",
+    "context": "pre",
+    "text": "No rush. But no stopping.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_006",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Showing up is enough. The rest comes on its own.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_007",
+    "mode": "calma",
+    "context": "pre",
+    "text": "You don't need motivation. Just take the first step.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_008",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Hard days count too.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_009",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Trying to go is already a win.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_010",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Your body has been waiting for this for weeks.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_011",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Don't demand too much of yourself today. Demand that you go.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_012",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Small effort, big difference in the long run.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_013",
+    "mode": "calma",
+    "context": "pre",
+    "text": "The gym doesn't ask you to have it all together.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_014",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Today could be the easiest day of the week.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_015",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Breathe. You're almost there.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_001",
+    "mode": "calma",
+    "context": "during",
+    "text": "Every rep is a promise kept.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_002",
+    "mode": "calma",
+    "context": "during",
+    "text": "Don't compete with anyone. Just with yesterday.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_003",
+    "mode": "calma",
+    "context": "during",
+    "text": "Breathe. Your body knows what it's doing.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_004",
+    "mode": "calma",
+    "context": "during",
+    "text": "Today's effort is tomorrow's calm.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_005",
+    "mode": "calma",
+    "context": "during",
+    "text": "You don't need speed. You need consistency.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_006",
+    "mode": "calma",
+    "context": "during",
+    "text": "Feel the muscle. It's working for you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_007",
+    "mode": "calma",
+    "context": "during",
+    "text": "Every set brings you closer to who you want to be.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_008",
+    "mode": "calma",
+    "context": "during",
+    "text": "Don't stop. Just go slower if you need to.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_009",
+    "mode": "calma",
+    "context": "during",
+    "text": "What you're feeling is real progress.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_010",
+    "mode": "calma",
+    "context": "during",
+    "text": "There's not much left. And even a little gets done.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_011",
+    "mode": "calma",
+    "context": "during",
+    "text": "Your mind gives up before your body does.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_012",
+    "mode": "calma",
+    "context": "during",
+    "text": "You don't have to go fast. You have to finish.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_013",
+    "mode": "calma",
+    "context": "during",
+    "text": "Every second here is worth more than one out there.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_014",
+    "mode": "calma",
+    "context": "during",
+    "text": "Fatigue is a sign that something is changing.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_015",
+    "mode": "calma",
+    "context": "during",
+    "text": "Flow. Don't fight the workout.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_001",
+    "mode": "calma",
+    "context": "both",
+    "text": "Honest effort is never wasted.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_002",
+    "mode": "calma",
+    "context": "both",
+    "text": "Don't compare yourself. Every body has its own timing.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_003",
+    "mode": "calma",
+    "context": "both",
+    "text": "What you do today, your body will thank you for tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_004",
+    "mode": "calma",
+    "context": "both",
+    "text": "You're building something. Brick by brick.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_005",
+    "mode": "calma",
+    "context": "both",
+    "text": "Consistency is more powerful than intensity.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_006",
+    "mode": "calma",
+    "context": "both",
+    "text": "The process is the destination.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_007",
+    "mode": "calma",
+    "context": "both",
+    "text": "No one sees it. You can feel it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_008",
+    "mode": "calma",
+    "context": "both",
+    "text": "One step today. Another tomorrow. That's how you get there.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_009",
+    "mode": "calma",
+    "context": "both",
+    "text": "Doing a little well is worth more than doing a lot badly.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_010",
+    "mode": "calma",
+    "context": "both",
+    "text": "Today's version of you is already valid.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_011",
+    "mode": "calma",
+    "context": "both",
+    "text": "You don't need to get there fast. Just don't stop.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_012",
+    "mode": "calma",
+    "context": "both",
+    "text": "The gym doesn't demand greatness. Just presence.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_013",
+    "mode": "calma",
+    "context": "both",
+    "text": "Quiet the noise. Only this matters here.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_014",
+    "mode": "calma",
+    "context": "both",
+    "text": "Every workout is a debt paid back to yourself.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_015",
+    "mode": "calma",
+    "context": "both",
+    "text": "Quiet progress is still progress.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_001",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Stop. Grab your bag. Go.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_002",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Don't wait until you feel like it. Go.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_003",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The couch isn't going to make you strong.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_004",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Today you decide who you are. Go to the gym.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_005",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "An hour from now you'll be glad you went.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_006",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Excuses don't build muscle.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_007",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Move. Motivation shows up when you start.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_008",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Are you going or not? That's the only question.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_009",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Flip the switch. The gym is waiting.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_010",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Today you won't regret going. You'll regret not going.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_011",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Tomorrow's you will thank you. Move.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_012",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Not five more minutes on your phone. Come on.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_013",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Put the clothes on. The rest happens by itself.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_014",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Stop thinking about it. Start doing it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_015",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The best workout is the one you actually do.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_001",
+    "mode": "impulso",
+    "context": "during",
+    "text": "One more. Always one more.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_002",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Don't lower the weight. Raise it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_003",
+    "mode": "impulso",
+    "context": "during",
+    "text": "It hurts because it's working.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_004",
+    "mode": "impulso",
+    "context": "during",
+    "text": "That last rep is the one that changes you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_005",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Don't stop when it hurts. Stop when you're done.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_006",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Now. Everything now. Forget the rest.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_007",
+    "mode": "impulso",
+    "context": "during",
+    "text": "If it doesn't cost you, it doesn't change you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_008",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Stronger. Faster. More you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_009",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Tomorrow's soreness will remind you of this moment.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_010",
+    "mode": "impulso",
+    "context": "during",
+    "text": "There's no excuse when you're already here.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_011",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Crush that set. Then the next one too.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_012",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Your body can do more. Give it permission.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_013",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Every kilo you lift is proof.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_014",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Finish strong. Always strong.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_015",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Burn. That's exactly what's supposed to happen.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_001",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Don't settle for the minimum.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_002",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Every day without excuses is a day won.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_003",
+    "mode": "impulso",
+    "context": "both",
+    "text": "No one gives you a great physique. You build it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_004",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Discipline doesn't rest. Neither do you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_005",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Train as if you were already who you want to be.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_006",
+    "mode": "impulso",
+    "context": "both",
+    "text": "This is work. Work gets done.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_007",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Outdo yourself or stay the same. Choose.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_008",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Today's effort is tomorrow's result.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_009",
+    "mode": "impulso",
+    "context": "both",
+    "text": "You're not here to survive. You're here to improve.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_010",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Every workout is an opportunity. Use it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_011",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Make every session count.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_012",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The gym doesn't forgive mediocrity. Neither do you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_013",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Break yesterday's limit.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_014",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Nothing changes if nothing changes. Move.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_015",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The only competition is you. Win.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_001",
+    "mode": "humor",
+    "context": "pre",
+    "text": "The gym isn't coming to your house. Come on.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_002",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Come on, the dumbbells are getting rusty.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_003",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your muscles are sending you notifications.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_004",
+    "mode": "humor",
+    "context": "pre",
+    "text": "That fitness shirt isn't going to show itself off.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_005",
+    "mode": "humor",
+    "context": "pre",
+    "text": "The couch already knows your shape. Change spots.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_006",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Don't get in shape for anyone. Well, almost.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_007",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Today's excuses, tomorrow's regret.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_008",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your biceps have been sending unanswered texts for a while.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_009",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Go to the gym. Then eat whatever you want. Almost.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_010",
+    "mode": "humor",
+    "context": "pre",
+    "text": "The treadmill doesn't hurt. The couch does.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_011",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your playlist is ready. You're the only one who's not.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_012",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Even the dog has no excuse today. Neither do you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_013",
+    "mode": "humor",
+    "context": "pre",
+    "text": "If it were easy, everyone would have abs. But earning them is cooler.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_014",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Give yourself a chance. And while you're at it, give yourself a squat.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_015",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Spoiler: you feel great after the gym.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_001",
+    "mode": "humor",
+    "context": "during",
+    "text": "If you're sweating, you're doing fine. If you're not, more weight.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_002",
+    "mode": "humor",
+    "context": "during",
+    "text": "The pain face is free. Use it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_003",
+    "mode": "humor",
+    "context": "during",
+    "text": "That pain you feel is your muscles growing up.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_004",
+    "mode": "humor",
+    "context": "during",
+    "text": "Don't stop. Your sets won't finish themselves.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_005",
+    "mode": "humor",
+    "context": "during",
+    "text": "Tomorrow's soreness is today's trophy.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_006",
+    "mode": "humor",
+    "context": "during",
+    "text": "Do one more. Then complain all you want.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_007",
+    "mode": "humor",
+    "context": "during",
+    "text": "You're on fire. Literally. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_008",
+    "mode": "humor",
+    "context": "during",
+    "text": "Not much left. Even if it doesn't feel like it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_009",
+    "mode": "humor",
+    "context": "during",
+    "text": "That pain face is pure motivation for everyone else.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_010",
+    "mode": "humor",
+    "context": "during",
+    "text": "The people watching you train already respect you. A little.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_011",
+    "mode": "humor",
+    "context": "during",
+    "text": "The shower after this is going to be epic. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_012",
+    "mode": "humor",
+    "context": "during",
+    "text": "Your muscles are confused. Keep confusing them.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_013",
+    "mode": "humor",
+    "context": "during",
+    "text": "There's less left than before. That's pure math.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_014",
+    "mode": "humor",
+    "context": "during",
+    "text": "Don't die. At least not until the set is over.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_015",
+    "mode": "humor",
+    "context": "during",
+    "text": "When you're done, you'll get to say you did it. Worth it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_001",
+    "mode": "humor",
+    "context": "both",
+    "text": "The gym isn't punishment. Even if it feels like it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_002",
+    "mode": "humor",
+    "context": "both",
+    "text": "Your abs are there. Just hiding.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_003",
+    "mode": "humor",
+    "context": "both",
+    "text": "Nobody is born fit. Not you, not the one on Instagram.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_004",
+    "mode": "humor",
+    "context": "both",
+    "text": "Do yourself a favor that doesn't ask for a day off.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_005",
+    "mode": "humor",
+    "context": "both",
+    "text": "Pain is temporary. Pride lasts a lot longer.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_006",
+    "mode": "humor",
+    "context": "both",
+    "text": "Even turtles make it. So will you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_007",
+    "mode": "humor",
+    "context": "both",
+    "text": "If it were easy, everyone would do it. It isn't.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_008",
+    "mode": "humor",
+    "context": "both",
+    "text": "Like the dentist: you dread it, then you're glad you went.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_009",
+    "mode": "humor",
+    "context": "both",
+    "text": "Don't train to be liked. Train to handle anything.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_010",
+    "mode": "humor",
+    "context": "both",
+    "text": "You only get one body. Treat it well.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_011",
+    "mode": "humor",
+    "context": "both",
+    "text": "Future spoiler: you'll be grateful.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_012",
+    "mode": "humor",
+    "context": "both",
+    "text": "Looking ridiculous at the gym counts as cardio too.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_013",
+    "mode": "humor",
+    "context": "both",
+    "text": "Even the pros don't always feel like it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_014",
+    "mode": "humor",
+    "context": "both",
+    "text": "Beginner today, beast under construction tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_015",
+    "mode": "humor",
+    "context": "both",
+    "text": "At least in the gym, effort always pays off.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_001",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Get up. No negotiation.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_002",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Being tired isn't an excuse. It's an obstacle. Get over it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_003",
+    "mode": "militar",
+    "context": "pre",
+    "text": "You're going today. No internal debate.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_004",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Soft people stay home. You're not soft.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_005",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Don't ask yourself if you feel like it. Go.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_006",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Laziness wants you weak. Prove it wrong.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_007",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Every day you fail sets you farther from the goal. Get out now.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_008",
+    "mode": "militar",
+    "context": "pre",
+    "text": "There is no easy version of this. Accept it and move.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_009",
+    "mode": "militar",
+    "context": "pre",
+    "text": "The pain you avoid today is tomorrow's weakness.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_010",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Stop waiting for perfect conditions. They don't exist.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_011",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Grab the bag. Period.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_012",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Your mind wants to quit. Don't listen to it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_013",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Nobody gets strong from the couch.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_014",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Today is not optional. Move.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_015",
+    "mode": "militar",
+    "context": "pre",
+    "text": "If you have a body, you have the tool. Use it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_001",
+    "mode": "militar",
+    "context": "during",
+    "text": "Don't drop your arms. Not literally.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_002",
+    "mode": "militar",
+    "context": "during",
+    "text": "You finish that set. No discussion.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_003",
+    "mode": "militar",
+    "context": "during",
+    "text": "Pain warns you. It doesn't stop you. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_004",
+    "mode": "militar",
+    "context": "during",
+    "text": "Your head says stop. Your body can do more.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_005",
+    "mode": "militar",
+    "context": "during",
+    "text": "No rest until you're done. Then you rest.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_006",
+    "mode": "militar",
+    "context": "during",
+    "text": "Clench your teeth. One more rep.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_007",
+    "mode": "militar",
+    "context": "during",
+    "text": "Nothing gets negotiated inside the gym.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_008",
+    "mode": "militar",
+    "context": "during",
+    "text": "If you slack off now, you'll pay for it next session.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_009",
+    "mode": "militar",
+    "context": "during",
+    "text": "This is already yours. Don't leave it half-done.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_010",
+    "mode": "militar",
+    "context": "during",
+    "text": "Whoever stops loses. You don't lose.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_011",
+    "mode": "militar",
+    "context": "during",
+    "text": "When you think you can't do any more, there's one more.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_012",
+    "mode": "militar",
+    "context": "during",
+    "text": "Finish the workout. No exceptions.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_013",
+    "mode": "militar",
+    "context": "during",
+    "text": "Fatigue is the price of progress. Pay it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_014",
+    "mode": "militar",
+    "context": "during",
+    "text": "Finish what you started. Always.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_015",
+    "mode": "militar",
+    "context": "during",
+    "text": "No excuses in here. Only results.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_001",
+    "mode": "militar",
+    "context": "both",
+    "text": "Either you forge yourself or you rust. Choose.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_002",
+    "mode": "militar",
+    "context": "both",
+    "text": "Comfort is the enemy of progress.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_003",
+    "mode": "militar",
+    "context": "both",
+    "text": "Every day without training is a step backward.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_004",
+    "mode": "militar",
+    "context": "both",
+    "text": "There are no shortcuts. Only work.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_005",
+    "mode": "militar",
+    "context": "both",
+    "text": "Weakness is a choice. Don't choose it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_006",
+    "mode": "militar",
+    "context": "both",
+    "text": "The body follows the mind's orders. Give good ones.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_007",
+    "mode": "militar",
+    "context": "both",
+    "text": "Build the habit or the habit will build you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_008",
+    "mode": "militar",
+    "context": "both",
+    "text": "Without consistency there is no result. It's math.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_009",
+    "mode": "militar",
+    "context": "both",
+    "text": "Effort doesn't lie. Results don't either.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_010",
+    "mode": "militar",
+    "context": "both",
+    "text": "Discipline is doing what needs to be done even when you don't feel like it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_011",
+    "mode": "militar",
+    "context": "both",
+    "text": "You're not looking for excuses. You're looking for solutions.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_012",
+    "mode": "militar",
+    "context": "both",
+    "text": "Every session is a contract with yourself. Honor it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_013",
+    "mode": "militar",
+    "context": "both",
+    "text": "The gym is where you stop being average.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_014",
+    "mode": "militar",
+    "context": "both",
+    "text": "No pain, no change. Welcome to change.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_015",
+    "mode": "militar",
+    "context": "both",
+    "text": "Your limit today is your starting point tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_016",
+    "mode": "calma",
+    "context": "pre",
+    "text": "You don't need the perfect day to go. You just need to go.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_017",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Every time you push past yourself, you grow a little more.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_018",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Energy finds you when you start moving.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_019",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Today, your only job is to show up.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_020",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Don't pressure yourself. Just take the next step.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_021",
+    "mode": "calma",
+    "context": "pre",
+    "text": "The gym doesn't judge you. It just waits.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_022",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Take care of your body today and it will take care of you tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_023",
+    "mode": "calma",
+    "context": "pre",
+    "text": "You don't need to arrive at your best. Just arrive.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_024",
+    "mode": "calma",
+    "context": "pre",
+    "text": "A calm session is still a session.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_025",
+    "mode": "calma",
+    "context": "pre",
+    "text": "When in doubt, breathe. Then go.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_026",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Gentle effort transforms too.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_027",
+    "mode": "calma",
+    "context": "pre",
+    "text": "The pace doesn't matter. The movement does.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_028",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Today you don't need to break any records. Just move.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_029",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Trust the process. You're already in it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_pre_030",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Every time you go, you say yes to yourself.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_016",
+    "mode": "calma",
+    "context": "during",
+    "text": "One breath at a time. That's how you reach the end.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_017",
+    "mode": "calma",
+    "context": "during",
+    "text": "Don't measure yourself against others. Your progress is your own.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_018",
+    "mode": "calma",
+    "context": "during",
+    "text": "Listen to your body. It knows more than you think.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_019",
+    "mode": "calma",
+    "context": "during",
+    "text": "Rest between sets is part of the process too.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_020",
+    "mode": "calma",
+    "context": "during",
+    "text": "Every rep is a conversation with your body.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_021",
+    "mode": "calma",
+    "context": "during",
+    "text": "Soft but steady. That's how real change works.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_022",
+    "mode": "calma",
+    "context": "during",
+    "text": "No rush here. Just honest work.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_023",
+    "mode": "calma",
+    "context": "during",
+    "text": "Focus on technique. The result will come on its own.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_024",
+    "mode": "calma",
+    "context": "during",
+    "text": "Take your time. The gym isn't going anywhere.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_025",
+    "mode": "calma",
+    "context": "during",
+    "text": "Patience is a muscle too. Work it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_026",
+    "mode": "calma",
+    "context": "during",
+    "text": "Your body is changing even if you can't see it yet.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_027",
+    "mode": "calma",
+    "context": "during",
+    "text": "Every completed set is a small, real victory.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_028",
+    "mode": "calma",
+    "context": "during",
+    "text": "Keep the pace you can sustain. That's the right one.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_029",
+    "mode": "calma",
+    "context": "during",
+    "text": "This isn't a race. It's a conversation with your own body.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_during_030",
+    "mode": "calma",
+    "context": "during",
+    "text": "Quality matters more than quantity. Do it well.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_016",
+    "mode": "calma",
+    "context": "both",
+    "text": "You don't need intensity. You need repetition.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_017",
+    "mode": "calma",
+    "context": "both",
+    "text": "The body you have today is the result of yesterday.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_018",
+    "mode": "calma",
+    "context": "both",
+    "text": "Every time you show up, you respect yourself a little more.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_019",
+    "mode": "calma",
+    "context": "both",
+    "text": "Don't look for motivation. Look for consistency.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_020",
+    "mode": "calma",
+    "context": "both",
+    "text": "The gym isn't a destination. It's a daily practice.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_021",
+    "mode": "calma",
+    "context": "both",
+    "text": "Patience with results. Trust in the process.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_022",
+    "mode": "calma",
+    "context": "both",
+    "text": "Real change is slow, quiet, and certain.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_023",
+    "mode": "calma",
+    "context": "both",
+    "text": "Don't demand perfection of yourself. Demand honesty.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_024",
+    "mode": "calma",
+    "context": "both",
+    "text": "What you do today accumulates. Don't underestimate it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_025",
+    "mode": "calma",
+    "context": "both",
+    "text": "Every session is an investment in yourself that no one can take away.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_026",
+    "mode": "calma",
+    "context": "both",
+    "text": "Strength isn't bought. It's earned little by little.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_027",
+    "mode": "calma",
+    "context": "both",
+    "text": "Don't compare yourself to someone who's been at it longer. Compare to yesterday.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_028",
+    "mode": "calma",
+    "context": "both",
+    "text": "Going when you don't feel like it is the purest form of motivation.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_029",
+    "mode": "calma",
+    "context": "both",
+    "text": "The gym teaches you more about yourself than any book.",
+    "enabled": true
+  },
+  {
+    "id": "gym_calma_both_030",
+    "mode": "calma",
+    "context": "both",
+    "text": "The important thing isn't going far. It's not stopping.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_016",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "What are you waiting for? The bag is already packed.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_017",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Five seconds. Count down and move.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_018",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The tiredness you feel now doesn't exist at the gym.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_019",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "No excuses today. There is a bar waiting.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_020",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Switch off rest mode. Switch on gym mode.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_021",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Results aren't made on the couch.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_022",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Make today count. Go.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_023",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "You don't have to be at a hundred. Just be there.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_024",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The difference between yesterday and today is you, right now.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_025",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Your future self is already grateful you went.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_026",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Turn the excuse into fuel. Move.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_027",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "One more day training. One more day ahead.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_028",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "There's no better time than now. Go.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_029",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Doubts dissolve when you start sweating.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_pre_030",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Don't think about the whole session. Just think about walking out the door.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_016",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Don't surrender to the discomfort. Push through it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_017",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Every kilo matters. Every rep matters.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_018",
+    "mode": "impulso",
+    "context": "during",
+    "text": "No going back. There's just one more set.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_019",
+    "mode": "impulso",
+    "context": "during",
+    "text": "The limit you feel is just the beginning of change.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_020",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Work now, rest later. That's all.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_021",
+    "mode": "impulso",
+    "context": "during",
+    "text": "This is where most people stop. You're not most people.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_022",
+    "mode": "impulso",
+    "context": "during",
+    "text": "The one who pushes one more rep wins.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_023",
+    "mode": "impulso",
+    "context": "during",
+    "text": "More. There's always a little more in you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_024",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Your body doesn't lie. When it burns, it's changing.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_025",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Don't let your head fool you. You can do more.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_026",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Every set you finish is a victory, not just a number.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_027",
+    "mode": "impulso",
+    "context": "during",
+    "text": "You're here, you're sweating: you've already won half the battle.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_028",
+    "mode": "impulso",
+    "context": "during",
+    "text": "The effort now will be strength tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_029",
+    "mode": "impulso",
+    "context": "during",
+    "text": "You don't need inspiration. You need to keep going.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_during_030",
+    "mode": "impulso",
+    "context": "during",
+    "text": "The last rep is worth double. Do it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_016",
+    "mode": "impulso",
+    "context": "both",
+    "text": "If you leave it for tomorrow, you'll leave it then too.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_017",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The one who demands more of themselves goes further. Always.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_018",
+    "mode": "impulso",
+    "context": "both",
+    "text": "There's no rest day for the mindset.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_019",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Every workout defines you. Define yourself well.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_020",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Consistency does what motivation can't.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_021",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Don't wait until you feel ready. You already are.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_022",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Build the habit and the habit will build you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_023",
+    "mode": "impulso",
+    "context": "both",
+    "text": "No work, no results. No results, no change.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_024",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Build today what you'll need tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_025",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The best results come from the worst days when you went anyway.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_026",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The gym is where excuses stay outside.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_027",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Don't find yourself. Build yourself.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_028",
+    "mode": "impulso",
+    "context": "both",
+    "text": "You decide if today adds or subtracts. Make it add.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_029",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Effort is never wasted. Never.",
+    "enabled": true
+  },
+  {
+    "id": "gym_impulso_both_030",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Every day you train is a day you pull ahead.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_016",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your legs are already at the door. The rest of you, follow.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_017",
+    "mode": "humor",
+    "context": "pre",
+    "text": "You'll say you're not going to the gym. Then, at the gym.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_018",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Treat yourself today — go sweat like an animal.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_019",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Sportswear doesn't count as a workout. Wear it at the gym.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_020",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Instagram isn't going to do your squats for you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_021",
+    "mode": "humor",
+    "context": "pre",
+    "text": "The gym doesn't cancel when it rains. Neither do you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_022",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your couch has more hours with you than your barbell. Fix that.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_023",
+    "mode": "humor",
+    "context": "pre",
+    "text": "The pride after is worth the struggle before.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_024",
+    "mode": "humor",
+    "context": "pre",
+    "text": "You go to the gym to improve. Not to model. Though you never know.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_025",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Any moment is a good time to start. This one included.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_026",
+    "mode": "humor",
+    "context": "pre",
+    "text": "If you can't find motivation, think about Friday's pizza.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_027",
+    "mode": "humor",
+    "context": "pre",
+    "text": "You don't need to be an athlete. Just not a couch.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_028",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Sneakers don't bite. Put them on.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_029",
+    "mode": "humor",
+    "context": "pre",
+    "text": "The gym has no waiting list. You do have an excuse list. Check it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_pre_030",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Train today to eat without guilt tomorrow. Or the day after. Fine.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_016",
+    "mode": "humor",
+    "context": "during",
+    "text": "That noise you make when lifting is completely normal.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_017",
+    "mode": "humor",
+    "context": "during",
+    "text": "Stop looking at your phone. Sets don't finish themselves.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_018",
+    "mode": "humor",
+    "context": "during",
+    "text": "You're suffering but in the good way. The only way.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_019",
+    "mode": "humor",
+    "context": "during",
+    "text": "The muscles that hurt are the ones saying thank you.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_020",
+    "mode": "humor",
+    "context": "during",
+    "text": "Less left. Not sure how much less, but less.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_021",
+    "mode": "humor",
+    "context": "during",
+    "text": "Look at that face in the mirror. That's someone getting stronger. Sort of.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_022",
+    "mode": "humor",
+    "context": "during",
+    "text": "Nobody in this gym looks like they're enjoying it. You don't have to either.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_023",
+    "mode": "humor",
+    "context": "during",
+    "text": "One more rep equals one dessert portion. You do the math.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_024",
+    "mode": "humor",
+    "context": "during",
+    "text": "If it doesn't feel like the most epic song on your playlist, turn it up.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_025",
+    "mode": "humor",
+    "context": "during",
+    "text": "The soreness is temporary. The progress photos are forever.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_026",
+    "mode": "humor",
+    "context": "during",
+    "text": "Don't stop now — things are just getting interesting.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_027",
+    "mode": "humor",
+    "context": "during",
+    "text": "What you feel in your quads is wealth under construction.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_028",
+    "mode": "humor",
+    "context": "during",
+    "text": "Notice: you're sweating and still going. That has a name: willpower.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_029",
+    "mode": "humor",
+    "context": "during",
+    "text": "One more set and you can leave with a clean conscience.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_during_030",
+    "mode": "humor",
+    "context": "during",
+    "text": "When you're done, you can eat pasta guilt-free. One serving.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_016",
+    "mode": "humor",
+    "context": "both",
+    "text": "The gym is like Netflix shows: you're glad you watched in the end.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_017",
+    "mode": "humor",
+    "context": "both",
+    "text": "The gym doesn't charge if you don't go. But it doesn't give free results either.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_018",
+    "mode": "humor",
+    "context": "both",
+    "text": "Compared to not going, this is the best thing you can do today.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_019",
+    "mode": "humor",
+    "context": "both",
+    "text": "Not everyone has an athlete's body. But everyone can have the habit.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_020",
+    "mode": "humor",
+    "context": "both",
+    "text": "Remember: some people pay for the gym and never go. Don't be those people.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_021",
+    "mode": "humor",
+    "context": "both",
+    "text": "Motivation comes and goes. The gym membership fee doesn't.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_022",
+    "mode": "humor",
+    "context": "both",
+    "text": "If working out were easy, it wouldn't be so popular on Instagram.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_023",
+    "mode": "humor",
+    "context": "both",
+    "text": "The worst thing that can happen at the gym is wanting more. Spoiler: it happens.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_024",
+    "mode": "humor",
+    "context": "both",
+    "text": "The only muscle the gym doesn't work is the excuse-making one.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_025",
+    "mode": "humor",
+    "context": "both",
+    "text": "Fitness isn't an identity. It's a habit with great PR.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_026",
+    "mode": "humor",
+    "context": "both",
+    "text": "Your body is the longest project you'll ever have. Don't abandon it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_027",
+    "mode": "humor",
+    "context": "both",
+    "text": "If you went to the gym today, you're already a better person. Not really, but it motivates.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_028",
+    "mode": "humor",
+    "context": "both",
+    "text": "Nobody leaves the gym with regrets. Nobody. Ever.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_029",
+    "mode": "humor",
+    "context": "both",
+    "text": "The hardest part is going. And you're already there. That's almost everything.",
+    "enabled": true
+  },
+  {
+    "id": "gym_humor_both_030",
+    "mode": "humor",
+    "context": "both",
+    "text": "Results take time to arrive. Excuses don't.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_016",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No negotiation. No debate. Go.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_017",
+    "mode": "militar",
+    "context": "pre",
+    "text": "The one who asks if they feel like it has already lost. Move.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_018",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Every day you don't train is a step backwards. Count them.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_019",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Your current comfort is your future weakness.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_020",
+    "mode": "militar",
+    "context": "pre",
+    "text": "You're not one of those who stays. You're one of those who goes.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_021",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Effort is not optional. It's the plan.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_022",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Get up. Get dressed. Get out. Nothing more.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_023",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Don't hide in laziness. Face the day.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_024",
+    "mode": "militar",
+    "context": "pre",
+    "text": "The strongest excuse in the world doesn't justify staying.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_025",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Act before your mind negotiates. Wait and it will talk you out of it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_026",
+    "mode": "militar",
+    "context": "pre",
+    "text": "What you don't do today, you can't recover tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_027",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Today you don't ask if you can. You know you can. Go.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_028",
+    "mode": "militar",
+    "context": "pre",
+    "text": "The pain of training lasts hours. The pain of not, years.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_029",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Don't wait for inspiration. Act. Inspiration follows action.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_pre_030",
+    "mode": "militar",
+    "context": "pre",
+    "text": "This moment is a decision. You already know which one is right.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_016",
+    "mode": "militar",
+    "context": "during",
+    "text": "There's no easy version. There's the one you do right and the one you don't do.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_017",
+    "mode": "militar",
+    "context": "during",
+    "text": "That set won't finish itself. Finish it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_018",
+    "mode": "militar",
+    "context": "during",
+    "text": "Discomfort is the price of improvement. Pay it without complaining.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_019",
+    "mode": "militar",
+    "context": "during",
+    "text": "You have more inside. Find it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_020",
+    "mode": "militar",
+    "context": "during",
+    "text": "One more rep. Then another. Until the end.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_021",
+    "mode": "militar",
+    "context": "during",
+    "text": "Don't watch the clock. Watch the bar.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_022",
+    "mode": "militar",
+    "context": "during",
+    "text": "The weak stop. The strong finish. You finish.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_023",
+    "mode": "militar",
+    "context": "during",
+    "text": "There's no time for excuses between sets.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_024",
+    "mode": "militar",
+    "context": "during",
+    "text": "Every second you hold is a real improvement.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_025",
+    "mode": "militar",
+    "context": "during",
+    "text": "Allow yourself to make it hard. Not to stop.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_026",
+    "mode": "militar",
+    "context": "during",
+    "text": "The body endures more than the mind accepts.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_027",
+    "mode": "militar",
+    "context": "during",
+    "text": "You're not here to take up space. You're here to perform.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_028",
+    "mode": "militar",
+    "context": "during",
+    "text": "When the body says stop, the mind says keep going.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_029",
+    "mode": "militar",
+    "context": "during",
+    "text": "Complete. Not halfway. Complete.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_during_030",
+    "mode": "militar",
+    "context": "during",
+    "text": "The last set decides who you are. Make it yours.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_016",
+    "mode": "militar",
+    "context": "both",
+    "text": "Consistency isn't motivation. It's identity.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_017",
+    "mode": "militar",
+    "context": "both",
+    "text": "Stop asking questions. Get strong.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_018",
+    "mode": "militar",
+    "context": "both",
+    "text": "Results or excuses. Both don't fit at once.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_019",
+    "mode": "militar",
+    "context": "both",
+    "text": "The gym gives the opportunity. The mind uses it or wastes it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_020",
+    "mode": "militar",
+    "context": "both",
+    "text": "Every session is a character test. Pass it.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_021",
+    "mode": "militar",
+    "context": "both",
+    "text": "Training hurts less than regret.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_022",
+    "mode": "militar",
+    "context": "both",
+    "text": "There's no soft version of success.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_023",
+    "mode": "militar",
+    "context": "both",
+    "text": "Commitment doesn't have rest days.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_024",
+    "mode": "militar",
+    "context": "both",
+    "text": "You decide who wins: the habit or the laziness.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_025",
+    "mode": "militar",
+    "context": "both",
+    "text": "Nobody built anything great by being inconsistent.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_026",
+    "mode": "militar",
+    "context": "both",
+    "text": "Demanding more of yourself is self-respect.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_027",
+    "mode": "militar",
+    "context": "both",
+    "text": "You are what you do when no one is looking.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_028",
+    "mode": "militar",
+    "context": "both",
+    "text": "There's no tomorrow for those who delay today.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_029",
+    "mode": "militar",
+    "context": "both",
+    "text": "Mediocrity always finds an excuse. You don't.",
+    "enabled": true
+  },
+  {
+    "id": "gym_militar_both_030",
+    "mode": "militar",
+    "context": "both",
+    "text": "Your best self doesn't just appear. It's built.",
+    "enabled": true
+  }
+]
