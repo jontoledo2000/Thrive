@@ -362,6 +362,19 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
 
 ---
 
+## Features implementadas (continuación 3)
+
+- **Selección de icono de app** — pantalla `/icon-selector` accesible desde tarjeta "Icono app" en settings
+  - 9 iconos en `assets/icons/` (generados con `scripts/generate-icons.js` usando `sharp`)
+  - `src/appIcon.ts` — `APP_ICONS[]`, `setAppIcon(id)`, `getSelectedIcon()` usando `expo-dynamic-app-icon`
+  - Iconos premium bloqueados con overlay 🔒 si el usuario no es premium → redirige a `/paywall`
+  - Grid 3 columnas con preview del icono, badge ✓ en seleccionado, banner Premium si no suscrito
+  - Persiste en `selected_icon` (AsyncStorage) y en `Storage.getSelectedIcon()` / `Storage.setSelectedIcon()`
+  - Requiere nuevo **EAS Build** para que los iconos alternativos estén disponibles (no funciona en Expo Go)
+  - Registrado en `app.json` bajo el plugin `expo-dynamic-app-icon` con `prerendered: true`
+
+---
+
 ## RevenueCat
 
 - **API Key iOS:** `test_JxfMMgEdfnzhtqCsnbbfosAxbvo`
@@ -380,7 +393,7 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
 2. **Widget iOS** — widget de pantalla de inicio con frase del día (WidgetKit)
 3. ~~**Compartir frase como imagen**~~ — implementado (`ShareCard` + `captureAndShare`; disponible en home y favoritas)
 4. ~~**Paywall**~~ — implementado con RevenueCat (`/paywall` modal + onboarding `12-paywall`)
-5. **Icono y splash screen** — assets finales de la app
+5. ~~**Icono de app**~~ — implementado con `expo-dynamic-app-icon` (9 iconos, `src/appIcon.ts`, `/icon-selector`)
 6. **Supabase** — sincronización en la nube cuando haya usuarios reales
 
 ---

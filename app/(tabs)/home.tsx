@@ -4,6 +4,7 @@ import { useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   Animated,
   Dimensions,
   Modal,
@@ -23,11 +24,13 @@ import {
   cancelSessionNotifications,
   scheduleSessionNotifications,
 } from "../../src/notifications";
+import { FREE_LIMITS } from "../../src/premium";
 import { Mode, Quote, getInitialQuotes } from "../../src/quotes";
 import { captureAndShare } from "../../src/share";
 import { Storage } from "../../src/storage";
 import { DEFAULT_THEME_ID, THEMES, ThemeId } from "../../src/theme";
 import { useTheme } from "../../src/ThemeContext";
+import { usePremium } from "../../src/usePremium";
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
 
@@ -214,6 +217,7 @@ function SunWidget({ value }: { value: number }) {
 export default function HomeScreen() {
   const router = useRouter();
   const { theme: uiTheme } = useTheme();
+  const { isPremium } = usePremium();
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [sport, setSport] = useState("running");
   const [streak, setStreak] = useState(0);
@@ -538,6 +542,20 @@ export default function HomeScreen() {
           ? Haptics.ImpactFeedbackStyle.Light
           : Haptics.ImpactFeedbackStyle.Medium,
       );
+      if (
+        !isCurrentlySaved &&
+        !isPremium &&
+        savedQuotes.size >= FREE_LIMITS.maxSavedQuotes
+      ) {
+        Alert.alert("Thrive Premium", t("premium.locked_saved") as string, [
+          { text: t("premium.dismiss") as string, style: "cancel" },
+          {
+            text: t("premium.cta") as string,
+            onPress: () => router.push("/paywall"),
+          },
+        ]);
+        return;
+      }
       if (!isCurrentlySaved) {
         Animated.sequence([
           Animated.spring(heartScaleAnim, {
@@ -565,11 +583,15 @@ export default function HomeScreen() {
         setSavedQuotes((prev) => new Set(prev).add(quote));
       }
     },
-    [savedQuotes, sport, heartScaleAnim],
+    [savedQuotes, sport, heartScaleAnim, isPremium, router],
   );
 
   const handleShare = useCallback(
     async (_quote: string) => {
+      if (!isPremium) {
+        router.push("/paywall");
+        return;
+      }
       if (isSharing) return;
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
       setShowShareCard(true);
@@ -584,7 +606,7 @@ export default function HomeScreen() {
         },
       );
     },
-    [isSharing, shareCardRef],
+    [isSharing, shareCardRef, isPremium, router],
   );
 
   const handleStartSession = async () => {

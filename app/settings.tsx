@@ -2,9 +2,11 @@ import { ScreenHeader } from "@/components/ScreenHeader";
 import StreakCalendar from "@/components/StreakCalendar";
 import i18n, { t } from "@/src/i18n";
 import { scheduleReminders } from "@/src/notifications";
+import { FREE_LIMITS } from "@/src/premium";
 import { Mode } from "@/src/quotes";
 import { Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
+import { usePremium } from "@/src/usePremium";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import * as Linking from "expo-linking";
@@ -168,11 +170,13 @@ function SheetOption({
   title,
   description,
   selected,
+  locked = false,
   onPress,
 }: {
   title: string;
   description: string;
   selected: boolean;
+  locked?: boolean;
   onPress: () => void;
 }) {
   const { theme } = useTheme();
@@ -197,21 +201,31 @@ function SheetOption({
           style={[
             styles.sheetOptionTitle,
             selected && styles.sheetOptionTitleSelected,
+            locked && { color: theme.textMuted },
           ]}
         >
           {title}
         </Text>
-        <View
-          style={[
-            styles.sheetOptionCircle,
-            selected && styles.sheetOptionCircleSelected,
-          ]}
-        />
+        {locked ? (
+          <Ionicons
+            name="lock-closed-outline"
+            size={16}
+            color={theme.textMuted}
+          />
+        ) : (
+          <View
+            style={[
+              styles.sheetOptionCircle,
+              selected && styles.sheetOptionCircleSelected,
+            ]}
+          />
+        )}
       </View>
       <Text
         style={[
           styles.sheetOptionDesc,
           selected && styles.sheetOptionDescSelected,
+          locked && { color: theme.textMuted },
         ]}
       >
         {description}
@@ -224,6 +238,7 @@ function SheetOption({
 
 export default function Settings() {
   const { theme, themeMode, setThemeMode } = useTheme();
+  const { isPremium } = usePremium();
   const [sport, setSport] = useState<SportKey>("running");
   const [modes, setModes] = useState<Mode[]>(["impulso"]);
   const [streak, setStreak] = useState(0);
@@ -294,6 +309,11 @@ export default function Settings() {
   }, []);
 
   const handleSelectSport = async (key: SportKey) => {
+    if (!isPremium && !FREE_LIMITS.sports.includes(key)) {
+      setSportSheetVisible(false);
+      router.push("/paywall");
+      return;
+    }
     await Storage.setSport(key);
     setSport(key);
     const reminders = await Storage.getReminders();
@@ -303,6 +323,11 @@ export default function Settings() {
   };
 
   const handleToggleMode = (key: Mode) => {
+    if (!isPremium && !FREE_LIMITS.modes.includes(key)) {
+      setModeSheetVisible(false);
+      router.push("/paywall");
+      return;
+    }
     setModes((prev) => {
       if (prev.includes(key)) {
         if (prev.length === 1) {
@@ -330,6 +355,11 @@ export default function Settings() {
   };
 
   const handleSelectColorScheme = async (id: ColorScheme) => {
+    if (!isPremium) {
+      setThemeSheetVisible(false);
+      router.push("/paywall");
+      return;
+    }
     await setThemeMode(id);
     setThemeSheetVisible(false);
   };
@@ -344,7 +374,9 @@ export default function Settings() {
   // Computed labels
   const sportLabel = t(`onboarding.sport.${sport}`) as string;
   const modesLabel = modes.map((k) => t(`modes.${k}`) as string).join(" · ");
-  const themeLabel = t(`profile.theme_${themeMode}`) as string;
+  const themeLabel = isPremium
+    ? (t(`profile.theme_${themeMode}`) as string)
+    : (t("profile.theme_system") as string);
   const langLabel = t(`settings.languages.${language}`) as string;
 
   const CONFIG_ITEMS = [
@@ -352,6 +384,7 @@ export default function Settings() {
       icon: "person-outline" as const,
       labelKey: "profile.name",
       value: userName,
+      locked: false,
       onPress: () => {
         setNameInput(userName);
         setNameSheetVisible(true);
@@ -361,33 +394,46 @@ export default function Settings() {
       icon: "barbell-outline" as const,
       labelKey: "profile.sport",
       value: sportLabel,
+      locked: false,
       onPress: () => setSportSheetVisible(true),
     },
     {
       icon: "flash-outline" as const,
       labelKey: "profile.mode",
       value: modesLabel,
+      locked: false,
       onPress: () => setModeSheetVisible(true),
     },
     {
       icon: "contrast-outline" as const,
       labelKey: "profile.theme",
       value: themeLabel,
-      onPress: () => setThemeSheetVisible(true),
+      locked: !isPremium,
+      onPress: () => {
+        if (!isPremium) {
+          router.push("/paywall");
+          return;
+        }
+        setThemeSheetVisible(true);
+      },
     },
     {
       icon: "language-outline" as const,
       labelKey: "profile.language",
       value: langLabel,
+      locked: false,
       onPress: () => setLangSheetVisible(true),
     },
-  ] as const;
+  ];
 
   const QUICK_ACTIONS = [
     {
       icon: "apps-outline" as const,
       labelKey: "settings.app_icon",
-      badge: true,
+      onPress: () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+        router.push(isPremium ? "/icon-selector" : "/paywall");
+      },
     },
     {
       icon: "notifications-outline" as const,
@@ -439,6 +485,7 @@ export default function Settings() {
         <View style={styles.quickGrid}>
           {QUICK_ACTIONS.map((item) => {
             const hasRoute = "route" in item;
+            const hasOnPress = "onPress" in item;
             return (
               <TouchableOpacity
                 key={item.labelKey}
@@ -447,22 +494,28 @@ export default function Settings() {
                   { width: CARD_WIDTH, backgroundColor: theme.backgroundCard },
                 ]}
                 onPress={
-                  hasRoute
-                    ? () => {
-                        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                        if (item.labelKey === "saved.title") {
-                          router.push({
-                            pathname: "/(tabs)/saved" as any,
-                            params: { from: "settings" },
-                          });
-                        } else {
-                          router.push(item.route as string);
+                  hasOnPress
+                    ? (item as { onPress: () => void }).onPress
+                    : hasRoute
+                      ? () => {
+                          Haptics.impactAsync(
+                            Haptics.ImpactFeedbackStyle.Light,
+                          );
+                          if (item.labelKey === "saved.title") {
+                            router.push({
+                              pathname: "/(tabs)/saved" as any,
+                              params: { from: "settings" },
+                            });
+                          } else {
+                            router.push(
+                              (item as { route: string }).route as string,
+                            );
+                          }
                         }
-                      }
-                    : undefined
+                      : undefined
                 }
-                disabled={!hasRoute}
-                activeOpacity={hasRoute ? 0.8 : 1}
+                disabled={!hasRoute && !hasOnPress}
+                activeOpacity={hasRoute || hasOnPress ? 0.8 : 1}
               >
                 <Ionicons name={item.icon} size={22} color="#D4521C" />
                 <View>
@@ -512,6 +565,11 @@ export default function Settings() {
                 >
                   {item.value}
                 </Text>
+                {"locked" in item && item.locked && (
+                  <View style={styles.premiumBadge}>
+                    <Text style={styles.premiumBadgeText}>Premium</Text>
+                  </View>
+                )}
                 <Text
                   style={[styles.configChevron, { color: theme.textMuted }]}
                 >
@@ -646,32 +704,50 @@ export default function Settings() {
         <Text style={[styles.sheetTitle, { color: theme.text }]}>
           {t("profile.sport") as string}
         </Text>
-        {SPORT_KEYS.map((key) => (
-          <TouchableOpacity
-            key={key}
-            style={[
-              styles.sheetItem,
-              {
-                backgroundColor:
-                  sport === key ? theme.backgroundDark : theme.backgroundCard,
-              },
-            ]}
-            onPress={() => {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-              handleSelectSport(key);
-            }}
-            activeOpacity={0.8}
-          >
-            <Text
+        {SPORT_KEYS.map((key) => {
+          const isLocked = !isPremium && !FREE_LIMITS.sports.includes(key);
+          return (
+            <TouchableOpacity
+              key={key}
               style={[
-                styles.sheetItemText,
-                { color: sport === key ? "#FFFFFF" : theme.textSecondary },
+                styles.sheetItem,
+                styles.sheetItemRow,
+                {
+                  backgroundColor:
+                    sport === key ? theme.backgroundDark : theme.backgroundCard,
+                },
               ]}
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                handleSelectSport(key);
+              }}
+              activeOpacity={0.8}
             >
-              {t(`onboarding.sport.${key}`) as string}
-            </Text>
-          </TouchableOpacity>
-        ))}
+              <Text
+                style={[
+                  styles.sheetItemText,
+                  {
+                    color:
+                      sport === key
+                        ? "#FFFFFF"
+                        : isLocked
+                          ? theme.textMuted
+                          : theme.textSecondary,
+                  },
+                ]}
+              >
+                {t(`onboarding.sport.${key}`) as string}
+              </Text>
+              {isLocked && (
+                <Ionicons
+                  name="lock-closed-outline"
+                  size={16}
+                  color={theme.textMuted}
+                />
+              )}
+            </TouchableOpacity>
+          );
+        })}
       </BottomSheet>
 
       {/* Mode sheet */}
@@ -680,22 +756,26 @@ export default function Settings() {
         <Text style={[styles.sheetTitle, { color: theme.text }]}>
           {t("modes.title") as string}
         </Text>
-        {MODE_KEYS.map((key) => (
-          <Animated.View
-            key={key}
-            style={{ transform: [{ translateX: modeShakeAnims[key] }] }}
-          >
-            <SheetOption
-              title={t(MODES_META[key].labelKey) as string}
-              description={t(MODES_META[key].descKey) as string}
-              selected={modes.includes(key)}
-              onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                handleToggleMode(key);
-              }}
-            />
-          </Animated.View>
-        ))}
+        {MODE_KEYS.map((key) => {
+          const isLocked = !isPremium && !FREE_LIMITS.modes.includes(key);
+          return (
+            <Animated.View
+              key={key}
+              style={{ transform: [{ translateX: modeShakeAnims[key] }] }}
+            >
+              <SheetOption
+                title={t(MODES_META[key].labelKey) as string}
+                description={t(MODES_META[key].descKey) as string}
+                selected={modes.includes(key)}
+                locked={isLocked}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                  handleToggleMode(key);
+                }}
+              />
+            </Animated.View>
+          );
+        })}
       </BottomSheet>
 
       {/* Theme sheet */}
@@ -1043,6 +1123,18 @@ const styles = StyleSheet.create({
   },
   confirmBtnText: {
     fontSize: 16,
+    fontWeight: "600",
+    color: "#FFF5EE",
+  },
+  premiumBadge: {
+    backgroundColor: "#D4521C",
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    marginRight: 4,
+  },
+  premiumBadgeText: {
+    fontSize: 9,
     fontWeight: "600",
     color: "#FFF5EE",
   },

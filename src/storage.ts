@@ -261,4 +261,8 @@ export const Storage = {
   setPremium: (v: boolean) =>
     AsyncStorage.setItem("is_premium", v ? "true" : "false"),
   isPremium: async () => (await AsyncStorage.getItem("is_premium")) === "true",
+
+  getSelectedIcon: async () =>
+    (await AsyncStorage.getItem("selected_icon")) ?? "default",
+  setSelectedIcon: (v: string) => AsyncStorage.setItem("selected_icon", v),
 };

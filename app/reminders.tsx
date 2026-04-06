@@ -1,8 +1,10 @@
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { t } from "@/src/i18n";
 import { scheduleReminders } from "@/src/notifications";
+import { FREE_LIMITS } from "@/src/premium";
 import { Reminder, Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
+import { usePremium } from "@/src/usePremium";
 import { Ionicons } from "@expo/vector-icons";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import * as Haptics from "expo-haptics";
@@ -26,8 +28,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 const DAY_LABELS = ["L", "M", "X", "J", "V", "S", "D"];
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 const WEEKDAYS = [0, 1, 2, 3, 4];
-const MAX_REMINDERS = 5;
-
 function padZero(n: number): string {
   return n.toString().padStart(2, "0");
 }
@@ -125,6 +125,8 @@ function BottomSheet({
 
 export default function Reminders() {
   const { theme } = useTheme();
+  const { isPremium } = usePremium();
+  const MAX_REMINDERS = isPremium ? 5 : FREE_LIMITS.maxReminders;
   const [reminders, setReminders] = useState<Reminder[]>([]);
 
   // Editor state
@@ -270,6 +272,20 @@ export default function Reminders() {
     setEditorToH(reminder.toHour);
     setEditorToM(reminder.toMinute);
     setEditorVisible(true);
+  }
+
+  function handleAddReminder() {
+    if (!isPremium && reminders.length >= FREE_LIMITS.maxReminders) {
+      Alert.alert("Thrive Premium", t("premium.locked_reminders") as string, [
+        { text: t("premium.dismiss") as string, style: "cancel" },
+        {
+          text: t("premium.cta") as string,
+          onPress: () => router.push("/paywall"),
+        },
+      ]);
+      return;
+    }
+    openAddEditor();
   }
 
   async function handleSave() {
@@ -425,15 +441,10 @@ export default function Reminders() {
 
         <TouchableOpacity
           style={[styles.addBtn, reachedMax && styles.addBtnDisabled]}
-          onPress={
-            reachedMax
-              ? undefined
-              : () => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-                  openAddEditor();
-                }
-          }
-          disabled={reachedMax}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            handleAddReminder();
+          }}
           activeOpacity={0.85}
         >
           <Ionicons

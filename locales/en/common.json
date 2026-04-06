@@ -339,5 +339,23 @@
     "theme_dark": "Dark",
     "theme_system": "System",
     "widgets": "Widgets"
+  },
+  "icon_selector": {
+    "title": "App icon",
+    "subtitle": "Customize the icon that appears on your home screen.",
+    "premium_banner": "🔓 Unlock all icons with Premium",
+    "premium_alert_msg": "Alternate icons are exclusive to Thrive Premium.",
+    "see_premium": "See Premium",
+    "error_msg": "Could not change the icon. Please try again."
+  },
+  "premium": {
+    "locked_sport": "This sport is exclusive to Thrive Premium.",
+    "locked_mode": "This mode is exclusive to Thrive Premium.",
+    "locked_theme": "Changing the theme is exclusive to Thrive Premium.",
+    "locked_icon": "Alternate icons are exclusive to Thrive Premium.",
+    "locked_reminders": "The free plan only allows 1 reminder.",
+    "locked_saved": "You've reached the limit of 10 saved quotes.",
+    "cta": "See Premium",
+    "dismiss": "Not now"
   }
 }
