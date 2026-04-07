@@ -229,6 +229,7 @@ struct ThriveWidget: Widget {
 
 // MARK: - Preview
 
+@available(iOS 17.0, *)
 #Preview(as: .systemSmall) {
     ThriveWidget()
 } timeline: {
@@ -241,6 +242,7 @@ struct ThriveWidget: Widget {
     ))
 }
 
+@available(iOS 17.0, *)
 #Preview(as: .systemMedium) {
     ThriveWidget()
 } timeline: {
