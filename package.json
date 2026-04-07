@@ -6,8 +6,11 @@
     "doctor": {
       "reactNativeDirectoryCheck": {
         "exclude": [
-          "expo-dynamic-app-icon"
-        ]
+          "expo-dynamic-app-icon",
+          "react-native-shared-group-preferences",
+          "react-native-widget-extension"
+        ],
+        "listUnknownPackages": false
       }
     }
   },
