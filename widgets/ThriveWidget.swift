@@ -213,7 +213,6 @@ struct ThriveWidgetEntryView: View {
 
 // MARK: - Widget Configuration
 
-@main
 struct ThriveWidget: Widget {
     let kind: String = "ThriveWidget"
     
