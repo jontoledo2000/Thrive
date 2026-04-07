@@ -122,23 +122,34 @@ export default function Paywall() {
     return () => [t1, t2].forEach(clearTimeout);
   }, []);
 
-  async function finishOnboarding() {
+  async function finishOnboarding(hasPremium: boolean = false) {
     const [n, s, m] = await Promise.all([
       OnboardingSession.getName(),
       OnboardingSession.getSport(),
       OnboardingSession.getRecommendedMode(),
     ]);
-    const isPrem = await Storage.isPremium();
+
     const rawSport = s || "running";
     const finalSport =
-      isPrem || FREE_LIMITS.sports.includes(rawSport) ? rawSport : "running";
+      hasPremium || FREE_LIMITS.sports.includes(rawSport) ? rawSport : "running";
+
+    const rawMode = m || "impulso";
+    const finalMode =
+      hasPremium || FREE_LIMITS.modes.includes(rawMode) ? rawMode : "impulso";
+
     await Storage.setOnboardingDone();
     await Storage.setName(n);
     await Storage.setSport(finalSport);
-    await Storage.setModes([(m || "impulso") as Mode]);
+    await Storage.setModes([finalMode as Mode]);
     await Storage.setStreak(1);
     await Storage.setLastOpen(new Date().toISOString());
     await Storage.setTotalViews(0);
+
+    if (!hasPremium) {
+      await Storage.setColorScheme("system");
+      await Storage.setSelectedIcon("default");
+    }
+
     await OnboardingSession.clear();
     router.replace("/(tabs)/home");
   }
@@ -154,7 +165,7 @@ export default function Paywall() {
       await Storage.setPremium(true);
     }
     setLoading(false);
-    await finishOnboarding();
+    await finishOnboarding(true);
   }
 
   async function handleRestore() {
@@ -163,7 +174,7 @@ export default function Paywall() {
     if (success) {
       await Storage.setPremium(true);
       setLoading(false);
-      await finishOnboarding();
+      await finishOnboarding(true);
     } else {
       setLoading(false);
       Alert.alert(

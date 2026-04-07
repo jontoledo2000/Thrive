@@ -32,12 +32,16 @@ export default function IconSelector() {
   const [lang, setLang] = useState("es");
 
   useEffect(() => {
-    getSelectedIcon().then(setSelectedIcon);
+    if (!isPremium) {
+      setSelectedIcon("default");
+    } else {
+      getSelectedIcon().then(setSelectedIcon);
+    }
     Storage.getLanguage().then((saved) => {
       const l = saved ?? getLocales()[0]?.languageCode ?? "es";
       setLang(l);
     });
-  }, []);
+  }, [isPremium]);
 
   const getLabel = (icon: AppIconOption) =>
     lang === "en" ? icon.labelEn : icon.labelEs;

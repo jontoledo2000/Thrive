@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { enforceFreeLimit } from './premiumGuard';
 import { checkPremium } from './revenue';
 import { Storage } from './storage';
 
@@ -10,13 +11,20 @@ export function usePremium() {
     async function check() {
       const local = await Storage.isPremium();
       if (local) {
-        setIsPremium(true);
-        setLoading(false);
-        return;
+        // Verifica con RevenueCat que sigue siendo premium
+        const rc = await checkPremium();
+        if (!rc) {
+          // Perdió el premium — corrige datos
+          await Storage.setPremium(false);
+          await enforceFreeLimit();
+          setIsPremium(false);
+        } else {
+          setIsPremium(true);
+        }
+      } else {
+        await enforceFreeLimit();
+        setIsPremium(false);
       }
-      const rc = await checkPremium();
-      if (rc) await Storage.setPremium(true);
-      setIsPremium(rc);
       setLoading(false);
     }
     check();

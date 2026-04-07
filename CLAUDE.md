@@ -390,6 +390,17 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
 
 ---
 
+## Sistema freemium — enforcement
+
+- **`src/premiumGuard.ts`** — `enforceFreeLimit()` corrige los datos del usuario al perder o no tener premium
+  - Free defaults: `sport=running`, `modes=['impulso']`, `colorScheme=system`, `icon=default`
+  - Se llama en `app/_layout.tsx` al arrancar la app
+  - Se llama en `src/usePremium.ts` al detectar pérdida de premium (local=true pero RC=false)
+- **`src/usePremium.ts`** — verifica RC si hay premium local; si RC dice false, llama `enforceFreeLimit()` y baja a free
+- **`app/onboarding/12-paywall.tsx`** — `finishOnboarding(hasPremium)` aplica free defaults si `hasPremium=false`
+
+---
+
 ## Features pendientes (por orden de prioridad)
 
 1. ~~**Modo sesión**~~ — implementado
