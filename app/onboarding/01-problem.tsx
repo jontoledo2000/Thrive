@@ -5,12 +5,12 @@ import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
-    Animated,
-    Easing,
-    StyleSheet,
-    Text,
-    TouchableWithoutFeedback,
-    View,
+  Animated,
+  Easing,
+  StyleSheet,
+  Text,
+  TouchableWithoutFeedback,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -20,141 +20,68 @@ const SEGMENTS = [
   { key: "heading_2", accent: false },
 ] as const;
 
-function AnimatedSegment({
-  text,
-  accent,
-  visible,
-}: {
-  text: string;
-  accent: boolean;
-  visible: boolean;
-}) {
-  const opacity = useRef(new Animated.Value(0)).current;
-  const translateY = useRef(new Animated.Value(8)).current;
-  const hasAnimated = useRef(false);
-
-  useEffect(() => {
-    if (visible && !hasAnimated.current) {
-      hasAnimated.current = true;
-      Animated.parallel([
-        Animated.timing(opacity, {
-          toValue: 1,
-          duration: 500,
-          easing: Easing.out(Easing.quad),
-          useNativeDriver: true,
-        }),
-        Animated.timing(translateY, {
-          toValue: 0,
-          duration: 500,
-          easing: Easing.out(Easing.cubic),
-          useNativeDriver: true,
-        }),
-      ]).start();
-    } else if (!visible) {
-      opacity.setValue(0);
-      translateY.setValue(8);
-      hasAnimated.current = false;
-    }
-  }, [visible]);
-
-  return (
-    <Animated.Text
-      style={[
-        accent ? styles.headingAccent : styles.heading,
-        { opacity, transform: [{ translateY }] },
-      ]}
-    >
-      {text}
-    </Animated.Text>
-  );
-}
-
 export default function Problem() {
   const router = useRouter();
-  const [visibleSegments, setVisibleSegments] = useState(0);
-  const [showBody, setShowBody] = useState(false);
-  const [showButton, setShowButton] = useState(false);
-  const animationDone = useRef(false);
+  const [allVisible, setAllVisible] = useState(false);
 
+  const animatedValues = useRef(
+    SEGMENTS.map(() => new Animated.Value(0)),
+  ).current;
   const bodyOpacity = useRef(new Animated.Value(0)).current;
   const buttonOpacity = useRef(new Animated.Value(0)).current;
-  const buttonScale = useRef(new Animated.Value(0.95)).current;
-
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
-    const t1 = setTimeout(() => {
-      setVisibleSegments(1);
+    const n = SEGMENTS.length;
+
+    const segmentAnims = SEGMENTS.map((_, i) =>
+      Animated.timing(animatedValues[i], {
+        toValue: 1,
+        duration: 800,
+        delay: i * 900,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+    );
+
+    const bodyAnim = Animated.timing(bodyOpacity, {
+      toValue: 1,
+      duration: 1000,
+      delay: n * 900 + 200,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    });
+
+    const buttonAnim = Animated.timing(buttonOpacity, {
+      toValue: 1,
+      duration: 800,
+      delay: n * 900 + 1000,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    });
+
+    Animated.parallel([...segmentAnims, bodyAnim, buttonAnim]).start();
+
+    SEGMENTS.forEach((_, i) => {
+      setTimeout(() => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      }, i * 900 + 400);
+    });
+
+    const doneTimer = setTimeout(() => {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    }, 300);
+      setAllVisible(true);
+    }, n * 900 + 1000);
 
-    const t2 = setTimeout(() => {
-      setVisibleSegments(2);
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    }, 1200);
-
-    const t3 = setTimeout(() => {
-      setVisibleSegments(3);
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    }, 2000);
-
-    const t4 = setTimeout(() => {
-      setShowBody(true);
-    }, 2800);
-
-    const t5 = setTimeout(() => {
-      setShowButton(true);
-      animationDone.current = true;
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    }, 3600);
-
-    timers.current = [t1, t2, t3, t4, t5];
-    return () => timers.current.forEach(clearTimeout);
+    return () => clearTimeout(doneTimer);
   }, []);
 
-  useEffect(() => {
-    if (showBody) {
-      Animated.timing(bodyOpacity, {
-        toValue: 1,
-        duration: 500,
-        useNativeDriver: true,
-      }).start();
-    }
-  }, [showBody]);
-
-  useEffect(() => {
-    if (showButton) {
-      Animated.parallel([
-        Animated.timing(buttonOpacity, {
-          toValue: 1,
-          duration: 400,
-          useNativeDriver: true,
-        }),
-        Animated.timing(buttonScale, {
-          toValue: 1,
-          duration: 400,
-          easing: Easing.out(Easing.quad),
-          useNativeDriver: true,
-        }),
-      ]).start();
-    }
-  }, [showButton]);
-
-  function skipToEnd() {
-    timers.current.forEach(clearTimeout);
-    setVisibleSegments(3);
-    setShowBody(true);
-    setShowButton(true);
-    animationDone.current = true;
-    bodyOpacity.setValue(1);
-    buttonOpacity.setValue(1);
-    buttonScale.setValue(1);
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-  }
-
   function handlePress() {
-    if (!animationDone.current) {
-      skipToEnd();
+    if (!allVisible) {
+      animatedValues.forEach((v) => v.setValue(1));
+      bodyOpacity.setValue(1);
+      buttonOpacity.setValue(1);
+      setAllVisible(true);
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     } else {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
       router.replace("/onboarding/02-solution");
@@ -168,23 +95,13 @@ export default function Problem() {
 
         <View style={styles.content}>
           <View style={styles.top}>
-            <Text style={styles.headingWrapper}>
-              <AnimatedSegment
-                text={t("onboarding.problem.heading_1") + " "}
-                accent={false}
-                visible={visibleSegments >= 1}
-              />
-              <AnimatedSegment
-                text={t("onboarding.problem.heading_accent")}
-                accent={true}
-                visible={visibleSegments >= 2}
-              />
-              <AnimatedSegment
-                text={t("onboarding.problem.heading_2")}
-                accent={false}
-                visible={visibleSegments >= 3}
-              />
-            </Text>
+            {SEGMENTS.map((seg, i) => (
+              <Animated.View key={i} style={{ opacity: animatedValues[i] }}>
+                <Text style={seg.accent ? styles.headingAccent : styles.heading}>
+                  {t(`onboarding.problem.${seg.key}`)}
+                </Text>
+              </Animated.View>
+            ))}
 
             <Animated.Text style={[styles.body, { opacity: bodyOpacity }]}>
               {t("onboarding.problem.body")}
@@ -192,12 +109,7 @@ export default function Problem() {
           </View>
 
           <View style={styles.bottom}>
-            <Animated.View
-              style={{
-                opacity: buttonOpacity,
-                transform: [{ scale: buttonScale }],
-              }}
-            >
+            <Animated.View style={{ opacity: buttonOpacity }}>
               <OnboardingButton
                 label={t("onboarding.problem.button")}
                 onPress={handlePress}
@@ -224,12 +136,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 28,
     paddingTop: 40,
   },
-  headingWrapper: {
-    fontSize: 32,
-    fontWeight: "700",
-    color: "#2D1F0E",
-    lineHeight: 40,
-  },
   heading: {
     fontSize: 32,
     fontWeight: "700",
@@ -252,12 +158,5 @@ const styles = StyleSheet.create({
   bottom: {
     paddingHorizontal: 24,
     paddingBottom: 16,
-  },
-  hint: {
-    fontSize: 13,
-    color: "#C8A882",
-    textAlign: "center",
-    letterSpacing: 0.5,
-    marginBottom: 12,
   },
 });
