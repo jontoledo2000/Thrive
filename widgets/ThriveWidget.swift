@@ -213,13 +213,24 @@ struct ThriveWidgetEntryView: View {
 
 // MARK: - Widget Configuration
 
+extension View {
+    @ViewBuilder
+    func if16Available() -> some View {
+        if #available(iOS 17.0, *) {
+            self.containerBackground(Color.thriveBackground, for: .widget)
+        } else {
+            self.background(Color.thriveBackground)
+        }
+    }
+}
+
 struct ThriveWidget: Widget {
     let kind: String = "ThriveWidget"
     
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: Provider()) { entry in
             ThriveWidgetEntryView(entry: entry)
-                .containerBackground(Color.thriveBackground, for: .widget)
+                .if16Available()
         }
         .configurationDisplayName("Thrive")
         .description("Tu frase motivadora del día.")

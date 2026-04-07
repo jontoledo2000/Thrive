@@ -87,7 +87,8 @@
         "react-native-widget-extension",
         {
           "targetName": "ThriveWidget",
-          "src": "./widgets"
+          "src": "./widgets",
+          "deploymentTarget": "16.0"
         }
       ]
     ],
