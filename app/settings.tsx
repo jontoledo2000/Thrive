@@ -632,6 +632,24 @@ export default function Settings() {
             style={styles.configItem}
             onPress={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              router.push("/feedback");
+            }}
+            activeOpacity={0.7}
+          >
+            <Text style={[styles.configLabel, { color: theme.text }]}>
+              {t("feedback.title") as string}
+            </Text>
+            <Text style={[styles.configChevron, { color: theme.textMuted }]}>
+              ›
+            </Text>
+          </TouchableOpacity>
+          <View
+            style={[styles.separator, { backgroundColor: theme.separator }]}
+          />
+          <TouchableOpacity
+            style={styles.configItem}
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
               Linking.openURL(
                 "https://apps.apple.com/app/thrive-sport/id0000000000",
               );

@@ -369,6 +369,13 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
   - La tarjeta "Icono app" en settings muestra badge "Próximamente" (sin navegación por ahora)
   - `expo-dynamic-app-icon` desinstalado hasta que haya soporte estable con el stack actual
 
+- **Feedback** — `app/feedback.tsx` accesible desde Legal en settings
+  - Pills de tipo: Sugerencia / Error / Elogio / Otro
+  - Envío por `mailto:thrivefitness.app@gmail.com` vía `Linking.openURL`
+  - Fallback: copia el email al portapapeles con `expo-clipboard` si no hay app de correo
+  - Pantalla de éxito animada tras abrir el cliente de correo
+  - Incluye deporte y estado premium en el cuerpo del email automáticamente
+
 ---
 
 ## RevenueCat

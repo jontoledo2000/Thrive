@@ -22,6 +22,7 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
         <Stack.Screen name="settings" />
         <Stack.Screen name="reminders" />
+        <Stack.Screen name="feedback" />
         <Stack.Screen name="icon-selector" />
         <Stack.Screen
           name="paywall"

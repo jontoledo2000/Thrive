@@ -357,5 +357,24 @@
     "locked_saved": "Has alcanzado el límite de 10 frases guardadas.",
     "cta": "Ver Premium",
     "dismiss": "Ahora no"
+  },
+  "feedback": {
+    "title": "Comentarios",
+    "heading": "¿Qué piensas de Thrive?",
+    "subheading": "Tu opinión nos ayuda a mejorar. Leemos todos los mensajes.",
+    "placeholder": "Escribe tu comentario aquí...",
+    "email_placeholder": "Tu email (opcional, para responderte)",
+    "send": "Enviar comentario →",
+    "sending": "Enviando...",
+    "success_title": "¡Gracias por tu feedback!",
+    "success_subtitle": "Leemos todos los mensajes y los tenemos en cuenta para mejorar Thrive.",
+    "back": "Volver",
+    "type_suggestion": "Sugerencia",
+    "type_bug": "Error",
+    "type_praise": "Elogio",
+    "type_other": "Otro",
+    "no_mail_title": "Sin app de correo",
+    "no_mail_message": "No tienes una app de correo configurada. Escríbenos a thrivefitness.app@gmail.com",
+    "copy_email": "Copiar email"
   }
 }

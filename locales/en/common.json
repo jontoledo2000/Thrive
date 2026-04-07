@@ -357,5 +357,24 @@
     "locked_saved": "You've reached the limit of 10 saved quotes.",
     "cta": "See Premium",
     "dismiss": "Not now"
+  },
+  "feedback": {
+    "title": "Feedback",
+    "heading": "What do you think of Thrive?",
+    "subheading": "Your opinion helps us improve. We read every message.",
+    "placeholder": "Write your comment here...",
+    "email_placeholder": "Your email (optional, so we can reply)",
+    "send": "Send feedback →",
+    "sending": "Sending...",
+    "success_title": "Thanks for your feedback!",
+    "success_subtitle": "We read every message and use them to improve Thrive.",
+    "back": "Go back",
+    "type_suggestion": "Suggestion",
+    "type_bug": "Bug",
+    "type_praise": "Praise",
+    "type_other": "Other",
+    "no_mail_title": "No mail app",
+    "no_mail_message": "You don't have a mail app set up. Write to us at thrivefitness.app@gmail.com",
+    "copy_email": "Copy email"
   }
 }
