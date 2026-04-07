@@ -1,3 +1,4 @@
+import { NativeModules } from "react-native";
 import SharedGroupPreferences from "react-native-shared-group-preferences";
 
 const APP_GROUP = "group.com.jon.thrive.widget";
@@ -17,6 +18,9 @@ export async function updateWidgetData(data: WidgetData): Promise<void> {
       JSON.stringify(data),
       APP_GROUP,
     );
+    if (NativeModules.WidgetKit) {
+      NativeModules.WidgetKit.reloadAllTimelines();
+    }
   } catch (e) {
     console.log("Widget data update failed:", e);
   }
