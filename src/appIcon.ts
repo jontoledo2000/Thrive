@@ -1,5 +1,4 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import * as DynamicAppIcon from "expo-dynamic-app-icon";
 
 export type AppIconId =
   | "default"
@@ -106,19 +105,9 @@ export const APP_ICONS: AppIconOption[] = [
   },
 ];
 
-export async function setAppIcon(iconId: AppIconId): Promise<boolean> {
-  try {
-    if (iconId === "default") {
-      await DynamicAppIcon.setAppIcon("default");
-    } else {
-      await DynamicAppIcon.setAppIcon(iconId);
-    }
-    await AsyncStorage.setItem("selected_icon", iconId);
-    return true;
-  } catch (e) {
-    console.error("Error setting app icon:", e);
-    return false;
-  }
+// Stub — expo-dynamic-app-icon not installed; pending future integration
+export async function setAppIcon(_iconId: AppIconId): Promise<boolean> {
+  return false;
 }
 
 export async function getSelectedIcon(): Promise<AppIconId> {
