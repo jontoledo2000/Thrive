@@ -2,13 +2,16 @@ import { ScreenHeader } from "@/components/ScreenHeader";
 import {
     APP_ICONS,
     AppIconId,
+    AppIconOption,
     getSelectedIcon,
     setAppIcon,
 } from "@/src/appIcon";
 import { t } from "@/src/i18n";
+import { Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
 import { usePremium } from "@/src/usePremium";
 import * as Haptics from "expo-haptics";
+import { getLocales } from "expo-localization";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import {
@@ -26,10 +29,18 @@ export default function IconSelector() {
   const { isPremium } = usePremium();
   const [selectedIcon, setSelectedIcon] = useState<AppIconId>("default");
   const [loading, setLoading] = useState(false);
+  const [lang, setLang] = useState("es");
 
   useEffect(() => {
     getSelectedIcon().then(setSelectedIcon);
+    Storage.getLanguage().then((saved) => {
+      const l = saved ?? getLocales()[0]?.languageCode ?? "es";
+      setLang(l);
+    });
   }, []);
+
+  const getLabel = (icon: AppIconOption) =>
+    lang === "en" ? icon.labelEn : icon.labelEs;
 
   async function handleSelectIcon(iconId: AppIconId, isPremiumIcon: boolean) {
     if (isPremiumIcon && !isPremium) {
@@ -125,7 +136,7 @@ export default function IconSelector() {
                     { color: isSelected ? "#D4521C" : theme.textSecondary },
                   ]}
                 >
-                  {icon.label}
+                  {getLabel(icon)}
                 </Text>
 
                 {isSelected && (

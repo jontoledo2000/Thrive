@@ -14,7 +14,8 @@ export type AppIconId =
 
 export interface AppIconOption {
   id: AppIconId;
-  label: string;
+  labelEs: string;
+  labelEn: string;
   bg: string;
   textColor: string;
   text: string;
@@ -24,7 +25,8 @@ export interface AppIconOption {
 export const APP_ICONS: AppIconOption[] = [
   {
     id: "default",
-    label: "Oscuro",
+    labelEs: "Oscuro",
+    labelEn: "Dark",
     bg: "#1C1510",
     textColor: "#D4521C",
     text: "T",
@@ -32,7 +34,8 @@ export const APP_ICONS: AppIconOption[] = [
   },
   {
     id: "tierra",
-    label: "Tierra",
+    labelEs: "Tierra",
+    labelEn: "Earth",
     bg: "#8B5E3C",
     textColor: "#F5F0E8",
     text: "T",
@@ -40,7 +43,8 @@ export const APP_ICONS: AppIconOption[] = [
   },
   {
     id: "fuego",
-    label: "Fuego",
+    labelEs: "Fuego",
+    labelEn: "Fire",
     bg: "#D4521C",
     textColor: "#F5F0E8",
     text: "T",
@@ -48,7 +52,8 @@ export const APP_ICONS: AppIconOption[] = [
   },
   {
     id: "crema",
-    label: "Crema",
+    labelEs: "Crema",
+    labelEn: "Cream",
     bg: "#F5F0E8",
     textColor: "#2D1F0E",
     text: "T",
@@ -56,7 +61,8 @@ export const APP_ICONS: AppIconOption[] = [
   },
   {
     id: "noche",
-    label: "Noche",
+    labelEs: "Noche",
+    labelEn: "Night",
     bg: "#0E0A06",
     textColor: "#D4521C",
     text: "T",
@@ -64,7 +70,8 @@ export const APP_ICONS: AppIconOption[] = [
   },
   {
     id: "thrive-oscuro",
-    label: "Thrive Oscuro",
+    labelEs: "Thrive Oscuro",
+    labelEn: "Thrive Dark",
     bg: "#1C1510",
     textColor: "#F5F0E8",
     text: "Thrive",
@@ -72,7 +79,8 @@ export const APP_ICONS: AppIconOption[] = [
   },
   {
     id: "thrive-naranja",
-    label: "Thrive Naranja",
+    labelEs: "Thrive Naranja",
+    labelEn: "Thrive Orange",
     bg: "#D4521C",
     textColor: "#F5F0E8",
     text: "Thrive",
@@ -80,7 +88,8 @@ export const APP_ICONS: AppIconOption[] = [
   },
   {
     id: "thrive-tierra",
-    label: "Thrive Tierra",
+    labelEs: "Thrive Tierra",
+    labelEn: "Thrive Earth",
     bg: "#8B5E3C",
     textColor: "#F5F0E8",
     text: "Thrive",
@@ -88,7 +97,8 @@ export const APP_ICONS: AppIconOption[] = [
   },
   {
     id: "thrive-minimal",
-    label: "Thrive Minimal",
+    labelEs: "Thrive Minimal",
+    labelEn: "Thrive Minimal",
     bg: "#F5F0E8",
     textColor: "#D4521C",
     text: "Thrive",

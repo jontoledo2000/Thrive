@@ -31,6 +31,7 @@ import { Storage } from "../../src/storage";
 import { DEFAULT_THEME_ID, THEMES, ThemeId } from "../../src/theme";
 import { useTheme } from "../../src/ThemeContext";
 import { usePremium } from "../../src/usePremium";
+import { updateWidgetData } from "../../src/widgetData";
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
 
@@ -420,6 +421,13 @@ export default function HomeScreen() {
         setIsEmpty(false);
         setQuotes(combined);
         Storage.addToHistory(combined[0].text);
+        updateWidgetData({
+          quote: combined[0].text,
+          sport: sportKey,
+          mode: savedModes[0] ?? "impulso",
+          streak: currentStreak,
+          updatedAt: new Date().toISOString(),
+        });
       }
       load();
     }, []),
@@ -469,6 +477,13 @@ export default function HomeScreen() {
           totalViewsRef.current += 1;
           Storage.setTotalViews(totalViewsRef.current);
           Storage.addToHistory(quotes[next].text);
+          updateWidgetData({
+            quote: quotes[next].text,
+            sport: sportRef.current,
+            mode: modesRef.current[0] ?? "impulso",
+            streak,
+            updatedAt: new Date().toISOString(),
+          });
           return next;
         });
         translateY.setValue(inY);
@@ -488,7 +503,7 @@ export default function HomeScreen() {
         });
       });
     },
-    [quotes, opacity, translateY],
+    [quotes, opacity, translateY, streak],
   );
 
   const changeQuoteRef = useRef(changeQuote);
