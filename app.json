@@ -15,9 +15,7 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },
-      "entitlements": {
-        "com.apple.security.application-groups": ["group.com.jon.thrive.widget"]
-      }
+      "entitlements": {}
     },
     "android": {
       "adaptiveIcon": {
@@ -45,52 +43,7 @@
         }
       ],
       "expo-localization",
-      "@react-native-community/datetimepicker",
-      [
-        "expo-dynamic-app-icon",
-        {
-          "tierra": {
-            "image": "./assets/icons/icon-tierra.png",
-            "prerendered": true
-          },
-          "fuego": {
-            "image": "./assets/icons/icon-fuego.png",
-            "prerendered": true
-          },
-          "crema": {
-            "image": "./assets/icons/icon-crema.png",
-            "prerendered": true
-          },
-          "noche": {
-            "image": "./assets/icons/icon-noche.png",
-            "prerendered": true
-          },
-          "thrive-oscuro": {
-            "image": "./assets/icons/icon-thrive-oscuro.png",
-            "prerendered": true
-          },
-          "thrive-naranja": {
-            "image": "./assets/icons/icon-thrive-naranja.png",
-            "prerendered": true
-          },
-          "thrive-tierra": {
-            "image": "./assets/icons/icon-thrive-tierra.png",
-            "prerendered": true
-          },
-          "thrive-minimal": {
-            "image": "./assets/icons/icon-thrive-minimal.png",
-            "prerendered": true
-          }
-        }
-      ],
-      [
-        "react-native-widget-extension",
-        {
-          "targetName": "ThriveWidget",
-          "src": "./widgets",
-          "deploymentTarget": "16.0"
-        }
-      ]
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,

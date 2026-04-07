@@ -1,7 +1,5 @@
-import { NativeModules } from "react-native";
-import SharedGroupPreferences from "react-native-shared-group-preferences";
-
-const APP_GROUP = "group.com.jon.thrive.widget";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { NativeModules } from 'react-native';
 
 export interface WidgetData {
   quote: string;
@@ -13,22 +11,18 @@ export interface WidgetData {
 
 export async function updateWidgetData(data: WidgetData): Promise<void> {
   try {
-    await SharedGroupPreferences.setItem(
-      "widget_data",
-      JSON.stringify(data),
-      APP_GROUP,
-    );
+    await AsyncStorage.setItem('widget_data', JSON.stringify(data));
     if (NativeModules.WidgetKit) {
       NativeModules.WidgetKit.reloadAllTimelines();
     }
   } catch (e) {
-    console.log("Widget data update failed:", e);
+    console.log('Widget data update failed:', e);
   }
 }
 
 export async function getWidgetData(): Promise<WidgetData | null> {
   try {
-    const raw = await SharedGroupPreferences.getItem("widget_data", APP_GROUP);
+    const raw = await AsyncStorage.getItem('widget_data');
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;

@@ -430,10 +430,7 @@ export default function Settings() {
     {
       icon: "apps-outline" as const,
       labelKey: "settings.app_icon",
-      onPress: () => {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-        router.push(isPremium ? "/icon-selector" : "/paywall");
-      },
+      badge: true,
     },
     {
       icon: "notifications-outline" as const,

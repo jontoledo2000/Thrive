@@ -364,14 +364,10 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
 
 ## Features implementadas (continuación 3)
 
-- **Selección de icono de app** — pantalla `/icon-selector` accesible desde tarjeta "Icono app" en settings
-  - 9 iconos en `assets/icons/` (generados con `scripts/generate-icons.js` usando `sharp`)
-  - `src/appIcon.ts` — `APP_ICONS[]`, `setAppIcon(id)`, `getSelectedIcon()` usando `expo-dynamic-app-icon`
-  - Iconos premium bloqueados con overlay 🔒 si el usuario no es premium → redirige a `/paywall`
-  - Grid 3 columnas con preview del icono, badge ✓ en seleccionado, banner Premium si no suscrito
-  - Persiste en `selected_icon` (AsyncStorage) y en `Storage.getSelectedIcon()` / `Storage.setSelectedIcon()`
-  - Requiere nuevo **EAS Build** para que los iconos alternativos estén disponibles (no funciona en Expo Go)
-  - Registrado en `app.json` bajo el plugin `expo-dynamic-app-icon` con `prerendered: true`
+- **Selección de icono de app** — pendiente, requiere `expo-dynamic-app-icon` estable
+  - Los assets siguen en `assets/icons/` (8 variantes generadas con `scripts/generate-icons.js`)
+  - La tarjeta "Icono app" en settings muestra badge "Próximamente" (sin navegación por ahora)
+  - `expo-dynamic-app-icon` desinstalado hasta que haya soporte estable con el stack actual
 
 ---
 
@@ -390,10 +386,10 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
 ## Features pendientes (por orden de prioridad)
 
 1. ~~**Modo sesión**~~ — implementado
-2. **Widget iOS** — widget de pantalla de inicio con frase del día (WidgetKit)
+2. **Widget iOS** — pendiente de integración nativa con Xcode; los archivos Swift están en `widgets/` listos para añadir manualmente al proyecto Xcode; `src/widgetData.ts` simplificado (AsyncStorage, sin App Groups)
 3. ~~**Compartir frase como imagen**~~ — implementado (`ShareCard` + `captureAndShare`; disponible en home y favoritas)
 4. ~~**Paywall**~~ — implementado con RevenueCat (`/paywall` modal + onboarding `12-paywall`)
-5. ~~**Icono de app**~~ — implementado con `expo-dynamic-app-icon` (9 iconos, `src/appIcon.ts`, `/icon-selector`)
+5. **Icono de app** — pendiente, requiere `expo-dynamic-app-icon` estable; tarjeta en settings muestra "Próximamente"
 6. **Supabase** — sincronización en la nube cuando haya usuarios reales
 
 ---
