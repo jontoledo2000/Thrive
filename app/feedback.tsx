@@ -4,7 +4,6 @@ import { i18n } from "@/src/i18n";
 import { Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
 import { usePremium } from "@/src/usePremium";
-import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
@@ -87,13 +86,7 @@ export default function FeedbackScreen() {
         Alert.alert(
           t("feedback.no_mail_title") as string,
           t("feedback.no_mail_message") as string,
-          [
-            {
-              text: t("feedback.copy_email") as string,
-              onPress: () =>
-                Clipboard.setStringAsync("thrivefitness.app@gmail.com"),
-            },
-          ],
+          [{ text: "OK" }],
         );
       }
     } catch {
