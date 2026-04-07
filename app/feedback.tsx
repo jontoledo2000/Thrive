@@ -1,7 +1,7 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { ScreenHeader } from "@/components/ScreenHeader";
-import { i18n } from "@/src/i18n";
 import { Storage } from "@/src/storage";
+import { t } from "@/src/i18n";
 import { useTheme } from "@/src/ThemeContext";
 import { usePremium } from "@/src/usePremium";
 import * as Haptics from "expo-haptics";
@@ -21,8 +21,6 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-const t = (key: string) => i18n.t(key);
 
 const TYPES = [
   { id: "suggestion", labelKey: "feedback.type_suggestion", emoji: "💡" },
