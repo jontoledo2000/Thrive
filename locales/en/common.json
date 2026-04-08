@@ -338,7 +338,9 @@
     "theme_light": "Light",
     "theme_dark": "Dark",
     "theme_system": "System",
-    "widgets": "Widgets"
+    "widgets": "Widgets",
+    "icon_app": "App icon",
+    "saved": "Saved"
   },
   "icon_selector": {
     "title": "App icon",

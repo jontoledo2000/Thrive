@@ -433,8 +433,15 @@ export default function Settings() {
   const QUICK_ACTIONS = [
     {
       icon: "apps-outline" as const,
-      labelKey: "settings.app_icon",
-      badge: true,
+      labelKey: "profile.icon_app",
+      onPress: () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+        if (isPremium) {
+          router.push("/icon-selector");
+        } else {
+          router.push("/paywall");
+        }
+      },
     },
     {
       icon: "notifications-outline" as const,
@@ -444,7 +451,10 @@ export default function Settings() {
     {
       icon: "grid-outline" as const,
       labelKey: "profile.widgets",
-      badge: true,
+      onPress: () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+        router.push("/widget-info");
+      },
     },
   ];
 
