@@ -252,6 +252,15 @@ export default function PaywallModal() {
           variant="primary"
         />
         <TouchableOpacity
+          onPress={() => router.back()}
+          style={{ paddingVertical: 12, alignItems: "center", marginTop: 4 }}
+          activeOpacity={0.7}
+        >
+          <Text style={{ fontSize: 13, color: "#C8A882" }}>
+            {"Quizás más tarde"}
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
           onPress={() => {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
             handleRestore();

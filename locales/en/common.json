@@ -23,6 +23,7 @@
       "no_payment": "✓ No payment required today",
       "button_trial": "Start free 3-day trial →",
       "button_skip": "Continue without premium",
+      "maybe_later": "Maybe later",
       "legal": "After the trial, €2.99/month. Cancel at any time."
     },
     "notifications_setup": {

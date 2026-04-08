@@ -131,7 +131,9 @@ export default function Paywall() {
 
     const rawSport = s || "running";
     const finalSport =
-      hasPremium || FREE_LIMITS.sports.includes(rawSport) ? rawSport : "running";
+      hasPremium || FREE_LIMITS.sports.includes(rawSport)
+        ? rawSport
+        : "running";
 
     const rawMode = m || "impulso";
     const finalMode =
@@ -315,11 +317,15 @@ export default function Paywall() {
           disabled={loading}
           variant="primary"
         />
-        <OnboardingButton
-          label={t("onboarding.paywall.button_skip")}
+        <TouchableOpacity
           onPress={handleSkip}
-          variant="text"
-        />
+          style={{ paddingVertical: 12, alignItems: "center", marginTop: 4 }}
+          activeOpacity={0.7}
+        >
+          <Text style={{ fontSize: 13, color: "#C8A882" }}>
+            {t("onboarding.paywall.maybe_later") as string}
+          </Text>
+        </TouchableOpacity>
         <TouchableOpacity onPress={handleRestore} disabled={loading}>
           <Text style={styles.restore}>Restaurar compras</Text>
         </TouchableOpacity>

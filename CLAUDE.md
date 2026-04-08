@@ -339,10 +339,13 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
 
 ## Features implementadas (continuación)
 
-- **Modo sesión** — pill en home (grid | sesión | perfil) para iniciar/finalizar sesión de entrenamiento
+- **Modo sesión** — botones circulares en home arriba derecha (topRightButtons, posición absoluta)
+  - Botón corona (`ribbon`) — solo visible para usuarios free, navega a `/paywall`
+  - Botón entrenar — barbell-outline si premium (abre session sheet), lock-closed si free (navega a paywall)
+  - Cuando sesión activa: botón entrenar muestra stop-circle-outline con borde pulsante naranja → abre stop sheet
+  - Ambos botones en `topRightButtons` View absoluto `top: 56, right: 20`
   - Bottom sheet de inicio: selector de intervalo 5/10/15 min, llama `scheduleSessionNotifications`
   - Bottom sheet de finalizar: confirmación con opción de continuar, cancela notificaciones
-  - Dot parpadeante naranja (pulseAnim loop 1.5 s) mientras sesión activa
   - Racha sube al finalizar sesión si `streakMode === 'session'` (animación spring scale 1→1.3→1)
   - Ajustes → sección SESIÓN: intervalo y switch "Contar racha con sesión"
   - `scheduleSessionNotifications` programa 20 notificaciones `during` sin cancelar recordatorios

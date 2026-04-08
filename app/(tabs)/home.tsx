@@ -749,44 +749,57 @@ export default function HomeScreen() {
         </Animated.View>
       </View>
 
-      {/* SESSION PILL — absolute top right */}
-      {isSessionActive ? (
-        <Animated.View
-          style={[
-            styles.sessionPillBase,
-            styles.sessionPillActiveOuter,
-            {
-              backgroundColor: theme.navBg,
-              borderColor: borderPulseAnim.interpolate({
-                inputRange: [0, 1],
-                outputRange: ["rgba(212,82,28,0.4)", "rgba(212,82,28,1)"],
-              }),
-            },
-          ]}
-        >
+      {/* TOP RIGHT BUTTONS — crown (free only) + train */}
+      <View style={styles.topRightButtons}>
+        {!isPremium && (
           <TouchableOpacity
-            style={styles.sessionPillInner}
-            onPress={() => setStopSheetVisible(true)}
-            activeOpacity={0.85}
+            style={styles.crownButton}
+            onPress={() => router.push("/paywall")}
+            activeOpacity={0.8}
           >
-            <Ionicons name="stop-circle-outline" size={16} color="#D4521C" />
-            <Text style={styles.sessionPillTextActive}>
-              {t("session.button_active") as string}
-            </Text>
+            <Ionicons name="ribbon" size={18} color="#D4521C" />
           </TouchableOpacity>
-        </Animated.View>
-      ) : (
-        <TouchableOpacity
-          style={[styles.sessionPillBase, styles.sessionPillInactiveOuter]}
-          onPress={() => setSessionSheetVisible(true)}
-          activeOpacity={0.85}
-        >
-          <Ionicons name="flash-outline" size={16} color="#FFF5EE" />
-          <Text style={styles.sessionPillTextInactive}>
-            {t("session.button_start") as string}
-          </Text>
-        </TouchableOpacity>
-      )}
+        )}
+        {isSessionActive ? (
+          <Animated.View
+            style={[
+              styles.trainButton,
+              {
+                borderColor: borderPulseAnim.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: ["rgba(212,82,28,0.4)", "rgba(212,82,28,1)"],
+                }),
+              },
+            ]}
+          >
+            <TouchableOpacity
+              style={styles.trainButtonInner}
+              onPress={() => setStopSheetVisible(true)}
+              activeOpacity={0.85}
+            >
+              <Ionicons name="stop-circle-outline" size={18} color="#D4521C" />
+            </TouchableOpacity>
+          </Animated.View>
+        ) : (
+          <TouchableOpacity
+            style={[styles.trainButton, !isPremium && styles.trainButtonLocked]}
+            onPress={() => {
+              if (!isPremium) {
+                router.push("/paywall");
+                return;
+              }
+              setSessionSheetVisible(true);
+            }}
+            activeOpacity={0.8}
+          >
+            {!isPremium ? (
+              <Ionicons name="lock-closed" size={18} color="#8B5E3C" />
+            ) : (
+              <Ionicons name="barbell-outline" size={18} color="#D4521C" />
+            )}
+          </TouchableOpacity>
+        )}
+      </View>
 
       {/* CENTER — tap or swipe up to advance */}
       <Pressable
@@ -1400,46 +1413,43 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  // Session pill
-  sessionPillBase: {
+  // Top right buttons
+  topRightButtons: {
     position: "absolute",
-    top: 72,
+    top: 56,
     right: 20,
+    flexDirection: "row",
+    gap: 8,
     zIndex: 10,
-    flexDirection: "row",
-    alignItems: "center",
+  },
+  crownButton: {
+    width: 40,
+    height: 40,
     borderRadius: 20,
-  },
-  sessionPillInactiveOuter: {
-    backgroundColor: "#D4521C",
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    gap: 6,
-    shadowColor: "#D4521C",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.4,
-    shadowRadius: 8,
-  },
-  sessionPillActiveOuter: {
-    backgroundColor: "#2D1F0E",
-    borderWidth: 1.5,
-  },
-  sessionPillInner: {
-    flexDirection: "row",
+    backgroundColor: "rgba(45, 31, 14, 0.85)",
     alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    gap: 6,
+    justifyContent: "center",
+    borderWidth: 0.5,
+    borderColor: "#D4521C",
   },
-  sessionPillTextInactive: {
-    fontSize: 12,
-    fontWeight: "500",
-    color: "#FFF5EE",
+  trainButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: "rgba(45, 31, 14, 0.85)",
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 0.5,
+    borderColor: "#D4521C",
   },
-  sessionPillTextActive: {
-    fontSize: 13,
-    fontWeight: "500",
-    color: "#D4521C",
+  trainButtonLocked: {
+    borderColor: "#3A3226",
+  },
+  trainButtonInner: {
+    width: 40,
+    height: 40,
+    alignItems: "center",
+    justifyContent: "center",
   },
   // Bottom sheet elements
   sheetHandle: {

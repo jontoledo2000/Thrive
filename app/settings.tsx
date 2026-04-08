@@ -771,7 +771,7 @@ export default function Settings() {
               onPress={async () => {
                 await AsyncStorage.removeItem("onboarding_done");
                 await OnboardingSession.clear();
-                router.replace("/onboarding/01-problem");
+                router.replace("/onboarding/00-splash");
               }}
             >
               <Text
