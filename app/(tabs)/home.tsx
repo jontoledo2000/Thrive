@@ -3,26 +3,26 @@ import * as Haptics from "expo-haptics";
 import { useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ActivityIndicator,
-  Alert,
-  Animated,
-  Dimensions,
-  Modal,
-  PanResponder,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
+    ActivityIndicator,
+    Alert,
+    Animated,
+    Dimensions,
+    Modal,
+    PanResponder,
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import ViewShot from "react-native-view-shot";
 import ShareCard from "../../components/ShareCard";
 import StreakCalendar from "../../components/StreakCalendar";
 import { t } from "../../src/i18n";
 import {
-  cancelSessionNotifications,
-  scheduleSessionNotifications,
+    cancelSessionNotifications,
+    scheduleSessionNotifications,
 } from "../../src/notifications";
 import { FREE_LIMITS } from "../../src/premium";
 import { Mode, Quote, getInitialQuotes } from "../../src/quotes";
@@ -218,7 +218,7 @@ function SunWidget({ value }: { value: number }) {
 export default function HomeScreen() {
   const router = useRouter();
   const { theme: uiTheme } = useTheme();
-  const { isPremium } = usePremium();
+  const { isPremium, refresh: refreshPremium } = usePremium();
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [sport, setSport] = useState("running");
   const [streak, setStreak] = useState(0);
@@ -430,7 +430,8 @@ export default function HomeScreen() {
         });
       }
       load();
-    }, []),
+      refreshPremium();
+    }, [refreshPremium]),
   );
 
   useFocusEffect(
@@ -659,11 +660,19 @@ export default function HomeScreen() {
     }
   };
 
-  const handleThemeChange = useCallback(async (id: ThemeId) => {
-    setThemeId(id);
-    setThemeSheetVisible(false);
-    await Storage.setTheme(id);
-  }, []);
+  const handleThemeChange = useCallback(
+    async (id: ThemeId) => {
+      if (id !== "noche" && !isPremium) {
+        setThemeSheetVisible(false);
+        router.push("/paywall");
+        return;
+      }
+      setThemeId(id);
+      setThemeSheetVisible(false);
+      await Storage.setTheme(id);
+    },
+    [isPremium, router],
+  );
 
   const theme = THEMES[themeId];
 
@@ -1102,6 +1111,7 @@ export default function HomeScreen() {
           {(Object.keys(THEMES) as ThemeId[]).map((id) => {
             const themeColors = THEMES[id];
             const isActive = themeId === id;
+            const isLocked = id !== "noche" && !isPremium;
             return (
               <TouchableOpacity
                 key={id}
@@ -1116,6 +1126,11 @@ export default function HomeScreen() {
                 {isActive && (
                   <View style={styles.themeCardCheck}>
                     <Ionicons name="checkmark" size={14} color="#FFF5EE" />
+                  </View>
+                )}
+                {isLocked && !isActive && (
+                  <View style={styles.themeCardCheck}>
+                    <Ionicons name="lock-closed" size={12} color="#FFF5EE" />
                   </View>
                 )}
                 <Text

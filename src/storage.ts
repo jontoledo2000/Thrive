@@ -250,7 +250,7 @@ export const Storage = {
   setColorScheme: (v: "light" | "dark" | "system") =>
     AsyncStorage.setItem("app_color_scheme", v),
   getColorScheme: async (): Promise<"light" | "dark" | "system"> =>
-    ((await AsyncStorage.getItem("app_color_scheme")) ?? "system") as
+    ((await AsyncStorage.getItem("app_color_scheme")) ?? "light") as
       | "light"
       | "dark"
       | "system",

@@ -1258,5 +1258,1697 @@
     "context": "both",
     "text": "Sin esfuerzo real no hay resultado real.",
     "enabled": true
+  },
+
+  {
+    "id": "cycling_calma_pre_016",
+    "mode": "calma",
+    "context": "pre",
+    "text": "El asfalto te espera sin prisa. Tú tampoco la tengas.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_017",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Hoy no hay strava. Solo tú y la carretera.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_018",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Sal sin plan. Las mejores rutas nacen así.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_019",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Tu bici es terapia con dos ruedas.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_020",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Respira antes de arrancar. El camino no se va.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_021",
+    "mode": "calma",
+    "context": "pre",
+    "text": "No importa cuánto. Importa que salgas.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_022",
+    "mode": "calma",
+    "context": "pre",
+    "text": "La primera pedalada siempre cuesta. La segunda ya no.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_023",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Tu cuerpo necesita aire libre. Dáselo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_024",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Hoy rueda ligero. Sin metas. Sin presión.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_025",
+    "mode": "calma",
+    "context": "pre",
+    "text": "El mejor entrenamiento es el que disfrutas entero.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_026",
+    "mode": "calma",
+    "context": "pre",
+    "text": "La ruta empieza cuando cierras la puerta de casa.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_027",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Tu versión de hoy pedaleando es suficiente.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_028",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Escucha la cadena, no la cabeza.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_029",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Pedalear es la mejor forma de ordenar ideas.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_030",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Sal con lo que tengas. Vuelve con más.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_031",
+    "mode": "calma",
+    "context": "pre",
+    "text": "La bici no pide perfección. Pide presencia.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_032",
+    "mode": "calma",
+    "context": "pre",
+    "text": "A veces salir es todo lo que necesitas.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_033",
+    "mode": "calma",
+    "context": "pre",
+    "text": "La carretera tiene respuestas que el sofá no da.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_034",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Hoy solo hay que girar los pedales. Nada más.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_pre_035",
+    "mode": "calma",
+    "context": "pre",
+    "text": "No necesitas kilómetros. Necesitas moverte.",
+    "enabled": true
+  },
+
+  {
+    "id": "cycling_calma_during_016",
+    "mode": "calma",
+    "context": "during",
+    "text": "El paisaje cambia. Tú también estás cambiando.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_017",
+    "mode": "calma",
+    "context": "during",
+    "text": "Nota el viento. Nota las piernas. Nota el momento.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_018",
+    "mode": "calma",
+    "context": "during",
+    "text": "No tienes que ir rápido. Solo tienes que ir.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_019",
+    "mode": "calma",
+    "context": "during",
+    "text": "La subida pasa. El orgullo queda.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_020",
+    "mode": "calma",
+    "context": "during",
+    "text": "Siente el suelo bajo las ruedas. Es real.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_021",
+    "mode": "calma",
+    "context": "during",
+    "text": "Cada curva nueva es un sitio que no conocías.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_022",
+    "mode": "calma",
+    "context": "during",
+    "text": "Tu cuerpo sabe pedalear. Confía en él.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_023",
+    "mode": "calma",
+    "context": "during",
+    "text": "No compitas con el reloj. Comparte con la ruta.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_024",
+    "mode": "calma",
+    "context": "during",
+    "text": "Deja que la bajada te regale un respiro.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_025",
+    "mode": "calma",
+    "context": "during",
+    "text": "El silencio de la carretera es un lujo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_026",
+    "mode": "calma",
+    "context": "during",
+    "text": "Ahora mismo solo existe la bici y tú.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_027",
+    "mode": "calma",
+    "context": "during",
+    "text": "Pedalea como si pasearas por dentro de ti.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_028",
+    "mode": "calma",
+    "context": "during",
+    "text": "El ritmo suave también construye piernas fuertes.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_029",
+    "mode": "calma",
+    "context": "during",
+    "text": "Sigue rodando. Tu mente te lo agradecerá después.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_030",
+    "mode": "calma",
+    "context": "during",
+    "text": "No hay prisa en volver. Disfruta el camino.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_031",
+    "mode": "calma",
+    "context": "during",
+    "text": "Respira hondo en la bajada. Lo mereces.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_032",
+    "mode": "calma",
+    "context": "during",
+    "text": "Cada kilómetro te aleja del ruido cotidiano.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_033",
+    "mode": "calma",
+    "context": "during",
+    "text": "La cadencia constante es meditación en movimiento.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_034",
+    "mode": "calma",
+    "context": "during",
+    "text": "No pienses en la vuelta. Piensa en ahora.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_during_035",
+    "mode": "calma",
+    "context": "during",
+    "text": "El sol, la bici, tú. No hace falta nada más.",
+    "enabled": true
+  },
+
+  {
+    "id": "cycling_calma_both_016",
+    "mode": "calma",
+    "context": "both",
+    "text": "Lo que la bici te da no lo da nada más.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_017",
+    "mode": "calma",
+    "context": "both",
+    "text": "Pedalear es escucharte sin interrupciones.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_018",
+    "mode": "calma",
+    "context": "both",
+    "text": "Tu ritmo es válido. Siempre lo fue.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_019",
+    "mode": "calma",
+    "context": "both",
+    "text": "La bici no mide tu valor. Amplifica lo que sientes.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_020",
+    "mode": "calma",
+    "context": "both",
+    "text": "Rodar sin rumbo también lleva a sitios buenos.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_021",
+    "mode": "calma",
+    "context": "both",
+    "text": "Las piernas descansan. La mente se aclara.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_022",
+    "mode": "calma",
+    "context": "both",
+    "text": "El ciclismo es honesto. Recibes lo que das.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_023",
+    "mode": "calma",
+    "context": "both",
+    "text": "Los mejores días empiezan sobre dos ruedas.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_024",
+    "mode": "calma",
+    "context": "both",
+    "text": "No cuentes los kilómetros. Cuenta las sensaciones.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_025",
+    "mode": "calma",
+    "context": "both",
+    "text": "Cada salida deja una huella invisible pero real.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_026",
+    "mode": "calma",
+    "context": "both",
+    "text": "La libertad cabe en un cuadro de bici.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_027",
+    "mode": "calma",
+    "context": "both",
+    "text": "Rodar es la forma más sencilla de cuidarte.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_028",
+    "mode": "calma",
+    "context": "both",
+    "text": "Tu proceso importa más que tu velocidad.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_029",
+    "mode": "calma",
+    "context": "both",
+    "text": "Un buen día de bici empieza en la cabeza.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_030",
+    "mode": "calma",
+    "context": "both",
+    "text": "Lo que haces hoy también te cuida mañana.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_031",
+    "mode": "calma",
+    "context": "both",
+    "text": "La paciencia en la bici se traduce fuera de ella.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_032",
+    "mode": "calma",
+    "context": "both",
+    "text": "Pedalear despacio no es perder el tiempo. Es ganarlo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_033",
+    "mode": "calma",
+    "context": "both",
+    "text": "La constancia suave mueve montañas con el tiempo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_034",
+    "mode": "calma",
+    "context": "both",
+    "text": "La bici te devuelve versión mejorada. Siempre.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_calma_both_035",
+    "mode": "calma",
+    "context": "both",
+    "text": "No hay ruta pequeña si la disfrutas entera.",
+    "enabled": true
+  },
+
+  {
+    "id": "cycling_impulso_pre_016",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "La carretera no espera. Tú tampoco deberías.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_017",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Las piernas están cargadas. Vaciálas en el asfalto.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_018",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Hoy hay ruta. Punto. Sin debate.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_019",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Tu bici no se va a montar sola. Dale.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_020",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Arranca antes de pensarlo dos veces.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_021",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "El primer kilómetro es el más difícil. Quémalo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_022",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Casco puesto, cadena engrasada. No hay más que hacer.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_023",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Hoy sales y metes más de lo previsto.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_024",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Deja de mirar la previsión. Sal igualmente.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_025",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Tu cuerpo pide carretera. Dásela.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_026",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Las ganas llegan en el minuto tres. Empieza ya.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_027",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Enfunda los pies y arranca. Sin excusas.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_028",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "La motivación está en la primera cuesta. Ve a buscarla.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_029",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Hoy haces kilómetros que ayer no te creías.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_030",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Menos pensar. Más pedalear. Así de fácil.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_031",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "La bici está lista. ¿Y tú? A por ello.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_032",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Cada ruta empieza con una decisión. Tómala.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_033",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Tus piernas no están para el sofá. Están para rodar.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_034",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Hoy la carretera es tuya. Sal a demostrarles.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_pre_035",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "No esperes al grupo. Tú marcas la hora.",
+    "enabled": true
+  },
+
+  {
+    "id": "cycling_impulso_during_016",
+    "mode": "impulso",
+    "context": "during",
+    "text": "La cuesta se acaba. Tú no. Sigue.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_017",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Esas piernas tienen una marcha más. Métela.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_018",
+    "mode": "impulso",
+    "context": "during",
+    "text": "La bajada se gana arriba. Aprieta ahora.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_019",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Piernas arriba. Cadencia alta. Sin mirar atrás.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_020",
+    "mode": "impulso",
+    "context": "during",
+    "text": "El contador de vatios no miente. Dale gas.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_021",
+    "mode": "impulso",
+    "context": "during",
+    "text": "No aflojaste antes. No empieces ahora.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_022",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Queda menos de lo que crees. Aprieta.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_023",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Tu rival eres tú de ayer. Gánale hoy.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_024",
+    "mode": "impulso",
+    "context": "during",
+    "text": "El sufrimiento de ahora es velocidad para después.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_025",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Ese puerto tiene tu nombre. Acábalo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_026",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Sube el desarrollo un punto. Nota la diferencia.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_027",
+    "mode": "impulso",
+    "context": "during",
+    "text": "No mires el cuentakilómetros. Siente las piernas.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_028",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Cada pedaleada fuerte te acerca más al final.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_029",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Respira fuerte. Empuja fuerte. Sigue fuerte.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_030",
+    "mode": "impulso",
+    "context": "during",
+    "text": "El llano se trabaja. No es para descansar.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_031",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Mantén la posición aerodinámica. Cada segundo cuenta.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_032",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Las piernas queman. Bien. Así se mejora.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_033",
+    "mode": "impulso",
+    "context": "during",
+    "text": "No te guardes nada para la vuelta. Dale todo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_034",
+    "mode": "impulso",
+    "context": "during",
+    "text": "La incomodidad es tu cuerpo adaptándose. Abraza eso.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_during_035",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Pedalea como si alguien te persiguiera. Con hambre.",
+    "enabled": true
+  },
+
+  {
+    "id": "cycling_impulso_both_016",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Los buenos ciclistas se hacen en los días difíciles.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_017",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Más kilómetros en las piernas, más confianza en la cabeza.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_018",
+    "mode": "impulso",
+    "context": "both",
+    "text": "El que rueda con frío merece el calor del verano.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_019",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Tu potencia se construye pedalada a pedalada.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_020",
+    "mode": "impulso",
+    "context": "both",
+    "text": "El asfalto recompensa a los que insisten.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_021",
+    "mode": "impulso",
+    "context": "both",
+    "text": "No se trata de velocidad. Se trata de no parar.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_022",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Entrena las subidas y los llanos serán fiesta.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_023",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Cada ruta completada es una prueba de lo que eres.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_024",
+    "mode": "impulso",
+    "context": "both",
+    "text": "La bici devuelve cada watio que le das.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_025",
+    "mode": "impulso",
+    "context": "both",
+    "text": "No hay día malo si acabas sobre la bici.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_026",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Tu mejor marca está esperando. Ve a por ella.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_027",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Lo que hoy duele, mañana es potencia.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_028",
+    "mode": "impulso",
+    "context": "both",
+    "text": "La forma se gana rodando, no leyendo sobre ello.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_029",
+    "mode": "impulso",
+    "context": "both",
+    "text": "El ciclista que más suda es el que más brilla.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_030",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Las piernas fuertes se hacen en invierno.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_031",
+    "mode": "impulso",
+    "context": "both",
+    "text": "La cadena suena a progreso. Escúchala bien.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_032",
+    "mode": "impulso",
+    "context": "both",
+    "text": "El dolor se olvida. Los kilómetros quedan para siempre.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_033",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Entrena como si la carrera fuera mañana.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_034",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Los vatios no mienten. Tu esfuerzo tampoco.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_impulso_both_035",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Si hoy no te cuesta, no estás empujando bastante.",
+    "enabled": true
+  },
+
+  {
+    "id": "cycling_humor_pre_016",
+    "mode": "humor",
+    "context": "pre",
+    "text": "La bici me ha mirado raro. Hay que salir.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_017",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Hoy gasto gasolina de piernas. Sin facturas.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_018",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Mi culete y el sillín tienen una cita. Otra vez.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_019",
+    "mode": "humor",
+    "context": "pre",
+    "text": "El vecino sale a andar. Yo le adelanto pedaleando.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_020",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Sal ahora o tu maillot acumulará más polvo que Strava.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_021",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Hoy voy a hacer deporte. O eso le digo al sillín.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_022",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Mi bici me necesita. Y yo a ella. Bonita relación.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_023",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Voy a salir porque ya no me cabe el culotte.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_024",
+    "mode": "humor",
+    "context": "pre",
+    "text": "La cadena llora de abandono. Hora de aceitar y rodar.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_025",
+    "mode": "humor",
+    "context": "pre",
+    "text": "El Garmin tiene una notificación: 'soy yo, recuérdame'.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_026",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Voy a pedalear para poder comer sin culpa luego.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_027",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Debo kilómetros a mi cuerpo. Empiezo a pagar hoy.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_028",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Hoy le doy al pedal antes de que me coja la siesta.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_029",
+    "mode": "humor",
+    "context": "pre",
+    "text": "El pronóstico dice sol. Mi excusa dice adiós.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_030",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Salgo ya, antes de que mis piernas monten un sindicato.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_031",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Hoy toca sufrir elegantemente sobre dos ruedas.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_032",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Si encuentro la motivación en la carretera, la traigo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_033",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Mi cuerpo se queja. Mi bici me espera. Dilema fácil.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_034",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Voy a rodar un rato. O tres horas. Ya veremos.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_pre_035",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Me pongo el culotte y ya no hay marcha atrás.",
+    "enabled": true
+  },
+
+  {
+    "id": "cycling_humor_during_016",
+    "mode": "humor",
+    "context": "during",
+    "text": "Esta cuesta no estaba en Google Maps. Seguro.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_017",
+    "mode": "humor",
+    "context": "during",
+    "text": "Mis piernas hablan idiomas que no conozco. Y se quejan.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_018",
+    "mode": "humor",
+    "context": "during",
+    "text": "La bajada justifica todo lo que he sufrido.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_019",
+    "mode": "humor",
+    "context": "during",
+    "text": "Me han adelantado tres abuelos. Todos me animan.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_020",
+    "mode": "humor",
+    "context": "during",
+    "text": "Llevo veinte minutos y ya negocio con el universo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_021",
+    "mode": "humor",
+    "context": "during",
+    "text": "Pedaleo y pienso: quién me manda. Sigo igual.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_022",
+    "mode": "humor",
+    "context": "during",
+    "text": "La marca de sudar en el asfalto es mi autógrafo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_023",
+    "mode": "humor",
+    "context": "during",
+    "text": "Estoy seguro de que la cuesta crece según pedaleo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_024",
+    "mode": "humor",
+    "context": "during",
+    "text": "Mi rodilla hace clic. Lo llamaré 'ritmo creativo'.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_025",
+    "mode": "humor",
+    "context": "during",
+    "text": "Voy tan rojo que parezco el maillot de montaña.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_026",
+    "mode": "humor",
+    "context": "during",
+    "text": "Beber agua a 30 km/h es un deporte olímpico.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_027",
+    "mode": "humor",
+    "context": "during",
+    "text": "Mi sillín y yo tenemos problemas de comunicación.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_028",
+    "mode": "humor",
+    "context": "during",
+    "text": "Estoy sudando litros. Eso es salud líquida.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_029",
+    "mode": "humor",
+    "context": "during",
+    "text": "Esta ruta era llana. Según el que la diseñó.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_030",
+    "mode": "humor",
+    "context": "during",
+    "text": "Mi Garmin dice '¡bien!' Yo le digo '¡mentira!'",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_031",
+    "mode": "humor",
+    "context": "during",
+    "text": "Pedaleo con la elegancia de un pollo escapando.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_032",
+    "mode": "humor",
+    "context": "during",
+    "text": "El grupo de ciclistas me ha saludado. Yo solo jadeo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_033",
+    "mode": "humor",
+    "context": "during",
+    "text": "Si pedaleo más lento, voy marcha atrás.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_034",
+    "mode": "humor",
+    "context": "during",
+    "text": "Mi estrategia es no morir en la subida. Va bien.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_during_035",
+    "mode": "humor",
+    "context": "during",
+    "text": "Música épica en los cascos. Realidad poco épica fuera.",
+    "enabled": true
+  },
+
+  {
+    "id": "cycling_humor_both_016",
+    "mode": "humor",
+    "context": "both",
+    "text": "Mi bici vale más que mi coche. Y la uso más.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_017",
+    "mode": "humor",
+    "context": "both",
+    "text": "Ser ciclista es tener frío y calor al mismo tiempo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_018",
+    "mode": "humor",
+    "context": "both",
+    "text": "Tengo más fotos de rutas que de mi familia.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_019",
+    "mode": "humor",
+    "context": "both",
+    "text": "El ciclismo es caro pero la terapia también.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_020",
+    "mode": "humor",
+    "context": "both",
+    "text": "Mi marca en Strava es privada. Por razones obvias.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_021",
+    "mode": "humor",
+    "context": "both",
+    "text": "Dos ruedas y cero dignidad en las cuestas. Bienvenido.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_022",
+    "mode": "humor",
+    "context": "both",
+    "text": "Mi obsesión es sana. Me lo dijo mi bici.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_023",
+    "mode": "humor",
+    "context": "both",
+    "text": "Sin pinchazo no hay aventura de verdad.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_024",
+    "mode": "humor",
+    "context": "both",
+    "text": "Después de rodar me siento héroe. Hasta la ducha.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_025",
+    "mode": "humor",
+    "context": "both",
+    "text": "El viento en contra siempre dura más. Es ley.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_026",
+    "mode": "humor",
+    "context": "both",
+    "text": "Mi armario tiene más maillots que camisas. Y qué.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_027",
+    "mode": "humor",
+    "context": "both",
+    "text": "La marca del bronceado ciclista es mi tatuaje favorito.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_028",
+    "mode": "humor",
+    "context": "both",
+    "text": "Pedalear me da hambre. Comer me da ganas de pedalear.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_029",
+    "mode": "humor",
+    "context": "both",
+    "text": "Soy ciclista. No me pidas que corra. No estoy hecho.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_030",
+    "mode": "humor",
+    "context": "both",
+    "text": "El café previo es casi más importante que la ruta.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_031",
+    "mode": "humor",
+    "context": "both",
+    "text": "Mi bici no tiene gasolina. Funciona con terquedad.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_032",
+    "mode": "humor",
+    "context": "both",
+    "text": "La ropa interior del ciclista es un acto de fe.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_033",
+    "mode": "humor",
+    "context": "both",
+    "text": "Si no te duele el culo, no hiciste suficiente.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_034",
+    "mode": "humor",
+    "context": "both",
+    "text": "Digo 'ruta suave' y acabo en un puerto. Siempre.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_humor_both_035",
+    "mode": "humor",
+    "context": "both",
+    "text": "El ciclismo es adictivo. La cura es más ciclismo.",
+    "enabled": true
+  },
+
+  {
+    "id": "cycling_militar_pre_016",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Hoy no es opcional. Es obligatorio. Al asfalto.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_017",
+    "mode": "militar",
+    "context": "pre",
+    "text": "La bici está ahí fuera. Tú aquí dentro. Muévete.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_018",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Mientras tú dudas, otro ya lleva diez kilómetros.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_019",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No hay lluvia que justifique quedarse. Equípate. Rueda.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_020",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Si no entrenas hoy, mañana lo pagarás con creces.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_021",
+    "mode": "militar",
+    "context": "pre",
+    "text": "El que quiere resultados no espera al fin de semana.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_022",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Deja de mirar la bici. Súbete. Ahora.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_023",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Tu excusa de hoy es la derrota de mañana.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_024",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Los kilómetros no se negocian. Se hacen.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_025",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Miedo al frío. Miedo al viento. Olvídalo. Sal.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_026",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Cada día que no sales, tres días de forma perdida.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_027",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Zapatillas puestas. Calentamiento cero. Arranca y calla.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_028",
+    "mode": "militar",
+    "context": "pre",
+    "text": "La pereza se combate con la primera pedalada.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_029",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No me vengas con 'hoy no'. Hoy sí. Siempre.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_030",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Tu compromiso vale más que tu estado de ánimo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_031",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Si el pro sale con lluvia, tú también.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_032",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No busques el momento perfecto. Créalo al pedalear.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_033",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Hoy entrenas lo que mañana te da ventaja.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_034",
+    "mode": "militar",
+    "context": "pre",
+    "text": "La comodidad te oxida por dentro. La ruta te afila.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_pre_035",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Nadie te regalará la forma. Págala con kilómetros.",
+    "enabled": true
+  },
+
+  {
+    "id": "cycling_militar_during_016",
+    "mode": "militar",
+    "context": "during",
+    "text": "Afloja un segundo y pierdes todo lo ganado.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_017",
+    "mode": "militar",
+    "context": "during",
+    "text": "Esa cuesta es tuya. Súbela entera sin parar.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_018",
+    "mode": "militar",
+    "context": "during",
+    "text": "Las piernas queman. Bien. Es progreso saliendo del cuerpo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_019",
+    "mode": "militar",
+    "context": "during",
+    "text": "No quites marchas. Aprieta con lo que hay.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_020",
+    "mode": "militar",
+    "context": "during",
+    "text": "Cada pedaleo sin fuerza es tiempo desperdiciado.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_021",
+    "mode": "militar",
+    "context": "during",
+    "text": "Si te cuesta respirar, vas bien. Sigue.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_022",
+    "mode": "militar",
+    "context": "during",
+    "text": "No mires a los demás. Tu guerra es contigo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_023",
+    "mode": "militar",
+    "context": "during",
+    "text": "El viento en contra no es excusa. Es entrenamiento.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_024",
+    "mode": "militar",
+    "context": "during",
+    "text": "Mantén la cadencia alta. Sin bajar. Sin ceder.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_025",
+    "mode": "militar",
+    "context": "during",
+    "text": "Quedan cinco kilómetros. Dales todo lo que tienes.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_026",
+    "mode": "militar",
+    "context": "during",
+    "text": "Tu mente dice basta. Dile que no manda.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_027",
+    "mode": "militar",
+    "context": "during",
+    "text": "El sprint final empieza ahora. No al final.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_028",
+    "mode": "militar",
+    "context": "during",
+    "text": "No has venido a pasear. Aprieta los dientes.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_029",
+    "mode": "militar",
+    "context": "during",
+    "text": "Cuanto más te duele, más fuerte te hace. Hecho.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_030",
+    "mode": "militar",
+    "context": "during",
+    "text": "Aguanta treinta segundos más. Sin rechistar.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_031",
+    "mode": "militar",
+    "context": "during",
+    "text": "No se recorta la ruta. Se completa entera.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_032",
+    "mode": "militar",
+    "context": "during",
+    "text": "Pedalea como si fuera la última cuesta de tu vida.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_033",
+    "mode": "militar",
+    "context": "during",
+    "text": "Si estás cómodo pedaleando, no estás esforzándote suficiente.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_034",
+    "mode": "militar",
+    "context": "during",
+    "text": "Ese último kilómetro se hace con la cara descompuesta.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_during_035",
+    "mode": "militar",
+    "context": "during",
+    "text": "No has terminado hasta que pares delante de casa.",
+    "enabled": true
+  },
+
+  {
+    "id": "cycling_militar_both_016",
+    "mode": "militar",
+    "context": "both",
+    "text": "El que más sufre en el asfalto, más gana fuera.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_017",
+    "mode": "militar",
+    "context": "both",
+    "text": "La forma se construye con dolor, no con deseo.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_018",
+    "mode": "militar",
+    "context": "both",
+    "text": "O ruedas o retrocedes. No existe el punto medio.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_019",
+    "mode": "militar",
+    "context": "both",
+    "text": "El ciclismo no es un hobby. Es un compromiso diario.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_020",
+    "mode": "militar",
+    "context": "both",
+    "text": "La mediocridad está prohibida sobre la bici.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_021",
+    "mode": "militar",
+    "context": "both",
+    "text": "Tus piernas reflejan tu disciplina. Lo que falta, también.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_022",
+    "mode": "militar",
+    "context": "both",
+    "text": "El asfalto no miente. Tu esfuerzo queda registrado.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_023",
+    "mode": "militar",
+    "context": "both",
+    "text": "Sin dolor no hay watts. Sin watts no hay nada.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_024",
+    "mode": "militar",
+    "context": "both",
+    "text": "Lo fácil es para los que se conforman. Tú no.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_025",
+    "mode": "militar",
+    "context": "both",
+    "text": "Cada ruta que evitas es forma que pierdes.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_026",
+    "mode": "militar",
+    "context": "both",
+    "text": "La disciplina del ciclista define al ciclista.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_027",
+    "mode": "militar",
+    "context": "both",
+    "text": "Quien no entrena con frío no compite con calor.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_028",
+    "mode": "militar",
+    "context": "both",
+    "text": "Las piernas blandas son fruto de días blandos.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_029",
+    "mode": "militar",
+    "context": "both",
+    "text": "Tu cuerpo obedece o tu mente se rinde. Elige.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_030",
+    "mode": "militar",
+    "context": "both",
+    "text": "Los kilómetros duros construyen ciclistas duros.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_031",
+    "mode": "militar",
+    "context": "both",
+    "text": "Si hoy descansas, mañana llegas último. Así es.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_032",
+    "mode": "militar",
+    "context": "both",
+    "text": "No hay forma gratis. Hay trabajo o hay nada.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_033",
+    "mode": "militar",
+    "context": "both",
+    "text": "El que más suda en invierno más brilla en verano.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_034",
+    "mode": "militar",
+    "context": "both",
+    "text": "Tu potencia es proporcional a tu sufrimiento. Más.",
+    "enabled": true
+  },
+  {
+    "id": "cycling_militar_both_035",
+    "mode": "militar",
+    "context": "both",
+    "text": "El respeto se gana subiendo puertos, no hablando de ellos.",
+    "enabled": true
   }
 ]

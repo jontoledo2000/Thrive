@@ -105,9 +105,25 @@ export const APP_ICONS: AppIconOption[] = [
   },
 ];
 
-// Stub — expo-dynamic-app-icon not installed; pending future integration
-export async function setAppIcon(_iconId: AppIconId): Promise<boolean> {
-  return false;
+async function saveSelectedIcon(iconId: AppIconId): Promise<void> {
+  await AsyncStorage.setItem("selected_icon", iconId);
+}
+
+export async function setAppIcon(iconId: AppIconId): Promise<boolean> {
+  try {
+    const DynamicAppIcon = require("expo-dynamic-app-icon");
+    if (iconId === "default") {
+      await DynamicAppIcon.setAppIcon("default");
+    } else {
+      await DynamicAppIcon.setAppIcon(iconId);
+    }
+    await saveSelectedIcon(iconId);
+    return true;
+  } catch (e) {
+    console.log("Dynamic app icon not available:", e);
+    await saveSelectedIcon(iconId);
+    return false;
+  }
 }
 
 export async function getSelectedIcon(): Promise<AppIconId> {

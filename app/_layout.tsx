@@ -1,6 +1,7 @@
 import { enforceFreeLimit } from "@/src/premiumGuard";
 import { initRevenueCat } from "@/src/revenue";
 import { ThemeProvider } from "@/src/ThemeContext";
+import { isRunningInExpoGo } from "expo";
 import * as Notifications from "expo-notifications";
 import { Stack } from "expo-router";
 import { useEffect } from "react";
@@ -9,6 +10,8 @@ export default function RootLayout() {
   useEffect(() => {
     initRevenueCat();
     enforceFreeLimit();
+
+    if (isRunningInExpoGo()) return;
 
     const sub = Notifications.addNotificationResponseReceivedListener(() => {
       // User opened the app from a notification — expo-router handles navigation

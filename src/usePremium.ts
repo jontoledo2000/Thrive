@@ -1,34 +1,38 @@
-import { useEffect, useState } from 'react';
-import { enforceFreeLimit } from './premiumGuard';
-import { checkPremium } from './revenue';
-import { Storage } from './storage';
+import { useCallback, useEffect, useState } from "react";
+import { enforceFreeLimit } from "./premiumGuard";
+import { checkPremium } from "./revenue";
+import { Storage } from "./storage";
 
 export function usePremium() {
   const [isPremium, setIsPremium] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function check() {
-      const local = await Storage.isPremium();
-      if (local) {
-        // Verifica con RevenueCat que sigue siendo premium
+  const check = useCallback(async () => {
+    const local = await Storage.isPremium();
+    if (local) {
+      if (__DEV__) {
+        // En desarrollo confiamos en el storage local sin consultar RC
+        setIsPremium(true);
+      } else {
         const rc = await checkPremium();
         if (!rc) {
-          // Perdió el premium — corrige datos
           await Storage.setPremium(false);
           await enforceFreeLimit();
           setIsPremium(false);
         } else {
           setIsPremium(true);
         }
-      } else {
-        await enforceFreeLimit();
-        setIsPremium(false);
       }
-      setLoading(false);
+    } else {
+      await enforceFreeLimit();
+      setIsPremium(false);
     }
-    check();
+    setLoading(false);
   }, []);
 
-  return { isPremium, loading };
+  useEffect(() => {
+    check();
+  }, [check]);
+
+  return { isPremium, loading, refresh: check };
 }

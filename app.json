@@ -43,7 +43,8 @@
         }
       ],
       "expo-localization",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "expo-dynamic-app-icon"
     ],
     "experiments": {
       "typedRoutes": true,
