@@ -77,21 +77,18 @@ struct ThriveWidgetView: View {
     @Environment(\.widgetFamily) var family
 
     var body: some View {
-        let bg = colorFromHex(data.bgColor)
         let fg = colorFromHex(data.textColor)
         let fontSize: CGFloat = family == .systemSmall ? 16 : 20
 
-        ZStack {
-            bg
-            Text(data.quote)
-                .font(.system(size: fontSize, weight: .medium, design: .default))
-                .foregroundColor(fg)
-                .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.7)
-                .lineSpacing(4)
-                .padding(family == .systemSmall ? 16 : 20)
-        }
-        .if16Available(bg: bg)
+        Text(data.quote)
+            .font(.system(size: fontSize, weight: .medium))
+            .foregroundColor(fg)
+            .multilineTextAlignment(.center)
+            .minimumScaleFactor(0.7)
+            .lineSpacing(4)
+            .padding(family == .systemSmall ? 16 : 20)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .if16Available(bg: colorFromHex(data.bgColor))
     }
 }
 
