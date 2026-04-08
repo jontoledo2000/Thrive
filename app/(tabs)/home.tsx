@@ -421,13 +421,11 @@ export default function HomeScreen() {
         setIsEmpty(false);
         setQuotes(combined);
         Storage.addToHistory(combined[0].text);
-        updateWidgetData({
-          quote: combined[0].text,
-          sport: sportKey,
-          mode: savedModes[0] ?? "impulso",
-          streak: currentStreak,
-          updatedAt: new Date().toISOString(),
-        });
+        updateWidgetData(
+          combined[0].text,
+          sportKey,
+          savedModes[0] ?? "impulso",
+        );
       }
       load();
       refreshPremium();
@@ -478,13 +476,11 @@ export default function HomeScreen() {
           totalViewsRef.current += 1;
           Storage.setTotalViews(totalViewsRef.current);
           Storage.addToHistory(quotes[next].text);
-          updateWidgetData({
-            quote: quotes[next].text,
-            sport: sportRef.current,
-            mode: modesRef.current[0] ?? "impulso",
-            streak,
-            updatedAt: new Date().toISOString(),
-          });
+          updateWidgetData(
+            quotes[next].text,
+            sportRef.current,
+            modesRef.current[0] ?? "impulso",
+          );
           return next;
         });
         translateY.setValue(inY);
