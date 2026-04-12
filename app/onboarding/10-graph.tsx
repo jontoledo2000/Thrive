@@ -1,4 +1,5 @@
 import { OnboardingProgress } from "@/components/OnboardingProgress";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -93,6 +94,8 @@ export default function Graph() {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
+    track('onboarding_graph_viewed');
+
     // Header
     Animated.parallel([
       Animated.timing(headerOpacity, {

@@ -1,5 +1,6 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { scheduleReminders } from "@/src/notifications";
 import { OnboardingSession } from "@/src/onboardingSession";
@@ -216,6 +217,7 @@ export default function NotificationsSetup() {
     }
 
     await OnboardingSession.setNotifCount(count);
+    track('onboarding_notifications_enabled', { count });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     router.replace("/onboarding/12-paywall");
   }
@@ -223,6 +225,7 @@ export default function NotificationsSetup() {
   async function handleSkip() {
     await saveReminder();
     await OnboardingSession.setNotifCount(count);
+    track('onboarding_notifications_skipped');
     router.replace("/onboarding/12-paywall");
   }
 

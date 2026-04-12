@@ -379,6 +379,14 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
   - Pantalla de éxito animada tras abrir el cliente de correo
   - Incluye deporte y estado premium en el cuerpo del email automáticamente
 
+- **Tutorial de primera vez** — overlay de 4 pasos sobre `app/(tabs)/home.tsx`
+  - Componente `components/TutorialOverlay.tsx` con fade-in por paso + flecha pulsante animada
+  - 4 pasos: swipe (frase central), entrenar (botón top-right), guardar (corazón), perfil/racha (nav button)
+  - `Storage.getTutorialDone()` / `Storage.setTutorialDone()` — clave `tutorial_done`
+  - Se muestra solo la primera vez; tooltip arriba o abajo según el paso
+  - Textos en i18n bajo la clave `tutorial.*` (ES + EN)
+  - Botón "Reset tutorial (debug)" en `app/settings.tsx` — solo en `__DEV__`
+
 ---
 
 ## RevenueCat

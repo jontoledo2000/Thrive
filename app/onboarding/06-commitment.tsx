@@ -1,4 +1,5 @@
 import { OnboardingProgress } from "@/components/OnboardingProgress";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
 import { Ionicons } from "@expo/vector-icons";
@@ -60,6 +61,7 @@ export default function Commitment() {
       navigating.current = true;
       await OnboardingSession.setCommitment(id);
       await OnboardingSession.setRecommendedMode(mode);
+      track('onboarding_commitment_selected', { commitment: id, recommended_mode: mode });
       router.replace("/onboarding/07-loading");
     }, 600);
   }

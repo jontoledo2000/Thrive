@@ -456,6 +456,11 @@ export default function Settings() {
         router.push("/widget-info");
       },
     },
+    {
+      icon: "watch-outline" as const,
+      labelKey: "profile.apple_watch",
+      badge: true,
+    },
   ];
 
   return (
@@ -781,6 +786,18 @@ export default function Settings() {
               </Text>
             </TouchableOpacity>
           </View>
+        )}
+
+        {__DEV__ && (
+          <TouchableOpacity
+            onPress={async () => {
+              await AsyncStorage.removeItem("tutorial_done");
+              Alert.alert("Debug", "Tutorial reseteado.");
+            }}
+            style={styles.debugBtn}
+          >
+            <Text style={styles.debugBtnText}>Reset tutorial (debug)</Text>
+          </TouchableOpacity>
         )}
       </ScrollView>
 
@@ -1259,5 +1276,18 @@ const styles = StyleSheet.create({
     fontSize: 9,
     fontWeight: "600",
     color: "#FFF5EE",
+  },
+  debugBtn: {
+    marginHorizontal: 20,
+    marginTop: 12,
+    marginBottom: 32,
+    backgroundColor: "#3A3226",
+    borderRadius: 12,
+    padding: 14,
+    alignItems: "center",
+  },
+  debugBtnText: {
+    fontSize: 13,
+    color: "#C8A882",
   },
 });

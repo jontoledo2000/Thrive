@@ -1,4 +1,5 @@
 import { OnboardingProgress } from "@/components/OnboardingProgress";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -30,6 +31,8 @@ export default function Solution() {
   const hintOpacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    track('onboarding_solution_viewed');
+
     const n = SEGMENTS.length;
 
     const segmentAnims = SEGMENTS.map((_, i) =>

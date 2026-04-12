@@ -1,3 +1,4 @@
+import { track } from "@/src/analytics";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -19,6 +20,7 @@ import {
 import ViewShot from "react-native-view-shot";
 import ShareCard from "../../components/ShareCard";
 import StreakCalendar from "../../components/StreakCalendar";
+import { TutorialOverlay } from "../../components/TutorialOverlay";
 import { t } from "../../src/i18n";
 import {
     cancelSessionNotifications,
@@ -34,6 +36,54 @@ import { usePremium } from "../../src/usePremium";
 import { updateWidgetData } from "../../src/widgetData";
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
+
+const TUTORIAL_STEPS = [
+  {
+    id: "swipe",
+    titleKey: "swipe_title",
+    descriptionKey: "swipe_desc",
+    arrowDirection: "up" as const,
+    arrowPosition: { top: "50%", alignSelf: "center", left: "46%" },
+    tooltipPosition: "top" as const,
+  },
+  {
+    id: "train",
+    titleKey: "train_title",
+    descriptionKey: "train_desc",
+    arrowDirection: "up" as const,
+    // Arrow centered under the button (button center ~55px from right)
+    arrowPosition: { top: 116, right: 48 },
+    tooltipPosition: "top" as const,
+    // Button: paddingH 20 each side + text ~65px ≈ 105px wide, paddingV 10 each + text ~20px ≈ 40px tall
+    // Header paddingTop 60, paddingHorizontal 24 → button top ≈ 60, right edge ≈ 24
+    highlightPosition: {
+      top: 58,
+      right: 22,
+      width: 108,
+      height: 40,
+      borderRadius: 20,
+    },
+  },
+  {
+    id: "save",
+    titleKey: "save_title",
+    descriptionKey: "save_desc",
+    arrowDirection: "down" as const,
+    arrowPosition: { bottom: 246, left: "33%" as any },
+    tooltipPosition: "top" as const,
+    // Heart is ~42px left of screen center in the two-button row (gap 28, each 56px wide)
+    highlightPosition: { offsetFromCenter: -42, bottom: 148, size: 80 },
+  },
+  {
+    id: "profile",
+    titleKey: "profile_title",
+    descriptionKey: "profile_desc",
+    arrowDirection: "down" as const,
+    arrowPosition: { bottom: 180, right: 20 },
+    tooltipPosition: "top" as const,
+    highlightPosition: { bottom: 98, right: 16, size: 72 },
+  },
+];
 
 function toMidnight(date: Date): number {
   const d = new Date(date);
@@ -259,6 +309,30 @@ export default function HomeScreen() {
   const inactivityTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const showHintRef = useRef<() => void>(() => {});
 
+  const [showTutorial, setShowTutorial] = useState(false);
+  const [tutorialStep, setTutorialStep] = useState(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      Storage.getTutorialDone().then((done) => {
+        if (!done) {
+          setTutorialStep(0);
+          setShowTutorial(true);
+        }
+      });
+    }, []),
+  );
+
+  async function nextStep() {
+    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    if (tutorialStep < TUTORIAL_STEPS.length - 1) {
+      setTutorialStep((prev) => prev + 1);
+    } else {
+      await Storage.setTutorialDone();
+      setShowTutorial(false);
+    }
+  }
+
   const [streakModalVisible, setStreakModalVisible] = useState(false);
   const [streakModalValue, setStreakModalValue] = useState(0);
   const [userName, setUserName] = useState("");
@@ -399,6 +473,7 @@ export default function HomeScreen() {
 
         setSport(sportKey);
         setStreak(currentStreak);
+        track('home_opened', { sport: sportKey, mode: savedModes[0] ?? 'impulso', streak: currentStreak });
         setSavedQuotes(new Set(saved));
         totalViewsRef.current = views;
         setIsSessionActive(sessionActive);
@@ -593,6 +668,7 @@ export default function HomeScreen() {
       } else {
         await Storage.saveQuote(quote, { sport });
         setSavedQuotes((prev) => new Set(prev).add(quote));
+        track('quote_saved', { sport, mode: modesRef.current[0] ?? 'impulso' });
       }
     },
     [savedQuotes, sport, heartScaleAnim, isPremium, router],
@@ -606,6 +682,7 @@ export default function HomeScreen() {
       }
       if (isSharing) return;
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      track('quote_shared', { sport, mode: modesRef.current[0] ?? 'impulso' });
       setShowShareCard(true);
       // Wait for the card to render before capturing
       await new Promise((resolve) => setTimeout(resolve, 100));
@@ -618,13 +695,14 @@ export default function HomeScreen() {
         },
       );
     },
-    [isSharing, shareCardRef, isPremium, router],
+    [isSharing, shareCardRef, isPremium, router, sport],
   );
 
   const handleStartSession = async () => {
     await Storage.setSessionActive(true);
     await Storage.setSessionInterval(selectedInterval);
     await scheduleSessionNotifications(selectedInterval, sport);
+    track('train_mode_started', { sport, mode: modesRef.current[0] ?? 'impulso' });
     setIsSessionActive(true);
     setSessionSheetVisible(false);
   };
@@ -733,72 +811,84 @@ export default function HomeScreen() {
       style={[styles.screen, { backgroundColor: theme.bg }]}
       {...stablePanResponder.panHandlers}
     >
-      {/* HEADER — sport + streak */}
+      {/* HEADER — sport + streak (left) | crown + train (right) */}
       <View style={styles.header}>
-        <Text style={styles.sportLabel}>{sportLabel}</Text>
-        <Animated.View
-          style={[
-            styles.streakRow,
-            { transform: [{ scale: streakScaleAnim }] },
-          ]}
-        >
-          <Ionicons name="flame" size={12} color="#D4521C" />
-          <Text style={[styles.streakText, { color: theme.textSecondary }]}>
-            {streak} {daysText}
-          </Text>
-        </Animated.View>
-      </View>
-
-      {/* TOP RIGHT BUTTONS — crown (free only) + train */}
-      <View style={styles.topRightButtons}>
-        {!isPremium && (
-          <TouchableOpacity
-            style={styles.crownButton}
-            onPress={() => router.push("/paywall")}
-            activeOpacity={0.8}
-          >
-            <Ionicons name="ribbon" size={18} color="#D4521C" />
-          </TouchableOpacity>
-        )}
-        {isSessionActive ? (
+        <View>
+          <Text style={styles.sportLabel}>{sportLabel}</Text>
           <Animated.View
             style={[
-              styles.trainButton,
-              {
-                borderColor: borderPulseAnim.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: ["rgba(212,82,28,0.4)", "rgba(212,82,28,1)"],
-                }),
-              },
+              styles.streakRow,
+              { transform: [{ scale: streakScaleAnim }] },
             ]}
           >
-            <TouchableOpacity
-              style={styles.trainButtonInner}
-              onPress={() => setStopSheetVisible(true)}
-              activeOpacity={0.85}
-            >
-              <Ionicons name="stop-circle-outline" size={18} color="#D4521C" />
-            </TouchableOpacity>
+            <Ionicons name="flame" size={12} color="#D4521C" />
+            <Text style={[styles.streakText, { color: theme.textSecondary }]}>
+              {streak} {daysText}
+            </Text>
           </Animated.View>
-        ) : (
-          <TouchableOpacity
-            style={[styles.trainButton, !isPremium && styles.trainButtonLocked]}
-            onPress={() => {
-              if (!isPremium) {
-                router.push("/paywall");
-                return;
-              }
-              setSessionSheetVisible(true);
-            }}
-            activeOpacity={0.8}
-          >
-            {!isPremium ? (
-              <Ionicons name="lock-closed" size={18} color="#8B5E3C" />
-            ) : (
-              <Ionicons name="barbell-outline" size={18} color="#D4521C" />
-            )}
-          </TouchableOpacity>
-        )}
+        </View>
+
+        {/* Right side: crown (free only) + train */}
+        <View style={styles.headerRight}>
+          {!isPremium && (
+            <TouchableOpacity
+              style={styles.crownButton}
+              onPress={() => router.push("/paywall")}
+              activeOpacity={0.8}
+            >
+              <Ionicons name="ribbon" size={18} color="#D4521C" />
+            </TouchableOpacity>
+          )}
+          {isSessionActive ? (
+            <Animated.View
+              style={[
+                styles.trainButton,
+                {
+                  borderColor: borderPulseAnim.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: ["rgba(212,82,28,0.4)", "rgba(212,82,28,1)"],
+                  }),
+                },
+              ]}
+            >
+              <TouchableOpacity
+                style={styles.trainButtonInner}
+                onPress={() => setStopSheetVisible(true)}
+                activeOpacity={0.85}
+              >
+                <Ionicons
+                  name="stop-circle-outline"
+                  size={18}
+                  color="#D4521C"
+                />
+              </TouchableOpacity>
+            </Animated.View>
+          ) : (
+            <TouchableOpacity
+              style={[
+                styles.trainButton,
+                !isPremium && styles.trainButtonLocked,
+              ]}
+              onPress={() => {
+                if (!isPremium) {
+                  router.push("/paywall");
+                  return;
+                }
+                setSessionSheetVisible(true);
+              }}
+              activeOpacity={0.8}
+            >
+              {!isPremium ? (
+                <View style={styles.trainButtonInner}>
+                  <Ionicons name="lock-closed" size={12} color="#6B5A40" />
+                  <Text style={styles.trainButtonTextLocked}>Entrenar</Text>
+                </View>
+              ) : (
+                <Text style={styles.trainButtonText}>Entrenar</Text>
+              )}
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
 
       {/* CENTER — tap or swipe up to advance */}
@@ -1166,6 +1256,20 @@ export default function HomeScreen() {
           })}
         </ScrollView>
       </BottomSheet>
+
+      {/* FIRST-TIME TUTORIAL */}
+      {showTutorial && (
+        <TutorialOverlay
+          step={TUTORIAL_STEPS[tutorialStep]}
+          stepIndex={tutorialStep}
+          totalSteps={TUTORIAL_STEPS.length}
+          onNext={nextStep}
+          onSkip={async () => {
+            await Storage.setTutorialDone();
+            setShowTutorial(false);
+          }}
+        />
+      )}
     </View>
   );
 }
@@ -1201,9 +1305,17 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    paddingTop: 72,
+    paddingTop: 60,
     paddingHorizontal: 24,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     zIndex: 10,
+  },
+  headerRight: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
   },
   sportLabel: {
     fontSize: 11,
@@ -1415,12 +1527,7 @@ const styles = StyleSheet.create({
   },
   // Top right buttons
   topRightButtons: {
-    position: "absolute",
-    top: 56,
-    right: 20,
-    flexDirection: "row",
-    gap: 8,
-    zIndex: 10,
+    display: "none",
   },
   crownButton: {
     width: 40,
@@ -1433,12 +1540,10 @@ const styles = StyleSheet.create({
     borderColor: "#D4521C",
   },
   trainButton: {
-    width: 40,
-    height: 40,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
     borderRadius: 20,
     backgroundColor: "rgba(45, 31, 14, 0.85)",
-    alignItems: "center",
-    justifyContent: "center",
     borderWidth: 0.5,
     borderColor: "#D4521C",
   },
@@ -1446,10 +1551,19 @@ const styles = StyleSheet.create({
     borderColor: "#3A3226",
   },
   trainButtonInner: {
-    width: 40,
-    height: 40,
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
+    gap: 4,
+  },
+  trainButtonText: {
+    fontSize: 15,
+    fontWeight: "500",
+    color: "#D4521C",
+  },
+  trainButtonTextLocked: {
+    fontSize: 15,
+    fontWeight: "500",
+    color: "#6B5A40",
   },
   // Bottom sheet elements
   sheetHandle: {

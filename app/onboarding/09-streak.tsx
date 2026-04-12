@@ -1,5 +1,6 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -61,6 +62,8 @@ export default function Streak() {
   const buttonOpacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    track('onboarding_streak_viewed');
+
     // Sun slow rotation — always running
     Animated.loop(
       Animated.timing(sunRotate, {

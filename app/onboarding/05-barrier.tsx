@@ -1,4 +1,5 @@
 import { OnboardingProgress } from "@/components/OnboardingProgress";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
 import { Ionicons } from "@expo/vector-icons";
@@ -58,6 +59,7 @@ export default function Barrier() {
       if (navigating.current) return;
       navigating.current = true;
       await OnboardingSession.setBarrier(id);
+      track('onboarding_barrier_selected', { barrier: id });
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       router.replace("/onboarding/06-commitment");
     }, 600);

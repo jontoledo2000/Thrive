@@ -1,5 +1,6 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
 import { Ionicons } from "@expo/vector-icons";
@@ -87,6 +88,7 @@ export default function Summary() {
       setSport(s || "running");
       setBarrier(b || "motivation");
       setMode(m || "impulso");
+      track('onboarding_summary_viewed', { sport: s || 'running', mode: m || 'impulso', barrier: b || 'motivation' });
     }
     load();
 

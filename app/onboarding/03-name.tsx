@@ -1,5 +1,6 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
 import * as Haptics from "expo-haptics";
@@ -51,6 +52,7 @@ export default function Name() {
     const trimmed = name.trim();
     if (!trimmed) return;
     await OnboardingSession.setName(trimmed);
+    track('onboarding_name_completed', { name_length: trimmed.length });
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     router.replace("/onboarding/04-sport");
   }

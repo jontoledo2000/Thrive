@@ -1258,5 +1258,1685 @@
     "context": "both",
     "text": "Practice. End of story.",
     "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_016",
+    "mode": "calma",
+    "context": "pre",
+    "text": "The silence before you start is also part of it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_017",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Give yourself permission to move without a goal today.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_018",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Your body has been waiting. It always has.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_019",
+    "mode": "calma",
+    "context": "pre",
+    "text": "One stretch is enough to begin.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_020",
+    "mode": "calma",
+    "context": "pre",
+    "text": "You don't need to feel okay to do yoga.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_021",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Today's practice doesn't need to be long.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_022",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Showing up is already the first act of self-care.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_023",
+    "mode": "calma",
+    "context": "pre",
+    "text": "The floor is here. Come down whenever you're ready.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_024",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Every time you return, your body remembers.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_025",
+    "mode": "calma",
+    "context": "pre",
+    "text": "There's space for this today. Use it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_026",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Not slow, not fast. Just your way.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_027",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Yoga doesn't ask you to be someone else.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_028",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Your body doesn't ask for much. Just attention.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_029",
+    "mode": "calma",
+    "context": "pre",
+    "text": "A few minutes with yourself isn't a luxury.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_030",
+    "mode": "calma",
+    "context": "pre",
+    "text": "No comparing yourself to anyone, or to yesterday.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_031",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Today you practice for yourself. No one else.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_032",
+    "mode": "calma",
+    "context": "pre",
+    "text": "The first breath is already yoga.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_033",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Today your body wants to be heard. Listen.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_034",
+    "mode": "calma",
+    "context": "pre",
+    "text": "You don't need motivation. You need your mat.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_pre_035",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Today doesn't have to be perfect. Just real.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_016",
+    "mode": "calma",
+    "context": "during",
+    "text": "Feel the weight of your body. Just that.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_017",
+    "mode": "calma",
+    "context": "during",
+    "text": "Every time you return to the breath, you move forward.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_018",
+    "mode": "calma",
+    "context": "during",
+    "text": "If the mind wanders, the breath brings it back.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_019",
+    "mode": "calma",
+    "context": "during",
+    "text": "Soften your jaw. Drop your shoulders.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_020",
+    "mode": "calma",
+    "context": "during",
+    "text": "Your body knows more than you think.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_021",
+    "mode": "calma",
+    "context": "during",
+    "text": "Stay. You don't have to go anywhere.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_022",
+    "mode": "calma",
+    "context": "during",
+    "text": "A slow movement is also training.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_023",
+    "mode": "calma",
+    "context": "during",
+    "text": "The body opens with time, not force.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_024",
+    "mode": "calma",
+    "context": "during",
+    "text": "Feel how the posture shifts with each breath.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_025",
+    "mode": "calma",
+    "context": "during",
+    "text": "You're doing what you need. That's everything.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_026",
+    "mode": "calma",
+    "context": "during",
+    "text": "Nothing to prove here. Just what is.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_027",
+    "mode": "calma",
+    "context": "during",
+    "text": "Conscious movement is also rest.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_028",
+    "mode": "calma",
+    "context": "during",
+    "text": "You're on your own time. No one is waiting.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_029",
+    "mode": "calma",
+    "context": "during",
+    "text": "The tension you release now doesn't return the same.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_030",
+    "mode": "calma",
+    "context": "during",
+    "text": "Just observe without changing anything for a moment.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_031",
+    "mode": "calma",
+    "context": "during",
+    "text": "With each inhale, your body becomes a little wider.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_032",
+    "mode": "calma",
+    "context": "during",
+    "text": "Give one breath to every part you're stretching.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_033",
+    "mode": "calma",
+    "context": "during",
+    "text": "Feeling isn't the same as suffering. Stay.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_034",
+    "mode": "calma",
+    "context": "during",
+    "text": "An open body begins with the breath. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_during_035",
+    "mode": "calma",
+    "context": "during",
+    "text": "What happens here stays with you. In a good way.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_016",
+    "mode": "calma",
+    "context": "both",
+    "text": "Yoga doesn't demand. It invites.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_017",
+    "mode": "calma",
+    "context": "both",
+    "text": "A little practice done well beats nothing at all.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_018",
+    "mode": "calma",
+    "context": "both",
+    "text": "Every session brings you back to yourself.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_019",
+    "mode": "calma",
+    "context": "both",
+    "text": "The body you care for today carries you forward.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_020",
+    "mode": "calma",
+    "context": "both",
+    "text": "Nothing that happens on the mat is wasted.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_021",
+    "mode": "calma",
+    "context": "both",
+    "text": "Coming back always makes sense. Always.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_022",
+    "mode": "calma",
+    "context": "both",
+    "text": "Gentle, consistent practice changes more than intense and sporadic.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_023",
+    "mode": "calma",
+    "context": "both",
+    "text": "Your body remembers. Keep giving it reasons.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_024",
+    "mode": "calma",
+    "context": "both",
+    "text": "There's no perfect session. There are just sessions.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_025",
+    "mode": "calma",
+    "context": "both",
+    "text": "The quiet on the mat has its own value.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_026",
+    "mode": "calma",
+    "context": "both",
+    "text": "How you feel after practice doesn't lie.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_027",
+    "mode": "calma",
+    "context": "both",
+    "text": "An imperfect practice is worth more than none.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_028",
+    "mode": "calma",
+    "context": "both",
+    "text": "The yoga you repeat is the yoga that works.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_029",
+    "mode": "calma",
+    "context": "both",
+    "text": "Your body values consistency more than heroics.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_030",
+    "mode": "calma",
+    "context": "both",
+    "text": "Each session is small. Together, they're not.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_031",
+    "mode": "calma",
+    "context": "both",
+    "text": "Practice changes you from the inside out.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_032",
+    "mode": "calma",
+    "context": "both",
+    "text": "Without expectations, yoga gives more.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_033",
+    "mode": "calma",
+    "context": "both",
+    "text": "A body in motion always learns something.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_034",
+    "mode": "calma",
+    "context": "both",
+    "text": "Practicing imperfectly still leaves a mark. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_calma_both_035",
+    "mode": "calma",
+    "context": "both",
+    "text": "Yoga is for your body right now, as it is.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_016",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Five minutes on the mat. Right now.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_017",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The time to practice is always now.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_018",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Do the session even if it's short. Just do it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_019",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Don't wait for motivation. Meet it on the mat.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_020",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Skip the mental warm-up. Go straight to the mat.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_021",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "A day without yoga is a debt your body collects.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_022",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Your flexibility doesn't improve by thinking about it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_023",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The mat is the only place this actually happens.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_024",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Practice with or without energy. Just practice.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_025",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "One session today is worth more than tomorrow's promise.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_026",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Move your body. Everything else falls into place.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_027",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "If your body can complain, it can practice.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_028",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Nothing changes on the sofa. Get on the floor.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_029",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "A cold body won't stretch itself. Move.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_030",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Starting is always the hardest part. You're already here.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_031",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "The mat doesn't work from a distance. Step on it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_032",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Every time you practice, your body gains something real.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_033",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "You're not looking for motivation today. Practice creates it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_034",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Your body needs movement. Give it that right now.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_pre_035",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "You don't need to arrive ready. You just need to arrive.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_016",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Strength in every pose. No unnecessary breaks.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_017",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Push a little more. That's where change happens.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_018",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Not one inch of surrender. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_019",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Use everything you've got. Hold nothing back.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_020",
+    "mode": "impulso",
+    "context": "during",
+    "text": "The hardest part was showing up. Now finish.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_021",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Don't take the shortcut. The full version makes you more.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_022",
+    "mode": "impulso",
+    "context": "during",
+    "text": "The pose is asking more of you. Give it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_023",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Don't stop to think. Keep moving.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_024",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Every millimeter of progress costs something. Pay it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_025",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Keep your focus on your body, not the clock.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_026",
+    "mode": "impulso",
+    "context": "during",
+    "text": "The energy is there. You just have to pull it out.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_027",
+    "mode": "impulso",
+    "context": "during",
+    "text": "One more push. Just one.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_028",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Don't let it go now. You're almost there.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_029",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Finish what you started. Non-negotiable.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_030",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Deeper into the pose. You have more.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_031",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Your body is on the mat. Your mind too.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_032",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Press harder where it hurts most. That's where change is.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_033",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Hold the pose ten more seconds. Those ten count.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_034",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Don't call it done until it's actually done.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_during_035",
+    "mode": "impulso",
+    "context": "during",
+    "text": "The mat asks for everything you have. Give it all.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_016",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Regular yoga does what occasional yoga never will.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_017",
+    "mode": "impulso",
+    "context": "both",
+    "text": "More yoga, less stiffness. That's how it works.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_018",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Consistent practice is the real difference-maker.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_019",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The body you train today holds up until fifty.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_020",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Without yoga there's no real recovery. With it, there is.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_021",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Every week of practice counts. All of them.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_022",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Those who show up every day eventually become someone else.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_023",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The mat isn't for when you feel like it. It's for always.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_024",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Your body responds faster than you expect.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_025",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Consistency in yoga creates ordinary miracles.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_026",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Practice today. Tomorrow takes care of itself.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_027",
+    "mode": "impulso",
+    "context": "both",
+    "text": "There's no body that doesn't improve with regular practice.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_028",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The yoga you post doesn't count. The yoga you do does.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_029",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Counting sessions beats counting excuses.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_030",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Your stronger self has to go through the mat first.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_031",
+    "mode": "impulso",
+    "context": "both",
+    "text": "It's not about flexibility. It's about commitment.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_032",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Showing up when you least want to — that's the real level.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_033",
+    "mode": "impulso",
+    "context": "both",
+    "text": "The yoga habit is the best one you can build.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_034",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Training bodies need recovery too. Yoga is that.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_impulso_both_035",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Practicing when you don't want to is what defines you.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_016",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your back has been asking for this for months. Listen.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_017",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your cat does yoga solo. Take notes.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_018",
+    "mode": "humor",
+    "context": "pre",
+    "text": "No minimum flexibility required. That's the beauty of it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_019",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Yoga on TikTok doesn't count. Yours does.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_020",
+    "mode": "humor",
+    "context": "pre",
+    "text": "The mat won't bite. Your back will if you skip.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_021",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Practice now. You've earned the savasana after.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_022",
+    "mode": "humor",
+    "context": "pre",
+    "text": "That cracking sound when you get up has a name. Start.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_023",
+    "mode": "humor",
+    "context": "pre",
+    "text": "The tree pose always falls. Try it anyway.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_024",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Your body has a memory. Give it something good today.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_025",
+    "mode": "humor",
+    "context": "pre",
+    "text": "No zen music required. Put on whatever you want.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_026",
+    "mode": "humor",
+    "context": "pre",
+    "text": "The brain says no. The body says yes.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_027",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Dusty mat. That's a diagnosis.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_028",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Tea tastes better after practice. Fact.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_029",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Meditation app is not the same thing. Move.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_030",
+    "mode": "humor",
+    "context": "pre",
+    "text": "The time you spend deciding, you could've already stretched.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_031",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Practice even if back pain is your only excuse.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_032",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Nobody finishes yoga and regrets it. Nobody.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_033",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Sun salutations don't happen from the sofa.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_034",
+    "mode": "humor",
+    "context": "pre",
+    "text": "If sitting hurts, you have both a diagnosis and a cure.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_pre_035",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Meditation is great. But your body needs to move too.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_016",
+    "mode": "humor",
+    "context": "during",
+    "text": "Your muscles are confused. Good. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_017",
+    "mode": "humor",
+    "context": "during",
+    "text": "The face you make in warrior III is pure art.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_018",
+    "mode": "humor",
+    "context": "during",
+    "text": "That crack was satisfying. Keep going.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_019",
+    "mode": "humor",
+    "context": "during",
+    "text": "The block isn't a disgrace. It's wisdom.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_020",
+    "mode": "humor",
+    "context": "during",
+    "text": "Ten poses done. Savasana is getting closer.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_021",
+    "mode": "humor",
+    "context": "during",
+    "text": "If someone filmed you right now, you'd delete it. Normal.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_022",
+    "mode": "humor",
+    "context": "during",
+    "text": "The pose has grace even if you can't feel it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_023",
+    "mode": "humor",
+    "context": "during",
+    "text": "Nobody really has balance. Keep falling anyway.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_024",
+    "mode": "humor",
+    "context": "during",
+    "text": "The cat is watching you, unblinking. Show it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_025",
+    "mode": "humor",
+    "context": "during",
+    "text": "That thing in your hamstrings has a technical name.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_026",
+    "mode": "humor",
+    "context": "during",
+    "text": "Hold here even if it feels ridiculous. It makes sense.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_027",
+    "mode": "humor",
+    "context": "during",
+    "text": "Nobody was born in lotus pose. Easy.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_028",
+    "mode": "humor",
+    "context": "during",
+    "text": "If you're exhaling loudly, you're doing real yoga.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_029",
+    "mode": "humor",
+    "context": "during",
+    "text": "The suffering face in downward dog is totally normal.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_030",
+    "mode": "humor",
+    "context": "during",
+    "text": "You're almost reaching the floor with your hands. Almost.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_031",
+    "mode": "humor",
+    "context": "during",
+    "text": "Breathe. You know how. Now do it properly.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_032",
+    "mode": "humor",
+    "context": "during",
+    "text": "Warrior pose requires no inner war. Just the stance.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_033",
+    "mode": "humor",
+    "context": "during",
+    "text": "The body complains. The body thanks you. Same body.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_034",
+    "mode": "humor",
+    "context": "during",
+    "text": "Yoga bodies make sounds. That's them talking.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_during_035",
+    "mode": "humor",
+    "context": "during",
+    "text": "Nobody dies in downward dog. Continue.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_016",
+    "mode": "humor",
+    "context": "both",
+    "text": "Your back would be different if you practiced more.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_017",
+    "mode": "humor",
+    "context": "both",
+    "text": "The mat is the cheapest leisure investment around.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_018",
+    "mode": "humor",
+    "context": "both",
+    "text": "Yoga makes the sofa feel even better after.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_019",
+    "mode": "humor",
+    "context": "both",
+    "text": "No Bali retreat needed. Your living room works fine.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_020",
+    "mode": "humor",
+    "context": "both",
+    "text": "People who practice regularly never regret it. Fact.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_021",
+    "mode": "humor",
+    "context": "both",
+    "text": "Yoga isn't weird. Not doing it is weird.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_022",
+    "mode": "humor",
+    "context": "both",
+    "text": "Your knees in 2040 are already thanking you for this.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_023",
+    "mode": "humor",
+    "context": "both",
+    "text": "Every week of practice is a week of dignity.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_024",
+    "mode": "humor",
+    "context": "both",
+    "text": "People with good posture do yoga. Zero coincidence.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_025",
+    "mode": "humor",
+    "context": "both",
+    "text": "Yoga puts you in a good mood. No sponsor needed.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_026",
+    "mode": "humor",
+    "context": "both",
+    "text": "Looking like a yogi online and being one are different things.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_027",
+    "mode": "humor",
+    "context": "both",
+    "text": "Your downward dog is improving. Even the dog can tell.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_028",
+    "mode": "humor",
+    "context": "both",
+    "text": "With time, even savasana holds a kind of mystery.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_029",
+    "mode": "humor",
+    "context": "both",
+    "text": "Your yoga certificate is called a healthy back.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_030",
+    "mode": "humor",
+    "context": "both",
+    "text": "The most advanced pose is showing up every single day.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_031",
+    "mode": "humor",
+    "context": "both",
+    "text": "Doing yoga with a bad attitude still works. Proven.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_032",
+    "mode": "humor",
+    "context": "both",
+    "text": "Practice more than you post. That's the secret.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_033",
+    "mode": "humor",
+    "context": "both",
+    "text": "Home yoga with a cat present is personalized instruction.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_034",
+    "mode": "humor",
+    "context": "both",
+    "text": "The inner voice that says stop — ignore it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_humor_both_035",
+    "mode": "humor",
+    "context": "both",
+    "text": "No level of yoga is too low to begin.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_016",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No excuse justifies not moving today. Not one.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_017",
+    "mode": "militar",
+    "context": "pre",
+    "text": "The body you have today depends on what you do.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_018",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Get on the floor. The sofa doesn't work mobility.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_019",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Move your body or it sends you the bill.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_020",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Mobility doesn't appear on its own. You build it or you don't.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_021",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No movement today, no improvement. That simple.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_022",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Your body needs action. Not thoughts about it. Move.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_023",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Stop telling yourself stories. Get down and start.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_024",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Those who don't practice accept the decline. Decide.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_025",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Discipline starts before you feel like it. Now.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_026",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Skip practice today, your body remembers tomorrow.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_027",
+    "mode": "militar",
+    "context": "pre",
+    "text": "You have a body. It works. Use it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_028",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Every excuse you swallow is a session won.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_029",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Practice today. In ten years you'll understand why.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_030",
+    "mode": "militar",
+    "context": "pre",
+    "text": "The body doesn't improve from sleep alone. Work it.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_031",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No fitness level exists that consistent practice can't improve.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_032",
+    "mode": "militar",
+    "context": "pre",
+    "text": "The mat and you. Today. Zero extra excuses.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_033",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Today's minimum beats yesterday's zero.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_034",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Nobody regrets having practiced. Nobody.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_pre_035",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Postponing practice postpones the body you want.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_016",
+    "mode": "militar",
+    "context": "during",
+    "text": "The pose hurts because you need that work. Stay.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_017",
+    "mode": "militar",
+    "context": "during",
+    "text": "Don't leave when your body needs it most.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_018",
+    "mode": "militar",
+    "context": "during",
+    "text": "More seconds in the pose. Non-negotiable.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_019",
+    "mode": "militar",
+    "context": "during",
+    "text": "Those who quit early don't know what they're losing.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_020",
+    "mode": "militar",
+    "context": "during",
+    "text": "Drop the hip. Lift the chest. No excuses.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_021",
+    "mode": "militar",
+    "context": "during",
+    "text": "The muscle you skip today charges you later.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_022",
+    "mode": "militar",
+    "context": "during",
+    "text": "Nobody gets mobility without discomfort. Accept it and continue.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_023",
+    "mode": "militar",
+    "context": "during",
+    "text": "Hold. Your body has more range than you think.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_024",
+    "mode": "militar",
+    "context": "during",
+    "text": "The pose demands your full attention. Give it now.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_025",
+    "mode": "militar",
+    "context": "during",
+    "text": "Every second you hold has a concrete benefit.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_026",
+    "mode": "militar",
+    "context": "during",
+    "text": "Don't think about getting out. Think about breathing inside.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_027",
+    "mode": "militar",
+    "context": "during",
+    "text": "Complaining doesn't change the pose. Breathing does.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_028",
+    "mode": "militar",
+    "context": "during",
+    "text": "Do the full sequence. No beginner shortcuts.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_029",
+    "mode": "militar",
+    "context": "during",
+    "text": "Every ounce of effort you give now comes back triple.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_030",
+    "mode": "militar",
+    "context": "during",
+    "text": "Don't call it done before it's actually done.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_031",
+    "mode": "militar",
+    "context": "during",
+    "text": "Core is not optional in any pose. Ever.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_032",
+    "mode": "militar",
+    "context": "during",
+    "text": "Hold ten more seconds. Just those.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_033",
+    "mode": "militar",
+    "context": "during",
+    "text": "Every breath inside the pose is pure progress.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_034",
+    "mode": "militar",
+    "context": "during",
+    "text": "Finish what you started. Always.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_during_035",
+    "mode": "militar",
+    "context": "during",
+    "text": "Without real effort inside the pose, it's just a shape.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_016",
+    "mode": "militar",
+    "context": "both",
+    "text": "Tomorrow's stiff body is prevented today. Practice.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_017",
+    "mode": "militar",
+    "context": "both",
+    "text": "Without consistency, yoga is just expensive decoration.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_018",
+    "mode": "militar",
+    "context": "both",
+    "text": "The practice you delay doesn't disappear. It collects.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_019",
+    "mode": "militar",
+    "context": "both",
+    "text": "Every week you practice, you gain years of mobility.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_020",
+    "mode": "militar",
+    "context": "both",
+    "text": "There is no body that systematic practice won't improve.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_021",
+    "mode": "militar",
+    "context": "both",
+    "text": "Yoga doesn't forgive abandonment. You restart from zero.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_022",
+    "mode": "militar",
+    "context": "both",
+    "text": "Either you build mobility or you lose it. No pause.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_023",
+    "mode": "militar",
+    "context": "both",
+    "text": "The excuse always sounds convincing. Your body disagrees.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_024",
+    "mode": "militar",
+    "context": "both",
+    "text": "Your mind wants to skip the session. Your body doesn't.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_025",
+    "mode": "militar",
+    "context": "both",
+    "text": "Regular yoga isn't a hobby. It's maintenance.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_026",
+    "mode": "militar",
+    "context": "both",
+    "text": "A body that quits the practice feels it immediately.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_027",
+    "mode": "militar",
+    "context": "both",
+    "text": "Every session you complete is ground gained. Don't give it back.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_028",
+    "mode": "militar",
+    "context": "both",
+    "text": "Without systematic yoga, the body debt is real.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_029",
+    "mode": "militar",
+    "context": "both",
+    "text": "Today's practice is tomorrow's health. No poetry needed.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_030",
+    "mode": "militar",
+    "context": "both",
+    "text": "Give in today and you give in tomorrow. Don't.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_031",
+    "mode": "militar",
+    "context": "both",
+    "text": "There's no reversing decline. Start before it starts.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_032",
+    "mode": "militar",
+    "context": "both",
+    "text": "Discipline in yoga delivers what motivation never could.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_033",
+    "mode": "militar",
+    "context": "both",
+    "text": "Every week of practice is a contract with your body.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_034",
+    "mode": "militar",
+    "context": "both",
+    "text": "The body obeys. But you have to give the orders.",
+    "enabled": true
+  },
+  {
+    "id": "yoga_militar_both_035",
+    "mode": "militar",
+    "context": "both",
+    "text": "Do what needs to be done. No discussion.",
+    "enabled": true
   }
 ]

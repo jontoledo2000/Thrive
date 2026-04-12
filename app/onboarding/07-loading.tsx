@@ -1,3 +1,4 @@
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -55,6 +56,8 @@ export default function Loading() {
   const doneOpacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    track('onboarding_loading_viewed');
+
     // Progress counter
     Animated.timing(animatedProgress, {
       toValue: 100,

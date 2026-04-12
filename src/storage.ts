@@ -265,4 +265,8 @@ export const Storage = {
   getSelectedIcon: async () =>
     (await AsyncStorage.getItem("selected_icon")) ?? "default",
   setSelectedIcon: (v: string) => AsyncStorage.setItem("selected_icon", v),
+
+  setTutorialDone: () => AsyncStorage.setItem("tutorial_done", "true"),
+  getTutorialDone: async () =>
+    (await AsyncStorage.getItem("tutorial_done")) === "true",
 };

@@ -1,5 +1,6 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
 import { Ionicons } from "@expo/vector-icons";
@@ -114,6 +115,7 @@ export default function Sport() {
   async function handleContinue() {
     if (!selected) return;
     await OnboardingSession.setSport(selected);
+    track('onboarding_sport_selected', { sport: selected });
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     router.replace("/onboarding/05-barrier");
   }
