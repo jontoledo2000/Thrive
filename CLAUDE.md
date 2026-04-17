@@ -385,13 +385,12 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
   - `Storage.getTutorialDone()` / `Storage.setTutorialDone()` — clave `tutorial_done`
   - Se muestra solo la primera vez; tooltip arriba o abajo según el paso
   - Textos en i18n bajo la clave `tutorial.*` (ES + EN)
-  - Botón "Reset tutorial (debug)" en `app/settings.tsx` — solo en `__DEV__`
 
 ---
 
 ## RevenueCat
 
-- **API Key iOS:** `test_JxfMMgEdfnzhtqCsnbbfosAxbvo`
+- **API Key iOS:** `process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY` (producción)
 - **Entitlement:** `premium`
 - **Product ID:** `com.jon.thrive.annual`
 - **Inicialización:** `initRevenueCat()` llamado en `app/_layout.tsx` al arrancar
@@ -401,7 +400,7 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
 
 ---
 
-## Sistema freemium — enforcement
+## Sistema freemium — enforcement ✅
 
 - **`src/premiumGuard.ts`** — `enforceFreeLimit()` corrige los datos del usuario al perder o no tener premium
   - Free defaults: `sport=running`, `modes=['impulso']`, `colorScheme=system`, `icon=default`
@@ -414,14 +413,28 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
 
 ## Features pendientes (por orden de prioridad)
 
-1. ~~**Modo sesión**~~ — implementado
-2. **Widget iOS** — pendiente de integración nativa con Xcode; los archivos Swift están en `widgets/` listos para añadir manualmente al proyecto Xcode; `src/widgetData.ts` simplificado (AsyncStorage, sin App Groups)
-3. ~~**Compartir frase como imagen**~~ — implementado (`ShareCard` + `captureAndShare`; disponible en home y favoritas)
-4. ~~**Paywall**~~ — implementado con RevenueCat (`/paywall` modal + onboarding `12-paywall`)
+1. ~~**Modo sesión**~~ — implementado ✅
+2. **Widget iOS** — pendiente de integración nativa con Xcode; los archivos Swift están en `widgets/` listos para añadir manualmente al proyecto Xcode; `src/widgetData.ts` con App Group configurado
+3. ~~**Compartir frase como imagen**~~ — implementado ✅ (`ShareCard` + `captureAndShare`; disponible en home y favoritas)
+4. ~~**Paywall**~~ — implementado ✅ con RevenueCat (`/paywall` modal + onboarding `12-paywall`)
 5. **Icono de app** — pendiente, requiere `expo-dynamic-app-icon` estable; tarjeta en settings muestra "Próximamente"
 6. **Supabase** — sincronización en la nube cuando haya usuarios reales
 
 ---
+
+## Producción — Checklist ✅
+
+- ✅ Debug buttons eliminados de `app/settings.tsx`
+- ✅ `src/revenue.ts` usa `process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY` sin fallback
+- ✅ `src/analytics.ts` usa `process.env.EXPO_PUBLIC_POSTHOG_API_KEY` sin fallback
+- ✅ URLs legales apuntan a `https://project-tr21h.vercel.app/`
+- ✅ Precios en paywall se obtienen dinámicamente de RevenueCat
+- ✅ No hay referencias a MotivaApp, test_Jx, ni URLs locales
+- ✅ `src/widgetData.ts` tiene APP_GROUP configurado
+- ✅ `app.json` tiene bundleIdentifier, buildNumber y supportsTablet
+- ✅ `eas.json` con perfiles development, preview y production listos
+- ✅ Todos los console.log removeidos o son error logs aceptables
+- ✅ Textos siempre con `t()` — nunca strings hardcodeados
 
 ## Reglas importantes
 

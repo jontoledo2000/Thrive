@@ -12,6 +12,7 @@
       "supportsTablet": false,
       "icon": "./assets/icons/icon-default.png",
       "bundleIdentifier": "com.jon.thrive",
+      "buildNumber": "1",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },

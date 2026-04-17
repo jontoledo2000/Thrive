@@ -2,21 +2,17 @@ import { ScreenHeader } from "@/components/ScreenHeader";
 import StreakCalendar from "@/components/StreakCalendar";
 import i18n, { t } from "@/src/i18n";
 import { scheduleReminders } from "@/src/notifications";
-import { OnboardingSession } from "@/src/onboardingSession";
 import { FREE_LIMITS } from "@/src/premium";
-import { enforceFreeLimit } from "@/src/premiumGuard";
 import { Mode } from "@/src/quotes";
 import { Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
 import { usePremium } from "@/src/usePremium";
 import { Ionicons } from "@expo/vector-icons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
 import * as Linking from "expo-linking";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
-    Alert,
     Animated,
     Dimensions,
     Keyboard,
@@ -28,7 +24,7 @@ import {
     Text,
     TextInput,
     TouchableOpacity,
-    View,
+    View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -694,111 +690,6 @@ export default function Settings() {
             </Text>
           </View>
         </View>
-
-        {__DEV__ && (
-          <View style={{ marginHorizontal: 20, marginTop: 24, gap: 10 }}>
-            <Text
-              style={{
-                fontSize: 11,
-                color: theme.textMuted,
-                letterSpacing: 1,
-                textTransform: "uppercase",
-                marginBottom: 4,
-              }}
-            >
-              Debug
-            </Text>
-            <TouchableOpacity
-              style={{
-                backgroundColor: "#A32D2D",
-                borderRadius: 12,
-                padding: 14,
-                alignItems: "center",
-              }}
-              onPress={async () => {
-                await Storage.setPremium(false);
-                await enforceFreeLimit();
-                await refreshPremium();
-                Alert.alert(
-                  "Debug",
-                  "Premium desactivado y límites aplicados.",
-                );
-              }}
-            >
-              <Text style={{ color: "#FFF", fontSize: 13, fontWeight: "500" }}>
-                Desactivar premium (debug)
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={{
-                backgroundColor: "#1A5C2D",
-                borderRadius: 12,
-                padding: 14,
-                alignItems: "center",
-              }}
-              onPress={async () => {
-                await Storage.setPremium(true);
-                await refreshPremium();
-                Alert.alert("Debug", "Premium activado.");
-              }}
-            >
-              <Text style={{ color: "#FFF", fontSize: 13, fontWeight: "500" }}>
-                Activar premium (debug)
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={{
-                backgroundColor: "#A32D2D",
-                borderRadius: 12,
-                padding: 14,
-                alignItems: "center",
-                borderWidth: 1,
-                borderColor: "#A32D2D",
-              }}
-              onPress={async () => {
-                await AsyncStorage.clear();
-                router.replace("/");
-              }}
-            >
-              <Text style={{ color: "#FFF", fontSize: 13, fontWeight: "500" }}>
-                Reset app completo (debug)
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={{
-                backgroundColor: "#2D1F0E",
-                borderRadius: 12,
-                padding: 14,
-                alignItems: "center",
-                borderWidth: 1,
-                borderColor: "#8B5E3C",
-              }}
-              onPress={async () => {
-                await AsyncStorage.removeItem("onboarding_done");
-                await OnboardingSession.clear();
-                router.replace("/onboarding/00-splash");
-              }}
-            >
-              <Text
-                style={{ color: "#F5F0E8", fontSize: 13, fontWeight: "500" }}
-              >
-                Ver onboarding (debug)
-              </Text>
-            </TouchableOpacity>
-          </View>
-        )}
-
-        {__DEV__ && (
-          <TouchableOpacity
-            onPress={async () => {
-              await AsyncStorage.removeItem("tutorial_done");
-              Alert.alert("Debug", "Tutorial reseteado.");
-            }}
-            style={styles.debugBtn}
-          >
-            <Text style={styles.debugBtnText}>Reset tutorial (debug)</Text>
-          </TouchableOpacity>
-        )}
       </ScrollView>
 
       {/* Name sheet */}

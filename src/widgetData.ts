@@ -3,6 +3,8 @@ import { NativeModules } from "react-native";
 import { APP_ICONS } from "./appIcon";
 import { Storage } from "./storage";
 
+const APP_GROUP = "group.com.jon.thrive.widget";
+
 export interface WidgetData {
   quote: string;
   sport: string;
