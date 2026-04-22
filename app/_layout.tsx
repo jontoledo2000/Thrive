@@ -1,6 +1,8 @@
 import { posthogClient } from "@/src/analytics";
+import { cancelAllNotifications } from "@/src/notifications";
 import { enforceFreeLimit } from "@/src/premiumGuard";
 import { initRevenueCat } from "@/src/revenue";
+import { Storage } from "@/src/storage";
 import { ThemeProvider } from "@/src/ThemeContext";
 import { isRunningInExpoGo } from "expo";
 import * as Notifications from "expo-notifications";
@@ -10,8 +12,15 @@ import { useEffect } from "react";
 
 export default function RootLayout() {
   useEffect(() => {
-    initRevenueCat();
-    enforceFreeLimit();
+    async function init() {
+      const isFirstRun = !(await Storage.isOnboardingDone());
+      if (isFirstRun) {
+        await cancelAllNotifications();
+      }
+      initRevenueCat();
+      enforceFreeLimit();
+    }
+    init();
 
     if (isRunningInExpoGo()) return;
 

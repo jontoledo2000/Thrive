@@ -53,6 +53,10 @@ export async function cancelNotifications() {
   await Notifications.cancelAllScheduledNotificationsAsync();
 }
 
+export async function cancelAllNotifications(): Promise<void> {
+  await Notifications.cancelAllScheduledNotificationsAsync();
+}
+
 export async function scheduleSessionNotifications(
   intervalMinutes: number,
   sport: string,
