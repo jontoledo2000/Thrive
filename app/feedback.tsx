@@ -88,7 +88,11 @@ export default function FeedbackScreen() {
         );
       }
     } catch {
-      Alert.alert("Error", "No se pudo abrir el correo. Inténtalo de nuevo.");
+      Alert.alert(
+        t("feedback.no_mail_title") as string,
+        t("feedback.no_mail_message") as string,
+        [{ text: "OK" }],
+      );
     } finally {
       setSending(false);
     }

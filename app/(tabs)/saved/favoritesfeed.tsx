@@ -14,10 +14,12 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
 
 export default function FavoritesFeed() {
+  const insets = useSafeAreaInsets();
   const [quotes, setQuotes] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [likedQuotes, setLikedQuotes] = useState<Set<string>>(new Set());
@@ -115,7 +117,7 @@ export default function FavoritesFeed() {
     return (
       <View style={styles.screen}>
         <TouchableOpacity
-          style={styles.closeBtn}
+          style={[styles.closeBtn, { top: insets.top + 8 }]}
           onPress={() => {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
             router.back();
@@ -137,7 +139,7 @@ export default function FavoritesFeed() {
   return (
     <View style={styles.screen} {...panResponder.panHandlers}>
       {/* Etiqueta */}
-      <View style={styles.topLabel}>
+      <View style={[styles.topLabel, { top: insets.top + 10 }]}>
         <Ionicons name="heart" size={11} color="#D4521C" />
         <Text style={styles.feedLabel}>
           {(t("favorites.title") as string).toUpperCase()}
@@ -146,7 +148,7 @@ export default function FavoritesFeed() {
 
       {/* Botón cerrar */}
       <TouchableOpacity
-        style={styles.closeBtn}
+        style={[styles.closeBtn, { top: insets.top + 8 }]}
         onPress={() => {
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
           router.back();
@@ -211,7 +213,6 @@ const styles = StyleSheet.create({
   },
   topLabel: {
     position: "absolute",
-    top: 60,
     left: 24,
     flexDirection: "row",
     alignItems: "center",
@@ -226,7 +227,6 @@ const styles = StyleSheet.create({
   },
   closeBtn: {
     position: "absolute",
-    top: 56,
     right: 24,
     zIndex: 10,
     padding: 4,

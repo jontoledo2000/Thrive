@@ -17,6 +17,7 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import ViewShot from "react-native-view-shot";
 import ShareCard from "../../components/ShareCard";
 import StreakCalendar from "../../components/StreakCalendar";
@@ -266,6 +267,7 @@ function SunWidget({ value }: { value: number }) {
 // ─── Screen ───────────────────────────────────────────────────────────────────
 
 export default function HomeScreen() {
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { theme: uiTheme } = useTheme();
   const { isPremium, refresh: refreshPremium } = usePremium();
@@ -812,7 +814,7 @@ export default function HomeScreen() {
       {...stablePanResponder.panHandlers}
     >
       {/* HEADER — sport + streak (left) | crown + train (right) */}
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
         <View>
           <Text style={styles.sportLabel}>{sportLabel}</Text>
           <Animated.View
@@ -1305,7 +1307,6 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    paddingTop: 60,
     paddingHorizontal: 24,
     flexDirection: "row",
     alignItems: "center",

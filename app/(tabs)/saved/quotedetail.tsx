@@ -12,10 +12,12 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
 
 export default function QuoteDetail() {
+  const insets = useSafeAreaInsets();
   const { quote, sport, myQuoteId, author } = useLocalSearchParams<{
     quote: string;
     sport?: string;
@@ -56,7 +58,7 @@ export default function QuoteDetail() {
     <View style={styles.screen}>
       {/* Botón cerrar */}
       <TouchableOpacity
-        style={styles.closeBtn}
+        style={[styles.closeBtn, { top: insets.top + 8 }]}
         onPress={() => {
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
           router.back();
@@ -68,7 +70,11 @@ export default function QuoteDetail() {
       </TouchableOpacity>
 
       {/* Etiqueta deporte (solo para frases del banco) */}
-      {sportLabel ? <Text style={styles.sportLabel}>{sportLabel}</Text> : null}
+      {sportLabel ? (
+        <Text style={[styles.sportLabel, { top: insets.top + 12 }]}>
+          {sportLabel}
+        </Text>
+      ) : null}
 
       {/* Frase centrada */}
       <View style={styles.center} pointerEvents="none">
@@ -116,14 +122,12 @@ const styles = StyleSheet.create({
   },
   closeBtn: {
     position: "absolute",
-    top: 56,
     right: 24,
     zIndex: 10,
     padding: 4,
   },
   sportLabel: {
     position: "absolute",
-    top: 60,
     left: 24,
     fontSize: 11,
     letterSpacing: 2,

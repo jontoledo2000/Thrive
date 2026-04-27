@@ -120,7 +120,7 @@ export async function setAppIcon(iconId: AppIconId): Promise<boolean> {
     await saveSelectedIcon(iconId);
     return true;
   } catch (e) {
-    console.log("Dynamic app icon not available:", e);
+    console.error("Dynamic app icon not available:", e);
     await saveSelectedIcon(iconId);
     return false;
   }

@@ -14,7 +14,8 @@
       "bundleIdentifier": "com.jon.thrive",
       "buildNumber": "1",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSUserNotificationUsageDescription": "Thrive te envía recordatorios para motivarte a entrenar cada día."
       },
       "entitlements": {}
     },

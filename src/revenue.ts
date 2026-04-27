@@ -1,5 +1,5 @@
 import { Platform } from "react-native";
-import Purchases, { LOG_LEVEL, PurchasesPackage } from "react-native-purchases";
+import Purchases, { PurchasesPackage } from "react-native-purchases";
 
 const IOS_API_KEY = process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? "";
 
@@ -8,7 +8,6 @@ let _initialized = false;
 export function initRevenueCat() {
   if (_initialized) return;
   _initialized = true;
-  Purchases.setLogLevel(LOG_LEVEL.VERBOSE);
   if (Platform.OS === "ios") {
     Purchases.configure({ apiKey: IOS_API_KEY });
   }

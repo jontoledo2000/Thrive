@@ -41,7 +41,7 @@ export async function updateWidgetData(
       NativeModules.WidgetKit.reloadAllTimelines();
     }
   } catch (e) {
-    console.log("Widget data update failed:", e);
+    console.error("Widget data update failed:", e);
   }
 }
 
