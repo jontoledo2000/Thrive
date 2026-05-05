@@ -1,7 +1,7 @@
 import { Platform } from "react-native";
 import Purchases, { PurchasesPackage } from "react-native-purchases";
 
-const IOS_API_KEY = process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? "";
+const IOS_API_KEY = process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY || 'appl_OuGGxADkXOTjOdUvoTccwMdWAID';
 
 let _initialized = false;
 
