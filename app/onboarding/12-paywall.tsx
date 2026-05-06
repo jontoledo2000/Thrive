@@ -217,13 +217,37 @@ export default function OnboardingPaywall() {
             ))}
           </View>
 
-          {/* Price */}
-          <Text style={styles.priceText}>
-            {t("onboarding.paywall.tl_price_billing", {
-              monthly: pricePerMonth,
-              annual: priceString,
-            })}
+          {/* Subscription info */}
+          <Text style={styles.subscriptionTitle}>
+            {t("onboarding.paywall.tl_subscription_title")}
           </Text>
+          <Text style={styles.subscriptionDuration}>
+            {t("onboarding.paywall.tl_subscription_duration")}
+          </Text>
+
+          {/* Price — most prominent */}
+          <Text style={styles.priceMain}>{priceString}</Text>
+          <Text style={styles.pricePeriod}>
+            {t("onboarding.paywall.price_period_dynamic", { monthly: pricePerMonth })}
+          </Text>
+          <Text style={styles.trialText}>
+            {t("onboarding.paywall.tl_trial_text")}
+          </Text>
+
+          {/* Legal links */}
+          <View style={styles.legalLinks}>
+            <TouchableOpacity
+              onPress={() => Linking.openURL("https://project-tr21h.vercel.app/terms-en.html")}
+            >
+              <Text style={styles.legalLink}>{t("onboarding.paywall.tl_terms")}</Text>
+            </TouchableOpacity>
+            <Text style={styles.legalSeparator}> · </Text>
+            <TouchableOpacity
+              onPress={() => Linking.openURL("https://project-tr21h.vercel.app/privacy-en.html")}
+            >
+              <Text style={styles.legalLink}>{t("onboarding.paywall.tl_privacy")}</Text>
+            </TouchableOpacity>
+          </View>
         </Animated.View>
       </ScrollView>
 
@@ -241,33 +265,14 @@ export default function OnboardingPaywall() {
               : t("onboarding.paywall.tl_cta")}
           </Text>
         </TouchableOpacity>
+        <Text style={styles.trialNote}>
+          {t("onboarding.paywall.tl_trial_note", { price: priceString })}
+        </Text>
 
         <View style={styles.footer}>
           <TouchableOpacity onPress={handleRestore}>
             <Text style={styles.footerLink}>
               {t("onboarding.paywall.restore")}
-            </Text>
-          </TouchableOpacity>
-          <Text style={styles.footerSep}>·</Text>
-          <TouchableOpacity
-            onPress={() =>
-              Linking.openURL("https://project-tr21h.vercel.app/terms-en.html")
-            }
-          >
-            <Text style={styles.footerLink}>
-              {t("onboarding.paywall.tl_terms")}
-            </Text>
-          </TouchableOpacity>
-          <Text style={styles.footerSep}>·</Text>
-          <TouchableOpacity
-            onPress={() =>
-              Linking.openURL(
-                "https://project-tr21h.vercel.app/privacy-en.html",
-              )
-            }
-          >
-            <Text style={styles.footerLink}>
-              {t("onboarding.paywall.tl_privacy")}
             </Text>
           </TouchableOpacity>
         </View>
@@ -344,11 +349,55 @@ const styles = StyleSheet.create({
     color: "#6B5A40",
     lineHeight: 18,
   },
-  priceText: {
+  subscriptionTitle: {
+    fontSize: 20,
+    fontWeight: "600",
+    color: "#2D1F0E",
+    marginBottom: 4,
+  },
+  subscriptionDuration: {
+    fontSize: 14,
+    color: "#6B5A40",
+    marginBottom: 16,
+  },
+  priceMain: {
+    fontSize: 48,
+    fontWeight: "700",
+    color: "#2D1F0E",
+  },
+  pricePeriod: {
+    fontSize: 15,
+    color: "#6B5A40",
+    marginTop: 4,
+    marginBottom: 8,
+  },
+  trialText: {
+    fontSize: 13,
+    color: "#8B5E3C",
+    marginTop: 4,
+    marginBottom: 20,
+  },
+  legalLinks: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 16,
+  },
+  legalLink: {
+    fontSize: 13,
+    color: "#8B5E3C",
+    textDecorationLine: "underline",
+  },
+  legalSeparator: {
+    fontSize: 13,
+    color: "#D4C5A9",
+  },
+  trialNote: {
     fontSize: 13,
     color: "#8B5E3C",
     textAlign: "center",
-    marginBottom: 24,
+    marginTop: 8,
+    marginBottom: 8,
   },
   ctaBtn: {
     backgroundColor: "#D4521C",
