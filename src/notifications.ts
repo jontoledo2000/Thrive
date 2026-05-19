@@ -1,4 +1,5 @@
 import * as Notifications from "expo-notifications";
+import { t } from "./i18n";
 import { getNextQuote, getRandomQuote } from "./quotes";
 import { Reminder, Storage } from "./storage";
 
@@ -134,7 +135,7 @@ export async function scheduleReminders(reminders: Reminder[], sport: string) {
         await Notifications.scheduleNotificationAsync({
           content: {
             title: "Thrive 🔥",
-            body: quote?.text ?? "¡Hoy es un buen día para entrenar!",
+            body: quote?.text ?? (t("notifications.fallback_body") as string),
             data: { type: "reminder" },
           },
           trigger: {

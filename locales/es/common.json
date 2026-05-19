@@ -59,7 +59,11 @@
       "streak_reminder": "Recordatorio de racha diaria",
       "streak_reminder_desc": "Aviso vespertino para mantener tu racha",
       "button_allow": "Permitir y guardar →",
-      "button_skip": "Ahora no"
+      "button_skip": "Ahora no",
+      "preview_running": "Cada kilómetro que corres es una versión mejor de ti.",
+      "preview_gym": "El hierro no miente. Tu esfuerzo tampoco.",
+      "preview_yoga": "La calma es la fuerza más poderosa que existe.",
+      "preview_cycling": "Pedalea hacia quien quieres convertirte."
     },
     "graph": {
       "heading_1": "La escritura está",
@@ -71,7 +75,8 @@
       "gave_up": "lo dejé",
       "stat_number": "78%",
       "stat_label": "de usuarios mantienen su racha más de 30 días",
-      "tap": "Toca para continuar →"
+      "tap": "Toca para continuar →",
+      "week_short": "Sem %{n}"
     },
     "streak": {
       "title": "Tu momento diario",
@@ -167,7 +172,30 @@
     "streak_good_evening": "Buenas noches",
     "streak_subtitle": "Un día más superado. ¡Sigue así!",
     "streak_continue": "Continuar",
-    "share_message": "%{quote} — Thrive"
+    "share_message": "%{quote} — Thrive",
+    "hint_swipe": "Desliza",
+    "hint_tap": "O pulsa",
+    "empty_title": "Sin frases disponibles",
+    "empty_subtitle": "Prueba cambiando la intensidad o el tono en ajustes"
+  },
+  "tabs": {
+    "home": "Inicio",
+    "saved": "Guardadas"
+  },
+  "notifications": {
+    "fallback_body": "¡Hoy es un buen día para entrenar!"
+  },
+  "widget_info": {
+    "title": "Widget",
+    "heading": "Añade Thrive a tu pantalla de inicio",
+    "subheading": "Recibe una frase motivadora cada vez que mires el móvil.",
+    "preview_quote": "Cada entreno cuenta. Hoy es el día.",
+    "step_1": "Mantén pulsada la pantalla de inicio hasta que los iconos tiemblen.",
+    "step_2": "Pulsa el botón + en la esquina superior izquierda.",
+    "step_3": "Busca \"Thrive\" en la lista de widgets.",
+    "step_4": "Elige el tamaño — pequeño o mediano.",
+    "step_5": "Pulsa \"Añadir widget\" y colócalo donde quieras.",
+    "note": "El widget muestra la frase más reciente de Thrive y se actualiza cada hora automáticamente."
   },
   "session": {
     "button_start": "Entrenar",
@@ -412,6 +440,18 @@
     "type_other": "Otro",
     "no_mail_title": "Sin app de correo",
     "no_mail_message": "No tienes una app de correo configurada. Escríbenos a thrivefitness.app@gmail.com",
-    "copy_email": "Copiar email"
+    "copy_email": "Copiar email",
+    "email": {
+      "type": "Tipo",
+      "user_email": "Email usuario",
+      "not_provided": "No proporcionado",
+      "message": "Mensaje",
+      "app": "App",
+      "version": "Versión",
+      "sport": "Deporte",
+      "premium": "Premium",
+      "yes": "Sí",
+      "no": "No"
+    }
   }
 }

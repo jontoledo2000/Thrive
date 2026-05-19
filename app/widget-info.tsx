@@ -1,38 +1,27 @@
 import { ScreenHeader } from "@/components/ScreenHeader";
+import { t } from "@/src/i18n";
 import { useTheme } from "@/src/ThemeContext";
 import { router } from "expo-router";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const STEPS = [
-  {
-    number: "1",
-    text: "Mantén pulsada la pantalla de inicio hasta que los iconos tiemblen.",
-  },
-  {
-    number: "2",
-    text: "Pulsa el botón + en la esquina superior izquierda.",
-  },
-  {
-    number: "3",
-    text: 'Busca "Thrive" en la lista de widgets.',
-  },
-  {
-    number: "4",
-    text: "Elige el tamaño — pequeño o mediano.",
-  },
-  {
-    number: "5",
-    text: 'Pulsa "Añadir widget" y colócalo donde quieras.',
-  },
-];
-
 export default function WidgetInfo() {
   const { theme } = useTheme();
 
+  const steps = [
+    { number: "1", text: t("widget_info.step_1") as string },
+    { number: "2", text: t("widget_info.step_2") as string },
+    { number: "3", text: t("widget_info.step_3") as string },
+    { number: "4", text: t("widget_info.step_4") as string },
+    { number: "5", text: t("widget_info.step_5") as string },
+  ];
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
-      <ScreenHeader title="Widget" onBack={() => router.back()} />
+      <ScreenHeader
+        title={t("widget_info.title") as string}
+        onBack={() => router.back()}
+      />
 
       <ScrollView contentContainerStyle={styles.scroll}>
         {/* Header visual */}
@@ -41,22 +30,22 @@ export default function WidgetInfo() {
         >
           <View style={[styles.widgetMock, { backgroundColor: "#1C1510" }]}>
             <Text style={styles.widgetMockText}>
-              {'"Cada entreno cuenta. Hoy es el día."'}
+              {`"${t("widget_info.preview_quote") as string}"`}
             </Text>
             <Text style={styles.widgetMockBrand}>THRIVE</Text>
           </View>
         </View>
 
         <Text style={[styles.heading, { color: theme.text }]}>
-          Añade Thrive a tu pantalla de inicio
+          {t("widget_info.heading") as string}
         </Text>
         <Text style={[styles.subheading, { color: theme.textMuted }]}>
-          Recibe una frase motivadora cada vez que mires el móvil.
+          {t("widget_info.subheading") as string}
         </Text>
 
         {/* Pasos */}
         <View style={styles.steps}>
-          {STEPS.map((step, i) => (
+          {steps.map((step, i) => (
             <View key={i} style={styles.step}>
               <View style={[styles.stepNumber, { backgroundColor: "#D4521C" }]}>
                 <Text style={styles.stepNumberText}>{step.number}</Text>
@@ -71,8 +60,7 @@ export default function WidgetInfo() {
         {/* Nota */}
         <View style={[styles.note, { backgroundColor: theme.backgroundCard }]}>
           <Text style={[styles.noteText, { color: theme.textMuted }]}>
-            El widget muestra la frase más reciente de Thrive y se actualiza
-            cada hora automáticamente.
+            {t("widget_info.note") as string}
           </Text>
         </View>
       </ScrollView>

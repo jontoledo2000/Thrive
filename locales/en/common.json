@@ -59,7 +59,11 @@
       "streak_reminder": "Daily streak reminder",
       "streak_reminder_desc": "Evening nudge to keep your streak going",
       "button_allow": "Allow and save →",
-      "button_skip": "Not now"
+      "button_skip": "Not now",
+      "preview_running": "Every kilometer you run is a better version of you.",
+      "preview_gym": "Iron doesn't lie. Neither does your effort.",
+      "preview_yoga": "Calm is the most powerful force there is.",
+      "preview_cycling": "Pedal toward the person you want to become."
     },
     "graph": {
       "heading_1": "The proof is",
@@ -71,7 +75,8 @@
       "gave_up": "gave up",
       "stat_number": "78%",
       "stat_label": "of users keep their streak going for more than 30 days",
-      "tap": "Tap to continue →"
+      "tap": "Tap to continue →",
+      "week_short": "Wk %{n}"
     },
     "streak": {
       "title": "Your daily moment",
@@ -167,7 +172,30 @@
     "streak_good_evening": "Good evening",
     "streak_subtitle": "One more day crushed. Keep it up!",
     "streak_continue": "Continue",
-    "share_message": "%{quote} — Thrive"
+    "share_message": "%{quote} — Thrive",
+    "hint_swipe": "Swipe",
+    "hint_tap": "Or tap",
+    "empty_title": "No quotes available",
+    "empty_subtitle": "Try changing the intensity or tone in settings"
+  },
+  "tabs": {
+    "home": "Home",
+    "saved": "Saved"
+  },
+  "notifications": {
+    "fallback_body": "Today is a great day to train!"
+  },
+  "widget_info": {
+    "title": "Widget",
+    "heading": "Add Thrive to your home screen",
+    "subheading": "Get a motivating quote every time you glance at your phone.",
+    "preview_quote": "Every workout counts. Today is the day.",
+    "step_1": "Press and hold the home screen until the icons jiggle.",
+    "step_2": "Tap the + button in the top left corner.",
+    "step_3": "Search for \"Thrive\" in the widget list.",
+    "step_4": "Choose the size — small or medium.",
+    "step_5": "Tap \"Add widget\" and place it wherever you want.",
+    "note": "The widget shows the most recent quote from Thrive and refreshes automatically every hour."
   },
   "session": {
     "button_start": "Train",
@@ -412,6 +440,18 @@
     "type_other": "Other",
     "no_mail_title": "No mail app",
     "no_mail_message": "You don't have a mail app set up. Write to us at thrivefitness.app@gmail.com",
-    "copy_email": "Copy email"
+    "copy_email": "Copy email",
+    "email": {
+      "type": "Type",
+      "user_email": "User email",
+      "not_provided": "Not provided",
+      "message": "Message",
+      "app": "App",
+      "version": "Version",
+      "sport": "Sport",
+      "premium": "Premium",
+      "yes": "Yes",
+      "no": "No"
+    }
   }
 }

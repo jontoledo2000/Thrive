@@ -772,11 +772,10 @@ export default function HomeScreen() {
         <View style={styles.center}>
           <Text style={styles.emptyIcon}>🏋️</Text>
           <Text style={[styles.emptyTitle, { color: theme.text }]}>
-            {(t("home.empty_title") as string) || "Sin frases disponibles"}
+            {t("home.empty_title") as string}
           </Text>
           <Text style={[styles.emptySubtitle, { color: theme.textSecondary }]}>
-            {(t("home.empty_subtitle") as string) ||
-              "Prueba cambiando la intensidad o el tono en ajustes"}
+            {t("home.empty_subtitle") as string}
           </Text>
         </View>
         <TouchableOpacity
@@ -883,10 +882,14 @@ export default function HomeScreen() {
               {!isPremium ? (
                 <View style={styles.trainButtonInner}>
                   <Ionicons name="lock-closed" size={12} color="#6B5A40" />
-                  <Text style={styles.trainButtonTextLocked}>Entrenar</Text>
+                  <Text style={styles.trainButtonTextLocked}>
+                    {t("session.button_start") as string}
+                  </Text>
                 </View>
               ) : (
-                <Text style={styles.trainButtonText}>Entrenar</Text>
+                <Text style={styles.trainButtonText}>
+                  {t("session.button_start") as string}
+                </Text>
               )}
             </TouchableOpacity>
           )}
@@ -959,10 +962,10 @@ export default function HomeScreen() {
             />
           </View>
           <Text style={[styles.hintText, { color: theme.textSecondary }]}>
-            Desliza
+            {t("home.hint_swipe") as string}
           </Text>
           <Text style={[styles.hintText, { color: theme.textSecondary }]}>
-            O pulsa
+            {t("home.hint_tap") as string}
           </Text>
         </Animated.View>
       )}

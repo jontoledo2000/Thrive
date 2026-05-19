@@ -1,6 +1,7 @@
 import * as Sharing from "expo-sharing";
 import React from "react";
 import ViewShot from "react-native-view-shot";
+import { t } from "./i18n";
 
 export async function captureAndShare(
   ref: React.RefObject<ViewShot>,
@@ -13,7 +14,7 @@ export async function captureAndShare(
     if (!uri) return;
     await Sharing.shareAsync(uri, {
       mimeType: "image/png",
-      dialogTitle: "Compartir frase",
+      dialogTitle: t("share.title") as string,
     });
   } catch (error) {
     console.error("Share error:", error);

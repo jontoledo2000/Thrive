@@ -60,14 +60,14 @@ export default function FeedbackScreen() {
     const typeLabel = t(`feedback.type_${selectedType}`) as string;
     const subject = encodeURIComponent(`[Thrive Feedback] ${typeLabel}`);
     const body = encodeURIComponent(
-      `Tipo: ${typeLabel}\n` +
-        `Email usuario: ${email || "No proporcionado"}\n\n` +
-        `Mensaje:\n${message}\n\n` +
+      `${t("feedback.email.type") as string}: ${typeLabel}\n` +
+        `${t("feedback.email.user_email") as string}: ${email || (t("feedback.email.not_provided") as string)}\n\n` +
+        `${t("feedback.email.message") as string}:\n${message}\n\n` +
         `---\n` +
-        `App: Thrive\n` +
-        `Versión: 1.0.0\n` +
-        `Deporte: ${sport}\n` +
-        `Premium: ${isPremium ? "Sí" : "No"}`,
+        `${t("feedback.email.app") as string}: Thrive\n` +
+        `${t("feedback.email.version") as string}: 1.0.0\n` +
+        `${t("feedback.email.sport") as string}: ${sport}\n` +
+        `${t("feedback.email.premium") as string}: ${isPremium ? (t("feedback.email.yes") as string) : (t("feedback.email.no") as string)}`,
     );
 
     const mailURL = `mailto:thrivefitness.app@gmail.com?subject=${subject}&body=${body}`;

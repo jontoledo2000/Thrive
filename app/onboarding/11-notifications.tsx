@@ -183,14 +183,12 @@ export default function NotificationsSetup() {
           to: formatHM(toH, toM),
         });
 
-  // Preview quote per sport
-  const PREVIEW_QUOTES: Record<string, string> = {
-    running: "Cada kilómetro que corres es una versión mejor de ti.",
-    gym: "El hierro no miente. Tu esfuerzo tampoco.",
-    yoga: "La calma es la fuerza más poderosa que existe.",
-    cycling: "Pedalea hacia quien quieres convertirte.",
-  };
-  const previewQuote = PREVIEW_QUOTES[sport] ?? PREVIEW_QUOTES.running;
+  const previewKey = ["running", "gym", "yoga", "cycling"].includes(sport)
+    ? sport
+    : "running";
+  const previewQuote = t(
+    `onboarding.notifications_setup.preview_${previewKey}`,
+  ) as string;
 
   async function saveReminder() {
     const reminder: Reminder = {

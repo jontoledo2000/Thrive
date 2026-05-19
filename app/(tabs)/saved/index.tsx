@@ -70,7 +70,7 @@ export default function Saved() {
                   {t("saved.favorites") as string}
                 </Text>
                 <Text style={[styles.cardCount, { color: theme.textMuted }]}>
-                  {savedCount} {(t("saved.quotes_label") as string) ?? "frases"}
+                  {savedCount} {t("saved.quotes_label") as string}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -90,7 +90,7 @@ export default function Saved() {
                 </Text>
                 <Text style={[styles.cardCount, { color: theme.textMuted }]}>
                   {myQuotesCount}{" "}
-                  {(t("saved.quotes_label") as string) ?? "frases"}
+                  {t("saved.quotes_label") as string}
                 </Text>
               </View>
             </TouchableOpacity>

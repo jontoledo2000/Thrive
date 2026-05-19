@@ -237,7 +237,9 @@ export default function Graph() {
     }
   }
 
-  const weekLabels = ["Sem 1", "Sem 2", "Sem 3", "Sem 4"];
+  const weekLabels = [1, 2, 3, 4].map(
+    (n) => t("onboarding.graph.week_short", { n }) as string,
+  );
 
   return (
     <TouchableWithoutFeedback onPress={handlePress}>

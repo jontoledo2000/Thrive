@@ -1,3 +1,4 @@
+import { t } from "@/src/i18n";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 
@@ -26,7 +27,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="home"
         options={{
-          tabBarLabel: "Inicio",
+          tabBarLabel: t("tabs.home") as string,
           tabBarStyle: { display: "none" },
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="flame-outline" size={size} color={color} />
@@ -36,7 +37,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="saved"
         options={{
-          tabBarLabel: "Guardadas",
+          tabBarLabel: t("tabs.saved") as string,
           tabBarStyle: { display: "none" },
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="bookmark-outline" size={size} color={color} />
