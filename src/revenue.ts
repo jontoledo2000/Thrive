@@ -16,7 +16,11 @@ export function initRevenueCat() {
 export async function getAnnualPackage(): Promise<PurchasesPackage | null> {
   try {
     const offerings = await Purchases.getOfferings();
-    return offerings.current?.annual ?? null;
+    const pkg =
+      offerings.current?.availablePackages.find(
+        (p) => p.product.identifier === "com.jon.thrive.annual",
+      ) ?? offerings.current?.annual ?? null;
+    return pkg;
   } catch (e) {
     console.error("RevenueCat getOfferings error:", e);
     return null;

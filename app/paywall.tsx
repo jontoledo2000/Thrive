@@ -2,7 +2,6 @@ import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import {
     getAnnualPackage,
-    purchasePackage,
     restorePurchases,
 } from "@/src/revenue";
 import { Storage } from "@/src/storage";
@@ -20,7 +19,7 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
-import { PurchasesPackage } from "react-native-purchases";
+import Purchases, { PurchasesPackage } from "react-native-purchases";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const TIMELINE = [
@@ -56,8 +55,9 @@ export default function PaywallModal() {
 
   useEffect(() => {
     getAnnualPackage().then((p) => {
+      console.log("Package loaded:", p?.product.identifier, p?.product.priceString);
+      setPkg(p);
       if (p) {
-        setPkg(p);
         setPriceString(p.product.priceString);
 
         const monthlyPrice = p.product.price / 12;
@@ -89,27 +89,35 @@ export default function PaywallModal() {
   }, []);
 
   async function handleStartTrial() {
+    if (!pkg) {
+      Alert.alert(
+        t("onboarding.paywall.unavailable_title"),
+        t("onboarding.paywall.unavailable_body"),
+        [{ text: "OK" }],
+      );
+      return;
+    }
     setLoading(true);
     track('paywall_trial_started', { source: 'in_app' });
     await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    if (pkg) {
-      const success = await purchasePackage(pkg);
-      if (success) {
+    try {
+      const { customerInfo } = await Purchases.purchasePackage(pkg);
+      if (customerInfo.entitlements.active["premium"]) {
         await Storage.setPremium(true);
         track('paywall_purchase_completed', { source: 'in_app', price: priceString });
-        setLoading(false);
         router.back();
-        return;
       }
-    } else {
-      // Fallback desarrollo — sin RevenueCat disponible en Expo Go
-      await Storage.setPremium(true);
-      track('paywall_purchase_completed', { source: 'in_app', price: priceString });
+    } catch (e: any) {
+      if (!e.userCancelled) {
+        console.error("Purchase error:", e);
+        Alert.alert(
+          t("onboarding.paywall.purchase_error_title"),
+          t("onboarding.paywall.purchase_error_body"),
+        );
+      }
+    } finally {
       setLoading(false);
-      router.back();
-      return;
     }
-    setLoading(false);
   }
 
   async function handleRestore() {

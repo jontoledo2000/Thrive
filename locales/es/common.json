@@ -40,7 +40,11 @@
       "tl_terms": "Términos de uso",
       "tl_privacy": "Privacidad",
       "restore_empty_title": "Sin compras",
-      "restore_empty_body": "No encontramos compras anteriores asociadas a tu cuenta de App Store."
+      "restore_empty_body": "No encontramos compras anteriores asociadas a tu cuenta de App Store.",
+      "unavailable_title": "No disponible",
+      "unavailable_body": "La suscripción no está disponible en este momento. Inténtalo de nuevo más tarde.",
+      "purchase_error_title": "Error",
+      "purchase_error_body": "No se pudo completar la compra. Inténtalo de nuevo."
     },
     "notifications_setup": {
       "heading_1": "Recibe frases",

@@ -40,7 +40,11 @@
       "tl_terms": "Terms of use",
       "tl_privacy": "Privacy",
       "restore_empty_title": "No purchases found",
-      "restore_empty_body": "We couldn't find any previous purchases linked to your App Store account."
+      "restore_empty_body": "We couldn't find any previous purchases linked to your App Store account.",
+      "unavailable_title": "Unavailable",
+      "unavailable_body": "The subscription is not available right now. Please try again later.",
+      "purchase_error_title": "Error",
+      "purchase_error_body": "We couldn't complete the purchase. Please try again."
     },
     "notifications_setup": {
       "heading_1": "Get quotes",
