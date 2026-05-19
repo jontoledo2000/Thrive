@@ -1,5 +1,6 @@
 import { ScreenHeader } from "@/components/ScreenHeader";
 import StreakCalendar from "@/components/StreakCalendar";
+import { track } from "@/src/analytics";
 import i18n, { t } from "@/src/i18n";
 import { scheduleReminders } from "@/src/notifications";
 import { FREE_LIMITS } from "@/src/premium";
@@ -290,6 +291,7 @@ export default function Settings() {
   }
 
   useEffect(() => {
+    track('settings_opened');
     (async () => {
       const [storedSport, storedStreak, storedModes, storedName, storedLang] =
         await Promise.all([

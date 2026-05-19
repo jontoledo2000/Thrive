@@ -1,3 +1,4 @@
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { MyQuote, Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
@@ -89,6 +90,14 @@ export default function MyQuotes() {
   };
 
   const handleShare = async (text: string, author?: string) => {
+    const [sport, modes] = await Promise.all([
+      Storage.getSport(),
+      Storage.getModes(),
+    ]);
+    track('quote_shared', {
+      sport: sport ?? 'running',
+      mode: modes[0] ?? 'impulso',
+    });
     const message = author ? `${text} — ${author}` : text;
     await Share.share({ message });
   };

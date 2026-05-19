@@ -143,6 +143,7 @@ export default function PaywallModal() {
         style={styles.closeBtn}
         onPress={() => {
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+          track('paywall_skipped', { source: 'in_app' });
           router.back();
         }}
         hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}

@@ -1,4 +1,5 @@
 import ShareCard from "@/components/ShareCard";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { captureAndShare } from "@/src/share";
 import { SavedQuoteEntry, Storage } from "@/src/storage";
@@ -68,6 +69,11 @@ export default function Favorites() {
 
   const handleShare = async (entry: SavedQuoteEntry) => {
     if (isSharing) return;
+    const modes = await Storage.getModes();
+    track('quote_shared', {
+      sport: entry.sport ?? 'running',
+      mode: modes[0] ?? 'impulso',
+    });
     setShareQuote({ text: entry.quote, sport: entry.sport ?? "running" });
     await new Promise((resolve) => setTimeout(resolve, 100));
     await captureAndShare(

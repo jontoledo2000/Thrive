@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { track } from "./analytics";
 
 export type AppIconId =
   | "default"
@@ -118,10 +119,12 @@ export async function setAppIcon(iconId: AppIconId): Promise<boolean> {
       await DynamicAppIcon.setAppIcon(iconId);
     }
     await saveSelectedIcon(iconId);
+    track("icon_changed", { icon_id: iconId });
     return true;
   } catch (e) {
     console.error("Dynamic app icon not available:", e);
     await saveSelectedIcon(iconId);
+    track("icon_changed", { icon_id: iconId });
     return false;
   }
 }

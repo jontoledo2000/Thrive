@@ -1,3 +1,4 @@
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { Storage } from "@/src/storage";
 import { Ionicons } from "@expo/vector-icons";
@@ -108,6 +109,14 @@ export default function FavoritesFeed() {
   };
 
   const handleShare = async (quote: string) => {
+    const [sport, modes] = await Promise.all([
+      Storage.getSport(),
+      Storage.getModes(),
+    ]);
+    track('quote_shared', {
+      sport: sport ?? 'running',
+      mode: modes[0] ?? 'impulso',
+    });
     const message =
       (t("home.share_message", { quote }) as string) || `${quote} — Thrive`;
     await Share.share({ message });

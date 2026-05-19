@@ -291,6 +291,7 @@ export default function HomeScreen() {
   const isLoadingMore = useRef(false);
   const sportRef = useRef("running");
   const modesRef = useRef<Mode[]>(["impulso"]);
+  const sessionStartedAtRef = useRef<number | null>(null);
 
   const shareCardRef = useRef<ViewShot>(null);
   const [isSharing, setIsSharing] = useState(false);
@@ -475,7 +476,13 @@ export default function HomeScreen() {
 
         setSport(sportKey);
         setStreak(currentStreak);
-        track('home_opened', { sport: sportKey, mode: savedModes[0] ?? 'impulso', streak: currentStreak });
+        const localPremium = await Storage.isPremium();
+        track('home_opened', {
+          sport: sportKey,
+          mode: savedModes[0] ?? 'impulso',
+          streak: currentStreak,
+          is_premium: localPremium,
+        });
         setSavedQuotes(new Set(saved));
         totalViewsRef.current = views;
         setIsSessionActive(sessionActive);
@@ -503,6 +510,12 @@ export default function HomeScreen() {
           sportKey,
           savedModes[0] ?? "impulso",
         );
+        track('home_quote_viewed', {
+          sport: sportKey,
+          mode: savedModes[0] ?? 'impulso',
+          quote_id: combined[0].id,
+          context: combined[0].context,
+        });
       }
       load();
       refreshPremium();
@@ -558,6 +571,12 @@ export default function HomeScreen() {
             sportRef.current,
             modesRef.current[0] ?? "impulso",
           );
+          track('home_quote_viewed', {
+            sport: sportRef.current,
+            mode: modesRef.current[0] ?? 'impulso',
+            quote_id: quotes[next].id,
+            context: quotes[next].context,
+          });
           return next;
         });
         translateY.setValue(inY);
@@ -704,6 +723,7 @@ export default function HomeScreen() {
     await Storage.setSessionActive(true);
     await Storage.setSessionInterval(selectedInterval);
     await scheduleSessionNotifications(selectedInterval, sport);
+    sessionStartedAtRef.current = Date.now();
     track('train_mode_started', { sport, mode: modesRef.current[0] ?? 'impulso' });
     setIsSessionActive(true);
     setSessionSheetVisible(false);
@@ -712,6 +732,12 @@ export default function HomeScreen() {
   const handleStopSession = async () => {
     await cancelSessionNotifications();
     await Storage.setSessionActive(false);
+    const startedAt = sessionStartedAtRef.current;
+    const durationSeconds = startedAt
+      ? Math.round((Date.now() - startedAt) / 1000)
+      : 0;
+    sessionStartedAtRef.current = null;
+    track('train_mode_stopped', { duration_seconds: durationSeconds });
     setIsSessionActive(false);
     setStopSheetVisible(false);
 

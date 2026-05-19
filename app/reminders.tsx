@@ -1,4 +1,5 @@
 import { ScreenHeader } from "@/components/ScreenHeader";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { scheduleReminders } from "@/src/notifications";
 import { FREE_LIMITS } from "@/src/premium";
@@ -290,6 +291,7 @@ export default function Reminders() {
 
   async function handleSave() {
     if (!canSave) return;
+    const isNewReminder = !editingId;
     const updated = editingId
       ? reminders.map((r) =>
           r.id === editingId
@@ -317,6 +319,9 @@ export default function Reminders() {
             enabled: true,
           },
         ];
+    if (isNewReminder) {
+      track('reminder_created', { count: updated.length });
+    }
     setEditorVisible(false);
     await persist(updated);
   }

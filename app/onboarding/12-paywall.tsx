@@ -98,13 +98,21 @@ export default function OnboardingPaywall() {
       OnboardingSession.getRecommendedMode(),
     ]);
 
+    const existingReminders = await Storage.getReminders();
+    const notificationsEnabled = existingReminders.some((r) => r.enabled);
+
     identify(Date.now().toString(), {
       sport: s || 'running',
       mode: m || 'impulso',
       is_premium: hasPremium,
       language: await Storage.getLanguage(),
     });
-    track('onboarding_completed', { sport: s || 'running', mode: m || 'impulso', is_premium: hasPremium });
+    track('onboarding_completed', {
+      sport: s || 'running',
+      mode: m || 'impulso',
+      is_premium: hasPremium,
+      notifications_enabled: notificationsEnabled,
+    });
 
     const rawSport = s || "running";
     const finalSport =
@@ -142,6 +150,8 @@ export default function OnboardingPaywall() {
       if (success) {
         await Storage.setPremium(true);
         track('paywall_purchase_completed', { source: 'onboarding', price: priceString });
+      } else {
+        track('paywall_skipped', { source: 'onboarding' });
       }
     } else {
       // Fallback desarrollo — sin RevenueCat disponible en Expo Go

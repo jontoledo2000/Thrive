@@ -1,3 +1,4 @@
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
@@ -61,6 +62,14 @@ export default function History() {
   };
 
   const handleShare = async (quote: string) => {
+    const [sport, modes] = await Promise.all([
+      Storage.getSport(),
+      Storage.getModes(),
+    ]);
+    track('quote_shared', {
+      sport: sport ?? 'running',
+      mode: modes[0] ?? 'impulso',
+    });
     await Share.share({ message: quote });
   };
 
