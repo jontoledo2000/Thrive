@@ -107,6 +107,7 @@ export default function Favorites() {
           }}
           style={styles.backBtn}
           activeOpacity={0.7}
+          hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
         >
           <Text style={[styles.backIcon, { color: theme.text }]}>←</Text>
         </TouchableOpacity>
@@ -211,7 +212,7 @@ export default function Favorites() {
                       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
                       handleUnsave(item.quote);
                     }}
-                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                    hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                   >
                     <Ionicons name="heart" size={20} color="#D4521C" />
                   </TouchableOpacity>
@@ -220,7 +221,7 @@ export default function Favorites() {
                       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                       handleCollections();
                     }}
-                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                    hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                   >
                     <Ionicons
                       name="bookmark-outline"
@@ -233,7 +234,7 @@ export default function Favorites() {
                       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                       handleShare(item);
                     }}
-                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                    hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                     disabled={isSharing}
                   >
                     {isSharing && shareQuote?.text === item.quote ? (

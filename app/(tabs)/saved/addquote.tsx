@@ -61,6 +61,7 @@ export default function AddQuote() {
             }}
             style={styles.backBtn}
             activeOpacity={0.7}
+            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
           >
             <Text style={styles.backIcon}>←</Text>
           </TouchableOpacity>

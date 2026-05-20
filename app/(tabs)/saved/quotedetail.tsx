@@ -70,7 +70,7 @@ export default function QuoteDetail() {
           router.back();
         }}
         activeOpacity={0.7}
-        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
       >
         <Ionicons name="close" size={24} color="#8B5E3C" />
       </TouchableOpacity>

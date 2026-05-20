@@ -14,7 +14,7 @@ export function ScreenHeader({ title, onBack, rightElement }: Props) {
     <View style={[styles.header, { backgroundColor: theme.background }]}>
       <TouchableOpacity
         onPress={onBack}
-        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         activeOpacity={0.7}
       >
         <Ionicons name="chevron-back-outline" size={24} color={theme.text} />

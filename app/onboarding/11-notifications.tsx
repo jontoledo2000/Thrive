@@ -522,9 +522,9 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   stepperBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: "#2D1F0E",
     alignItems: "center",
     justifyContent: "center",
@@ -544,8 +544,10 @@ const styles = StyleSheet.create({
   timePill: {
     backgroundColor: "#2D1F0E",
     borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    minHeight: 44,
+    justifyContent: "center",
   },
   timePillText: {
     fontSize: 15,

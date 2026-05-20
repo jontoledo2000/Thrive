@@ -106,6 +106,7 @@ export default function History() {
           }}
           style={styles.backBtn}
           activeOpacity={0.7}
+          hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
         >
           <Text style={[styles.backIcon, { color: theme.text }]}>←</Text>
         </TouchableOpacity>
@@ -151,7 +152,7 @@ export default function History() {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
                     handleToggleSave(item);
                   }}
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                  hitSlop={{ top: 13, bottom: 13, left: 13, right: 13 }}
                 >
                   <Ionicons
                     name={savedQuotes.has(item) ? "heart" : "heart-outline"}
@@ -164,7 +165,7 @@ export default function History() {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                     handleCollections();
                   }}
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                  hitSlop={{ top: 13, bottom: 13, left: 13, right: 13 }}
                 >
                   <Ionicons name="bookmark-outline" size={18} color="#C8A882" />
                 </TouchableOpacity>
@@ -173,7 +174,7 @@ export default function History() {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                     handleShare(item);
                   }}
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                  hitSlop={{ top: 13, bottom: 13, left: 13, right: 13 }}
                 >
                   <Ionicons name="share-outline" size={18} color="#C8A882" />
                 </TouchableOpacity>
@@ -253,10 +254,12 @@ const styles = StyleSheet.create({
   },
   clearBtn: {
     marginTop: 24,
-    paddingVertical: 14,
+    paddingVertical: 16,
     borderRadius: 12,
     backgroundColor: "#3D1212",
     alignItems: "center",
+    minHeight: 44,
+    justifyContent: "center",
   },
   clearBtnText: {
     color: "#FF6B6B",

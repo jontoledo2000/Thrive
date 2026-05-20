@@ -378,7 +378,7 @@ export default function Reminders() {
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
                 handleDelete(reminder.id);
               }}
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
             >
               <Ionicons
                 name="trash-outline"
@@ -847,7 +847,8 @@ const styles = StyleSheet.create({
     backgroundColor: "#D4521C",
     borderRadius: 14,
     paddingHorizontal: 24,
-    paddingVertical: 14,
+    paddingVertical: 16,
+    minHeight: 44,
     marginTop: 24,
     marginHorizontal: 20,
   },
@@ -889,9 +890,9 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   editorDayPill: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
+    width: 44,
+    height: 44,
+    borderRadius: 12,
     backgroundColor: "#E8DCC8",
     alignItems: "center",
     justifyContent: "center",
@@ -915,8 +916,10 @@ const styles = StyleSheet.create({
   quickDayBtn: {
     backgroundColor: "#E8DCC8",
     borderRadius: 20,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    minHeight: 44,
+    justifyContent: "center",
   },
   quickDayBtnText: {
     fontSize: 12,
@@ -930,7 +933,7 @@ const styles = StyleSheet.create({
   },
   countPill: {
     width: 48,
-    height: 40,
+    height: 44,
     borderRadius: 12,
     backgroundColor: "#E8DCC8",
     alignItems: "center",
@@ -959,9 +962,9 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   stepperBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: "#E8DCC8",
     alignItems: "center",
     justifyContent: "center",

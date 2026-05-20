@@ -1029,6 +1029,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: 14,
     paddingHorizontal: 16,
+    minHeight: 52,
   },
   configIcon: {
     marginRight: 10,

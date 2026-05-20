@@ -219,12 +219,14 @@ export default function PaywallModal() {
           <View style={styles.legalLinks}>
             <TouchableOpacity
               onPress={() => Linking.openURL("https://project-tr21h.vercel.app/terms-en.html")}
+              hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
             >
               <Text style={styles.legalLink}>{t("onboarding.paywall.tl_terms")}</Text>
             </TouchableOpacity>
             <Text style={styles.legalSeparator}> · </Text>
             <TouchableOpacity
               onPress={() => Linking.openURL("https://project-tr21h.vercel.app/privacy-en.html")}
+              hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
             >
               <Text style={styles.legalLink}>{t("onboarding.paywall.tl_privacy")}</Text>
             </TouchableOpacity>
@@ -253,7 +255,7 @@ export default function PaywallModal() {
 
           {/* Footer */}
           <View style={styles.footer}>
-            <TouchableOpacity onPress={handleRestore}>
+            <TouchableOpacity onPress={handleRestore} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}>
               <Text style={styles.footerLink}>
                 {t("onboarding.paywall.restore")}
               </Text>
@@ -274,9 +276,9 @@ const styles = StyleSheet.create({
   closeBtn: {
     marginTop: 12,
     marginLeft: 20,
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: "#E8DCC8",
     alignItems: "center",
     justifyContent: "center",

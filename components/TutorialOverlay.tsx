@@ -283,7 +283,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   skipBtn: {
-    padding: 8,
+    minHeight: 44,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    justifyContent: "center",
   },
   skipText: {
     fontSize: 13,
@@ -293,7 +296,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#D4521C",
     borderRadius: 12,
     paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingVertical: 12,
+    minHeight: 44,
+    justifyContent: "center",
   },
   nextText: {
     fontSize: 14,
