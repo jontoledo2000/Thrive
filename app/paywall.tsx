@@ -231,7 +231,7 @@ export default function PaywallModal() {
           </View>
 
           <Text style={styles.trialWarning}>
-            {t("onboarding.paywall.tl_trial_warning", { price: priceString })}
+            {t("paywall.trial_warning", { price: priceString })}
           </Text>
 
           {/* CTA */}

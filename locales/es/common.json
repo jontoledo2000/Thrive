@@ -35,7 +35,6 @@
       "tl_subscription_duration": "Suscripción anual",
       "tl_trial_text": "Incluye 3 días de prueba gratuita",
       "tl_cta": "Empezar →",
-      "tl_trial_warning": "Después de los 3 días gratuitos se cobrarán %{price}/año automáticamente. Cancela en cualquier momento antes de que termine la prueba para no ser cobrado.",
       "tl_trial_note": "3 días gratis, luego %{price}/año",
       "tl_loading": "Procesando...",
       "tl_terms": "Términos de uso",
@@ -400,6 +399,9 @@
     "premium_alert_msg": "Los iconos alternativos son exclusivos de Thrive Premium.",
     "see_premium": "Ver Premium",
     "error_msg": "No se pudo cambiar el icono. Inténtalo de nuevo."
+  },
+  "paywall": {
+    "trial_warning": "Después de los 3 días gratuitos se cobrarán %{price}/año automáticamente. Cancela en cualquier momento antes de que termine la prueba para no ser cobrado."
   },
   "premium": {
     "locked_sport": "Este deporte es exclusivo de Thrive Premium.",

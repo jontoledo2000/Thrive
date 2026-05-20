@@ -35,7 +35,6 @@
       "tl_subscription_duration": "Annual subscription",
       "tl_trial_text": "Includes 3-day free trial",
       "tl_cta": "Start →",
-      "tl_trial_warning": "After the 3-day free trial, you'll be charged %{price}/year automatically. Cancel anytime before the trial ends to avoid being charged.",
       "tl_trial_note": "3 days free, then %{price}/year",
       "tl_loading": "Processing...",
       "tl_terms": "Terms of use",
@@ -400,6 +399,9 @@
     "premium_alert_msg": "Alternate icons are exclusive to Thrive Premium.",
     "see_premium": "See Premium",
     "error_msg": "Could not change the icon. Please try again."
+  },
+  "paywall": {
+    "trial_warning": "After the 3-day free trial, %{price}/year will be automatically charged. Cancel anytime before the trial ends to avoid being charged."
   },
   "premium": {
     "locked_sport": "This sport is exclusive to Thrive Premium.",

@@ -264,7 +264,7 @@ export default function OnboardingPaywall() {
       {/* CTA + footer fijos en la parte inferior */}
       <View style={styles.bottomBar}>
         <Text style={styles.trialWarning}>
-          {t("onboarding.paywall.tl_trial_warning", { price: priceString })}
+          {t("paywall.trial_warning", { price: priceString })}
         </Text>
         <TouchableOpacity
           style={[styles.ctaBtn, loading && styles.ctaBtnDisabled]}
