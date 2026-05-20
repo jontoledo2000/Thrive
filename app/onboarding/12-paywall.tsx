@@ -263,6 +263,9 @@ export default function OnboardingPaywall() {
 
       {/* CTA + footer fijos en la parte inferior */}
       <View style={styles.bottomBar}>
+        <Text style={styles.trialWarning}>
+          {t("onboarding.paywall.tl_trial_warning", { price: priceString })}
+        </Text>
         <TouchableOpacity
           style={[styles.ctaBtn, loading && styles.ctaBtnDisabled]}
           onPress={handleStartTrial}
@@ -408,6 +411,14 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: 8,
     marginBottom: 8,
+  },
+  trialWarning: {
+    fontSize: 12,
+    color: "#6B5A40",
+    textAlign: "center",
+    lineHeight: 18,
+    marginBottom: 16,
+    paddingHorizontal: 8,
   },
   ctaBtn: {
     backgroundColor: "#D4521C",

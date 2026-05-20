@@ -35,6 +35,7 @@
       "tl_subscription_duration": "Suscripción anual",
       "tl_trial_text": "Incluye 3 días de prueba gratuita",
       "tl_cta": "Empezar →",
+      "tl_trial_warning": "Después de los 3 días gratuitos se cobrarán %{price}/año automáticamente. Cancela en cualquier momento antes de que termine la prueba para no ser cobrado.",
       "tl_trial_note": "3 días gratis, luego %{price}/año",
       "tl_loading": "Procesando...",
       "tl_terms": "Términos de uso",

@@ -35,6 +35,7 @@
       "tl_subscription_duration": "Annual subscription",
       "tl_trial_text": "Includes 3-day free trial",
       "tl_cta": "Start →",
+      "tl_trial_warning": "After the 3-day free trial, you'll be charged %{price}/year automatically. Cancel anytime before the trial ends to avoid being charged.",
       "tl_trial_note": "3 days free, then %{price}/year",
       "tl_loading": "Processing...",
       "tl_terms": "Terms of use",

@@ -230,6 +230,10 @@ export default function PaywallModal() {
             </TouchableOpacity>
           </View>
 
+          <Text style={styles.trialWarning}>
+            {t("onboarding.paywall.tl_trial_warning", { price: priceString })}
+          </Text>
+
           {/* CTA */}
           <TouchableOpacity
             style={[styles.ctaBtn, loading && styles.ctaBtnDisabled]}
@@ -383,6 +387,14 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: 8,
     marginBottom: 4,
+  },
+  trialWarning: {
+    fontSize: 12,
+    color: "#6B5A40",
+    textAlign: "center",
+    lineHeight: 18,
+    marginBottom: 16,
+    paddingHorizontal: 8,
   },
   ctaBtn: {
     backgroundColor: "#D4521C",
