@@ -6,6 +6,7 @@ import {
     getSelectedIcon,
     setAppIcon,
 } from "@/src/appIcon";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
@@ -27,6 +28,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function IconSelector() {
   const { theme } = useTheme();
   const { isPremium } = usePremium();
+  const { maxWidth } = useDeviceType();
   const [selectedIcon, setSelectedIcon] = useState<AppIconId>("default");
   const [loading, setLoading] = useState(false);
   const [lang, setLang] = useState("es");
@@ -80,6 +82,7 @@ export default function IconSelector() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <ScreenHeader
         title={t("icon_selector.title") as string}
         onBack={() => router.back()}
@@ -168,11 +171,13 @@ export default function IconSelector() {
           </TouchableOpacity>
         )}
       </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
   scroll: { padding: 20, paddingBottom: 40 },
   subtitle: { fontSize: 14, lineHeight: 20, marginBottom: 24 },
   grid: {

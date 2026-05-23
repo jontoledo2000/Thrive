@@ -1,5 +1,6 @@
 import { ScreenHeader } from "@/components/ScreenHeader";
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { scheduleReminders } from "@/src/notifications";
 import { FREE_LIMITS } from "@/src/premium";
@@ -127,6 +128,7 @@ function BottomSheet({
 export default function Reminders() {
   const { theme } = useTheme();
   const { isPremium } = usePremium();
+  const { maxWidth } = useDeviceType();
   const MAX_REMINDERS = isPremium ? 5 : FREE_LIMITS.maxReminders;
   const [reminders, setReminders] = useState<Reminder[]>([]);
 
@@ -346,6 +348,7 @@ export default function Reminders() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <ScreenHeader
         title={t("settings.reminders")}
         onBack={() => router.back()}
@@ -464,6 +467,7 @@ export default function Reminders() {
           </Text>
         </TouchableOpacity>
       </ScrollView>
+      </View>
 
       {/* ── Editor bottom sheet ── */}
       <BottomSheet
@@ -780,6 +784,11 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   scroll: {
     paddingBottom: 40,

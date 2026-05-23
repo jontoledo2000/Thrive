@@ -1,6 +1,7 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
 import * as Haptics from "expo-haptics";
@@ -20,6 +21,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Name() {
   const router = useRouter();
+  const { maxWidth } = useDeviceType();
   const [name, setName] = useState("");
   const [focused, setFocused] = useState(false);
   const inputRef = useRef<TextInput>(null);
@@ -59,40 +61,42 @@ export default function Name() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <OnboardingProgress current={3} />
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
+        <OnboardingProgress current={3} />
 
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <Animated.View
-          style={[styles.content, { opacity, transform: [{ translateY }] }]}
-        >
-          <Text style={styles.eyebrow}>{t("onboarding.name.eyebrow")}</Text>
-          <Text style={styles.heading}>{t("onboarding.name.heading")}</Text>
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <Animated.View
+            style={[styles.content, { opacity, transform: [{ translateY }] }]}
+          >
+            <Text style={styles.eyebrow}>{t("onboarding.name.eyebrow")}</Text>
+            <Text style={styles.heading}>{t("onboarding.name.heading")}</Text>
 
-          <TextInput
-            ref={inputRef}
-            style={[styles.input, focused && styles.inputFocused]}
-            placeholder={t("onboarding.name.placeholder")}
-            placeholderTextColor="#C8A882"
-            value={name}
-            onChangeText={setName}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
-            autoFocus={false}
-            autoCapitalize="words"
-            returnKeyType="done"
-            onSubmitEditing={handleContinue}
-            maxLength={30}
+            <TextInput
+              ref={inputRef}
+              style={[styles.input, focused && styles.inputFocused]}
+              placeholder={t("onboarding.name.placeholder")}
+              placeholderTextColor="#C8A882"
+              value={name}
+              onChangeText={setName}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
+              autoFocus={false}
+              autoCapitalize="words"
+              returnKeyType="done"
+              onSubmitEditing={handleContinue}
+              maxLength={30}
+            />
+          </Animated.View>
+        </TouchableWithoutFeedback>
+
+        <View style={styles.bottom}>
+          <OnboardingButton
+            label={t("onboarding.name.button")}
+            onPress={handleContinue}
+            variant="primary"
+            disabled={name.trim().length === 0}
           />
-        </Animated.View>
-      </TouchableWithoutFeedback>
-
-      <View style={styles.bottom}>
-        <OnboardingButton
-          label={t("onboarding.name.button")}
-          onPress={handleContinue}
-          variant="primary"
-          disabled={name.trim().length === 0}
-        />
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -102,6 +106,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   content: {
     flex: 1,

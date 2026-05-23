@@ -1,6 +1,7 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
 import { Ionicons } from "@expo/vector-icons";
@@ -68,6 +69,7 @@ function AnimatedCard({
 
 export default function Summary() {
   const router = useRouter();
+  const { maxWidth } = useDeviceType();
   const [name, setName] = useState("");
   const [sport, setSport] = useState("running");
   const [barrier, setBarrier] = useState("motivation");
@@ -123,6 +125,7 @@ export default function Summary() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <OnboardingProgress current={8} />
 
       <ScrollView
@@ -189,12 +192,14 @@ export default function Summary() {
           variant="primary"
         />
       </View>
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F5F0E8" },
+  responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
   scroll: { paddingBottom: 16 },
   header: { paddingHorizontal: 28, paddingTop: 40 },
   heading: {

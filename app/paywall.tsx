@@ -1,4 +1,5 @@
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import {
     getAnnualPackage,
@@ -45,6 +46,7 @@ const TIMELINE = [
 
 export default function PaywallModal() {
   const router = useRouter();
+  const { maxWidth } = useDeviceType();
   const [pkg, setPkg] = useState<PurchasesPackage | null>(null);
   const [loading, setLoading] = useState(false);
   const [priceString, setPriceString] = useState("19,99€");
@@ -138,6 +140,7 @@ export default function PaywallModal() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       {/* Close button */}
       <TouchableOpacity
         style={styles.closeBtn}
@@ -263,6 +266,7 @@ export default function PaywallModal() {
           </View>
         </Animated.View>
       </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }
@@ -272,6 +276,7 @@ const CONNECTOR_WIDTH = 2;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F5F0E8" },
+  responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
   scroll: { paddingHorizontal: 28, paddingBottom: 40 },
   closeBtn: {
     marginTop: 12,

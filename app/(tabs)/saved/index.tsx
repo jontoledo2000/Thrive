@@ -1,4 +1,5 @@
 import { ScreenHeader } from "@/components/ScreenHeader";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { SavedQuoteEntry, Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
@@ -17,6 +18,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Saved() {
   const { theme } = useTheme();
+  const { maxWidth } = useDeviceType();
   const { from } = useLocalSearchParams<{ from?: string }>();
   const [savedCount, setSavedCount] = useState(0);
   const [myQuotesCount, setMyQuotesCount] = useState(0);
@@ -42,6 +44,7 @@ export default function Saved() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <ScreenHeader
         title={t("saved.title") as string}
         onBack={() =>
@@ -165,6 +168,7 @@ export default function Saved() {
           </ScrollView>
         )}
       </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }
@@ -173,6 +177,11 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   scroll: {
     paddingBottom: 40,

@@ -1,5 +1,6 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { ScreenHeader } from "@/components/ScreenHeader";
+import { useDeviceType } from "@/src/device";
 import { Storage } from "@/src/storage";
 import { t } from "@/src/i18n";
 import { useTheme } from "@/src/ThemeContext";
@@ -34,6 +35,7 @@ type FeedbackType = (typeof TYPES)[number]["id"];
 export default function FeedbackScreen() {
   const { theme } = useTheme();
   const { isPremium } = usePremium();
+  const { maxWidth } = useDeviceType();
   const [selectedType, setSelectedType] = useState<FeedbackType>("suggestion");
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
@@ -103,6 +105,7 @@ export default function FeedbackScreen() {
       style={[styles.root, { backgroundColor: theme.background }]}
       edges={["top", "bottom"]}
     >
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <ScreenHeader
         title={t("feedback.title") as string}
         onBack={() => router.back()}
@@ -241,12 +244,14 @@ export default function FeedbackScreen() {
           )}
         </ScrollView>
       </KeyboardAvoidingView>
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
   flex: { flex: 1 },
   content: {
     paddingHorizontal: 24,

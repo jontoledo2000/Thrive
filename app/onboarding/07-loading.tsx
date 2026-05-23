@@ -1,4 +1,5 @@
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -47,6 +48,7 @@ function CheckItem({ label, visible }: { label: string; visible: boolean }) {
 
 export default function Loading() {
   const router = useRouter();
+  const { maxWidth } = useDeviceType();
   const [progress, setProgress] = useState(0);
   const [visibleSteps, setVisibleSteps] = useState(0);
   const [showDone, setShowDone] = useState(false);
@@ -122,6 +124,7 @@ export default function Loading() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <View style={styles.content}>
         <Animated.View
           style={[
@@ -148,6 +151,7 @@ export default function Loading() {
           {t("onboarding.loading.done")}
         </Animated.Text>
       </View>
+      </View>
     </SafeAreaView>
   );
 }
@@ -156,6 +160,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   content: {
     flex: 1,

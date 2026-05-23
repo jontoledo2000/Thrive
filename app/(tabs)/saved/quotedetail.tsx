@@ -1,4 +1,5 @@
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { Storage } from "@/src/storage";
 import { Ionicons } from "@expo/vector-icons";
@@ -6,7 +7,6 @@ import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import {
-    Dimensions,
     Share,
     StyleSheet,
     Text,
@@ -15,10 +15,9 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
-
 export default function QuoteDetail() {
   const insets = useSafeAreaInsets();
+  const { maxWidth } = useDeviceType();
   const { quote, sport, myQuoteId, author } = useLocalSearchParams<{
     quote: string;
     sport?: string;
@@ -62,6 +61,7 @@ export default function QuoteDetail() {
 
   return (
     <View style={styles.screen}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       {/* Botón cerrar */}
       <TouchableOpacity
         style={[styles.closeBtn, { top: insets.top + 8 }]}
@@ -116,15 +116,20 @@ export default function QuoteDetail() {
           <Ionicons name="share-outline" size={32} color="#D4521C" />
         </TouchableOpacity>
       </View>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
-    width: SCREEN_WIDTH,
-    height: SCREEN_HEIGHT,
+    flex: 1,
     backgroundColor: "#1C1510",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   closeBtn: {
     position: "absolute",

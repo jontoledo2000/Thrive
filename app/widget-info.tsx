@@ -1,4 +1,5 @@
 import { ScreenHeader } from "@/components/ScreenHeader";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { useTheme } from "@/src/ThemeContext";
 import { router } from "expo-router";
@@ -7,6 +8,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function WidgetInfo() {
   const { theme } = useTheme();
+  const { maxWidth } = useDeviceType();
 
   const steps = [
     { number: "1", text: t("widget_info.step_1") as string },
@@ -18,6 +20,7 @@ export default function WidgetInfo() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <ScreenHeader
         title={t("widget_info.title") as string}
         onBack={() => router.back()}
@@ -64,11 +67,13 @@ export default function WidgetInfo() {
           </Text>
         </View>
       </ScrollView>
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
   scroll: { padding: 24, paddingBottom: 40 },
   preview: {
     borderRadius: 20,

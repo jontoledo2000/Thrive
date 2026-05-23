@@ -1,6 +1,7 @@
 import { ScreenHeader } from "@/components/ScreenHeader";
 import StreakCalendar from "@/components/StreakCalendar";
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import i18n, { t } from "@/src/i18n";
 import { scheduleReminders } from "@/src/notifications";
 import { FREE_LIMITS } from "@/src/premium";
@@ -240,6 +241,9 @@ function SheetOption({
 export default function Settings() {
   const { theme, themeMode, setThemeMode } = useTheme();
   const { isPremium, refresh: refreshPremium } = usePremium();
+  const { maxWidth, width: deviceWidth } = useDeviceType();
+  const effectiveWidth = Math.min(deviceWidth, maxWidth);
+  const cardWidth = (effectiveWidth - 52) / 2;
   const [sport, setSport] = useState<SportKey>("running");
   const [modes, setModes] = useState<Mode[]>(["impulso"]);
   const [streak, setStreak] = useState(0);
@@ -463,6 +467,7 @@ export default function Settings() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <ScreenHeader
         title={t("settings.profile")}
         onBack={() => router.back()}
@@ -505,7 +510,7 @@ export default function Settings() {
                 key={item.labelKey}
                 style={[
                   styles.quickCard,
-                  { width: CARD_WIDTH, backgroundColor: theme.backgroundCard },
+                  { width: cardWidth, backgroundColor: theme.backgroundCard },
                 ]}
                 onPress={
                   hasOnPress
@@ -693,6 +698,7 @@ export default function Settings() {
           </View>
         </View>
       </ScrollView>
+      </View>
 
       {/* Name sheet */}
       <BottomSheet
@@ -935,6 +941,11 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   scroll: {
     paddingBottom: 40,

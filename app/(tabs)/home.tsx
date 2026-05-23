@@ -1,4 +1,5 @@
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -270,6 +271,7 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { theme: uiTheme } = useTheme();
+  const { maxWidth } = useDeviceType();
   const { isPremium, refresh: refreshPremium } = usePremium();
   const [quotes, setQuotes] = useState<Quote[]>([]);
   const [sport, setSport] = useState("running");
@@ -788,42 +790,43 @@ export default function HomeScreen() {
       <View
         style={[
           styles.screen,
-          styles.emptyContainer,
           { backgroundColor: theme.bg },
         ]}
       >
-        <View style={styles.header}>
-          <Text style={styles.sportLabel}>{sportLabel}</Text>
+        <View style={[styles.responsiveWrapper, styles.emptyContainer, { maxWidth }]}>
+          <View style={styles.header}>
+            <Text style={styles.sportLabel}>{sportLabel}</Text>
+          </View>
+          <View style={styles.center}>
+            <Text style={styles.emptyIcon}>🏋️</Text>
+            <Text style={[styles.emptyTitle, { color: theme.text }]}>
+              {t("home.empty_title") as string}
+            </Text>
+            <Text style={[styles.emptySubtitle, { color: theme.textSecondary }]}>
+              {t("home.empty_subtitle") as string}
+            </Text>
+          </View>
+          <TouchableOpacity
+            onPress={() => router.push("/saved")}
+            style={[
+              styles.navBtnLeft,
+              { backgroundColor: theme.navBg, borderColor: theme.navBorder },
+            ]}
+            activeOpacity={0.8}
+          >
+            <Ionicons name="grid-outline" size={22} color={theme.iconColor} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => router.push("/settings")}
+            style={[
+              styles.navBtnRight,
+              { backgroundColor: theme.navBg, borderColor: theme.navBorder },
+            ]}
+            activeOpacity={0.8}
+          >
+            <Ionicons name="person-outline" size={22} color={theme.iconColor} />
+          </TouchableOpacity>
         </View>
-        <View style={styles.center}>
-          <Text style={styles.emptyIcon}>🏋️</Text>
-          <Text style={[styles.emptyTitle, { color: theme.text }]}>
-            {t("home.empty_title") as string}
-          </Text>
-          <Text style={[styles.emptySubtitle, { color: theme.textSecondary }]}>
-            {t("home.empty_subtitle") as string}
-          </Text>
-        </View>
-        <TouchableOpacity
-          onPress={() => router.push("/saved")}
-          style={[
-            styles.navBtnLeft,
-            { backgroundColor: theme.navBg, borderColor: theme.navBorder },
-          ]}
-          activeOpacity={0.8}
-        >
-          <Ionicons name="grid-outline" size={22} color={theme.iconColor} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={() => router.push("/settings")}
-          style={[
-            styles.navBtnRight,
-            { backgroundColor: theme.navBg, borderColor: theme.navBorder },
-          ]}
-          activeOpacity={0.8}
-        >
-          <Ionicons name="person-outline" size={22} color={theme.iconColor} />
-        </TouchableOpacity>
       </View>
     );
   }
@@ -838,6 +841,7 @@ export default function HomeScreen() {
       style={[styles.screen, { backgroundColor: theme.bg }]}
       {...stablePanResponder.panHandlers}
     >
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       {/* HEADER — sport + streak (left) | crown + train (right) */}
       <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
         <View>
@@ -1066,6 +1070,21 @@ export default function HomeScreen() {
         <Ionicons name="brush-outline" size={22} color={theme.iconColor} />
       </TouchableOpacity>
 
+      {/* FIRST-TIME TUTORIAL — inside wrapper so its absolute positions match the centered iPad layout */}
+      {showTutorial && (
+        <TutorialOverlay
+          step={TUTORIAL_STEPS[tutorialStep]}
+          stepIndex={tutorialStep}
+          totalSteps={TUTORIAL_STEPS.length}
+          onNext={nextStep}
+          onSkip={async () => {
+            await Storage.setTutorialDone();
+            setShowTutorial(false);
+          }}
+        />
+      )}
+      </View>
+
       {/* SESSION START SHEET */}
       <BottomSheet
         visible={sessionSheetVisible}
@@ -1287,20 +1306,6 @@ export default function HomeScreen() {
           })}
         </ScrollView>
       </BottomSheet>
-
-      {/* FIRST-TIME TUTORIAL */}
-      {showTutorial && (
-        <TutorialOverlay
-          step={TUTORIAL_STEPS[tutorialStep]}
-          stepIndex={tutorialStep}
-          totalSteps={TUTORIAL_STEPS.length}
-          onNext={nextStep}
-          onSkip={async () => {
-            await Storage.setTutorialDone();
-            setShowTutorial(false);
-          }}
-        />
-      )}
     </View>
   );
 }
@@ -1324,9 +1329,13 @@ const sheet = StyleSheet.create({
 
 const styles = StyleSheet.create({
   screen: {
-    width: SCREEN_WIDTH,
-    height: SCREEN_HEIGHT,
+    flex: 1,
     backgroundColor: "#1C1510",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   emptyContainer: {
     justifyContent: "space-between",

@@ -1,12 +1,12 @@
 import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
     Animated,
-    Dimensions,
     Easing,
     StyleSheet,
     Text,
@@ -16,17 +16,14 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Circle, Line, Path, Text as SvgText } from "react-native-svg";
 
-const SCREEN_WIDTH = Dimensions.get("window").width;
-const GRAPH_W = SCREEN_WIDTH - 48;
 const GRAPH_H = 200;
 const padL = 16,
   padR = 16,
   padT = 20,
   padB = 30;
-const chartW = GRAPH_W - padL - padR;
 const chartH = GRAPH_H - padT - padB;
 
-function toSVG(points: { x: number; y: number }[]) {
+function toSVG(points: { x: number; y: number }[], chartW: number) {
   return points.map((p) => ({
     x: padL + p.x * chartW,
     y: padT + p.y * chartH,
@@ -45,31 +42,37 @@ function smoothPath(points: { x: number; y: number }[]): string {
   return d;
 }
 
-const withThrivePoints = toSVG([
+const WITH_THRIVE_RAW = [
   { x: 0, y: 0.75 },
   { x: 0.33, y: 0.55 },
   { x: 0.66, y: 0.3 },
   { x: 1, y: 0.1 },
-]);
+];
 
-const withoutThrivePoints = toSVG([
+const WITHOUT_THRIVE_RAW = [
   { x: 0, y: 0.75 },
   { x: 0.25, y: 0.45 },
   { x: 0.45, y: 0.6 },
   { x: 0.66, y: 0.5 },
   { x: 0.85, y: 0.65 },
   { x: 1, y: 0.85 },
-]);
+];
 
-const WITH_D = smoothPath(withThrivePoints);
-const WITHOUT_D = smoothPath(withoutThrivePoints);
-
-const WITH_END = withThrivePoints[withThrivePoints.length - 1];
-const WITHOUT_END = withoutThrivePoints[withoutThrivePoints.length - 1];
 const DASH_LEN = 700; // approximate path length for orange line draw animation
 
 export default function Graph() {
   const router = useRouter();
+  const { maxWidth, width: screenWidth } = useDeviceType();
+  const effectiveWidth = Math.min(screenWidth, maxWidth);
+  const GRAPH_W = effectiveWidth - 48;
+  const chartW = GRAPH_W - padL - padR;
+  const withThrivePoints = toSVG(WITH_THRIVE_RAW, chartW);
+  const withoutThrivePoints = toSVG(WITHOUT_THRIVE_RAW, chartW);
+  const WITH_D = smoothPath(withThrivePoints);
+  const WITHOUT_D = smoothPath(withoutThrivePoints);
+  const WITH_END = withThrivePoints[withThrivePoints.length - 1];
+  const WITHOUT_END = withoutThrivePoints[withoutThrivePoints.length - 1];
+
   const animationDone = useRef(false);
 
   const [showGraph, setShowGraph] = useState(false);
@@ -244,6 +247,7 @@ export default function Graph() {
   return (
     <TouchableWithoutFeedback onPress={handlePress}>
       <SafeAreaView style={styles.container}>
+        <View style={[styles.responsiveWrapper, { maxWidth }]}>
         <OnboardingProgress current={10} />
 
         <View style={styles.content}>
@@ -413,6 +417,7 @@ export default function Graph() {
         <Animated.Text style={[styles.hint, { opacity: hintOpacity }]}>
           {t("onboarding.graph.tap")}
         </Animated.Text>
+        </View>
       </SafeAreaView>
     </TouchableWithoutFeedback>
   );
@@ -426,6 +431,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   content: {
     flex: 1,

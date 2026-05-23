@@ -1,4 +1,5 @@
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
@@ -29,6 +30,7 @@ function showToast(message: string) {
 
 export default function History() {
   const { theme } = useTheme();
+  const { maxWidth } = useDeviceType();
   const [history, setHistory] = useState<string[]>([]);
   const [savedQuotes, setSavedQuotes] = useState<Set<string>>(new Set());
 
@@ -97,6 +99,7 @@ export default function History() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
@@ -183,6 +186,7 @@ export default function History() {
           )}
         />
       )}
+      </View>
     </SafeAreaView>
   );
 }
@@ -191,6 +195,11 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   header: {
     flexDirection: "row",

@@ -1,3 +1,4 @@
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { Storage } from "@/src/storage";
 import * as Haptics from "expo-haptics";
@@ -16,6 +17,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function AddQuote() {
+  const { maxWidth } = useDeviceType();
   const params = useLocalSearchParams<{
     id?: string;
     text?: string;
@@ -47,6 +49,7 @@ export default function AddQuote() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -128,6 +131,7 @@ export default function AddQuote() {
           </Text>
         </TouchableOpacity>
       </KeyboardAvoidingView>
+      </View>
     </SafeAreaView>
   );
 }
@@ -136,6 +140,11 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   flex: {
     flex: 1,

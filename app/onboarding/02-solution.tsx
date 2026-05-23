@@ -1,5 +1,6 @@
 import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -10,6 +11,7 @@ import {
   StyleSheet,
   Text,
   TouchableWithoutFeedback,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -22,6 +24,7 @@ const SEGMENTS = [
 
 export default function Solution() {
   const router = useRouter();
+  const { maxWidth } = useDeviceType();
   const [allVisible, setAllVisible] = useState(false);
 
   const animatedValues = useRef(
@@ -92,25 +95,27 @@ export default function Solution() {
   return (
     <TouchableWithoutFeedback onPress={handlePress}>
       <SafeAreaView style={styles.container}>
-        <OnboardingProgress current={2} fillColor="#F5F0E8" trackColor="#3A3226" />
+        <View style={[styles.responsiveWrapper, { maxWidth }]}>
+          <OnboardingProgress current={2} fillColor="#F5F0E8" trackColor="#3A3226" />
 
-        <SafeAreaView style={styles.content} edges={[]}>
-          {SEGMENTS.map((seg, i) => (
-            <Animated.View key={i} style={{ opacity: animatedValues[i] }}>
-              <Text style={seg.accent ? styles.headingAccent : styles.heading}>
-                {t(`onboarding.solution.${seg.key}`)}
-              </Text>
-            </Animated.View>
-          ))}
+          <SafeAreaView style={styles.content} edges={[]}>
+            {SEGMENTS.map((seg, i) => (
+              <Animated.View key={i} style={{ opacity: animatedValues[i] }}>
+                <Text style={seg.accent ? styles.headingAccent : styles.heading}>
+                  {t(`onboarding.solution.${seg.key}`)}
+                </Text>
+              </Animated.View>
+            ))}
 
-          <Animated.Text style={[styles.body, { opacity: bodyOpacity }]}>
-            {t("onboarding.solution.body")}
+            <Animated.Text style={[styles.body, { opacity: bodyOpacity }]}>
+              {t("onboarding.solution.body")}
+            </Animated.Text>
+          </SafeAreaView>
+
+          <Animated.Text style={[styles.hint, { opacity: hintOpacity }]}>
+            {t("onboarding.solution.tap")}
           </Animated.Text>
-        </SafeAreaView>
-
-        <Animated.Text style={[styles.hint, { opacity: hintOpacity }]}>
-          {t("onboarding.solution.tap")}
-        </Animated.Text>
+        </View>
       </SafeAreaView>
     </TouchableWithoutFeedback>
   );
@@ -120,6 +125,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#1C1510",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   content: {
     flex: 1,

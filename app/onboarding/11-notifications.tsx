@@ -1,6 +1,7 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { scheduleReminders } from "@/src/notifications";
 import { OnboardingSession } from "@/src/onboardingSession";
@@ -100,6 +101,7 @@ function TimePickerModal({
 
 export default function NotificationsSetup() {
   const router = useRouter();
+  const { maxWidth } = useDeviceType();
   const [sport, setSport] = useState("running");
 
   const [count, setCount] = useState(3);
@@ -229,6 +231,7 @@ export default function NotificationsSetup() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <OnboardingProgress current={11} />
       <KeyboardAvoidingView
         style={styles.flex}
@@ -394,6 +397,7 @@ export default function NotificationsSetup() {
           />
         </View>
       </KeyboardAvoidingView>
+      </View>
 
       {/* FROM picker */}
       <TimePickerModal
@@ -422,6 +426,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   flex: {
     flex: 1,

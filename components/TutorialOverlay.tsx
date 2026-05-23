@@ -2,15 +2,13 @@ import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useRef } from "react";
 import {
     Animated,
-    Dimensions,
     StyleSheet,
     Text,
     TouchableOpacity,
     View,
 } from "react-native";
+import { useDeviceType } from "../src/device";
 import { t } from "../src/i18n";
-
-const { width: SCREEN_W } = Dimensions.get("window");
 
 export interface TutorialStep {
   id: string;
@@ -49,6 +47,8 @@ export function TutorialOverlay({
   onNext,
   onSkip,
 }: Props) {
+  const { maxWidth, width: windowWidth } = useDeviceType();
+  const effectiveWidth = Math.min(windowWidth, maxWidth);
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const pulseLoopRef = useRef<Animated.CompositeAnimation | null>(null);
@@ -129,7 +129,7 @@ export function TutorialOverlay({
           } = hp;
 
           if (offsetFromCenter !== undefined) {
-            const left = SCREEN_W / 2 + offsetFromCenter - w / 2;
+            const left = effectiveWidth / 2 + offsetFromCenter - w / 2;
             return (
               <Animated.View
                 style={[

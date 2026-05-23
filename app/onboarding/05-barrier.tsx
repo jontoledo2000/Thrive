@@ -1,5 +1,6 @@
 import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
 import { Ionicons } from "@expo/vector-icons";
@@ -27,6 +28,7 @@ const BARRIERS = [
 
 export default function Barrier() {
   const router = useRouter();
+  const { maxWidth } = useDeviceType();
   const [selected, setSelected] = useState<string | null>(null);
   const navigating = useRef(false);
 
@@ -67,6 +69,7 @@ export default function Barrier() {
 
   return (
     <SafeAreaView style={styles.container}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <OnboardingProgress current={5} />
 
       <View style={styles.content}>
@@ -120,12 +123,14 @@ export default function Barrier() {
 
         <Text style={styles.hint}>{t("onboarding.barrier.hint")}</Text>
       </View>
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F5F0E8" },
+  responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
   content: { flex: 1 },
   top: { paddingHorizontal: 28, paddingTop: 40 },
   eyebrow: {

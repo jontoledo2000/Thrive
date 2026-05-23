@@ -1,4 +1,5 @@
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { MyQuote, Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
@@ -45,6 +46,7 @@ function showToast(message: string) {
 
 export default function MyQuotes() {
   const { theme } = useTheme();
+  const { maxWidth } = useDeviceType();
   const [quotes, setQuotes] = useState<MyQuote[]>([]);
   const [search, setSearch] = useState("");
   const [sortNewest, setSortNewest] = useState(true);
@@ -206,6 +208,7 @@ export default function MyQuotes() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
@@ -411,6 +414,7 @@ export default function MyQuotes() {
         <Ionicons name="add-outline" size={18} color="#F5F0E8" />
         <Text style={styles.addPillText}>{t("my_quotes.add") as string}</Text>
       </TouchableOpacity>
+      </View>
     </SafeAreaView>
   );
 }
@@ -419,6 +423,11 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   header: {
     flexDirection: "row",

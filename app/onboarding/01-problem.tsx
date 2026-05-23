@@ -1,6 +1,7 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -23,6 +24,7 @@ const SEGMENTS = [
 
 export default function Problem() {
   const router = useRouter();
+  const { maxWidth } = useDeviceType();
   const [allVisible, setAllVisible] = useState(false);
 
   const animatedValues = useRef(
@@ -94,31 +96,33 @@ export default function Problem() {
   return (
     <TouchableWithoutFeedback onPress={handlePress}>
       <SafeAreaView style={styles.container}>
-        <OnboardingProgress current={1} />
+        <View style={[styles.responsiveWrapper, { maxWidth }]}>
+          <OnboardingProgress current={1} />
 
-        <View style={styles.content}>
-          <View style={styles.top}>
-            {SEGMENTS.map((seg, i) => (
-              <Animated.View key={i} style={{ opacity: animatedValues[i] }}>
-                <Text style={seg.accent ? styles.headingAccent : styles.heading}>
-                  {t(`onboarding.problem.${seg.key}`)}
-                </Text>
+          <View style={styles.content}>
+            <View style={styles.top}>
+              {SEGMENTS.map((seg, i) => (
+                <Animated.View key={i} style={{ opacity: animatedValues[i] }}>
+                  <Text style={seg.accent ? styles.headingAccent : styles.heading}>
+                    {t(`onboarding.problem.${seg.key}`)}
+                  </Text>
+                </Animated.View>
+              ))}
+
+              <Animated.Text style={[styles.body, { opacity: bodyOpacity }]}>
+                {t("onboarding.problem.body")}
+              </Animated.Text>
+            </View>
+
+            <View style={styles.bottom}>
+              <Animated.View style={{ opacity: buttonOpacity }}>
+                <OnboardingButton
+                  label={t("onboarding.problem.button")}
+                  onPress={handlePress}
+                  variant="primary"
+                />
               </Animated.View>
-            ))}
-
-            <Animated.Text style={[styles.body, { opacity: bodyOpacity }]}>
-              {t("onboarding.problem.body")}
-            </Animated.Text>
-          </View>
-
-          <View style={styles.bottom}>
-            <Animated.View style={{ opacity: buttonOpacity }}>
-              <OnboardingButton
-                label={t("onboarding.problem.button")}
-                onPress={handlePress}
-                variant="primary"
-              />
-            </Animated.View>
+            </View>
           </View>
         </View>
       </SafeAreaView>
@@ -130,6 +134,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   content: {
     flex: 1,

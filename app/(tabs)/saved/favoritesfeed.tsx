@@ -1,4 +1,5 @@
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { Storage } from "@/src/storage";
 import { Ionicons } from "@expo/vector-icons";
@@ -7,7 +8,6 @@ import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
     Animated,
-    Dimensions,
     PanResponder,
     Share,
     StyleSheet,
@@ -17,10 +17,9 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
-
 export default function FavoritesFeed() {
   const insets = useSafeAreaInsets();
+  const { maxWidth } = useDeviceType();
   const [quotes, setQuotes] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [likedQuotes, setLikedQuotes] = useState<Set<string>>(new Set());
@@ -125,19 +124,21 @@ export default function FavoritesFeed() {
   if (quotes.length === 0) {
     return (
       <View style={styles.screen}>
-        <TouchableOpacity
-          style={[styles.closeBtn, { top: insets.top + 8 }]}
-          onPress={() => {
-            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-            router.back();
-          }}
-          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-        >
-          <Ionicons name="close" size={24} color="#8B5E3C" />
-        </TouchableOpacity>
-        <View style={styles.center}>
-          <Ionicons name="heart-outline" size={48} color="#3A3226" />
-          <Text style={styles.emptyText}>{t("favorites.empty") as string}</Text>
+        <View style={[styles.responsiveWrapper, { maxWidth }]}>
+          <TouchableOpacity
+            style={[styles.closeBtn, { top: insets.top + 8 }]}
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              router.back();
+            }}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          >
+            <Ionicons name="close" size={24} color="#8B5E3C" />
+          </TouchableOpacity>
+          <View style={styles.center}>
+            <Ionicons name="heart-outline" size={48} color="#3A3226" />
+            <Text style={styles.emptyText}>{t("favorites.empty") as string}</Text>
+          </View>
         </View>
       </View>
     );
@@ -148,6 +149,7 @@ export default function FavoritesFeed() {
 
   return (
     <View style={styles.screen} {...panResponder.panHandlers}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       {/* Etiqueta */}
       <View style={[styles.topLabel, { top: insets.top + 10 }]}>
         <Ionicons name="heart" size={11} color="#D4521C" />
@@ -211,15 +213,20 @@ export default function FavoritesFeed() {
           <Ionicons name="share-outline" size={32} color="#8B5E3C" />
         </TouchableOpacity>
       </View>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
-    width: SCREEN_WIDTH,
-    height: SCREEN_HEIGHT,
+    flex: 1,
     backgroundColor: "#1C1510",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   topLabel: {
     position: "absolute",

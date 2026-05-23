@@ -1,5 +1,6 @@
 import ShareCard from "@/components/ShareCard";
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { captureAndShare } from "@/src/share";
 import { SavedQuoteEntry, Storage } from "@/src/storage";
@@ -47,6 +48,7 @@ function showToast(message: string) {
 
 export default function Favorites() {
   const { theme } = useTheme();
+  const { maxWidth } = useDeviceType();
   const [quotes, setQuotes] = useState<SavedQuoteEntry[]>([]);
   const [search, setSearch] = useState("");
   const shareCardRef = useRef<ViewShot>(null);
@@ -98,6 +100,7 @@ export default function Favorites() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
@@ -263,6 +266,7 @@ export default function Favorites() {
           />
         </View>
       )}
+      </View>
     </SafeAreaView>
   );
 }
@@ -271,6 +275,11 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
     backgroundColor: "#F5F0E8",
+  },
+  responsiveWrapper: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
   },
   header: {
     flexDirection: "row",

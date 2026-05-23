@@ -1,6 +1,7 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { track } from "@/src/analytics";
+import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
 import { Ionicons } from "@expo/vector-icons";
@@ -9,7 +10,6 @@ import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
     Animated,
-    Dimensions,
     Easing,
     StyleSheet,
     Text,
@@ -17,9 +17,6 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-const SCREEN_WIDTH = Dimensions.get("window").width;
-const CARD_SIZE = (SCREEN_WIDTH - 72) / 2;
 
 const SPORTS = [
   { id: "running", icon: "walk-outline" as const },
@@ -36,12 +33,14 @@ function SportCard({
   label,
   selected,
   onSelect,
+  cardSize,
 }: {
   id: string;
   icon: React.ComponentProps<typeof Ionicons>["name"];
   label: string;
   selected: boolean;
   onSelect: (id: string) => void;
+  cardSize: number;
 }) {
   const scale = useRef(new Animated.Value(1)).current;
 
@@ -69,6 +68,7 @@ function SportCard({
       <Animated.View
         style={[
           styles.card,
+          { width: cardSize },
           selected && styles.cardSelected,
           { transform: [{ scale }] },
         ]}
@@ -88,6 +88,9 @@ function SportCard({
 
 export default function Sport() {
   const router = useRouter();
+  const { maxWidth, width: screenWidth } = useDeviceType();
+  const effectiveWidth = Math.min(screenWidth, maxWidth);
+  const cardSize = (effectiveWidth - 72) / 2;
   const [selected, setSelected] = useState<string | null>(null);
   const [userName, setUserName] = useState("");
 
@@ -126,36 +129,39 @@ export default function Sport() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <OnboardingProgress current={4} />
+      <View style={[styles.responsiveWrapper, { maxWidth }]}>
+        <OnboardingProgress current={4} />
 
-      <View style={styles.content}>
-        <Animated.View
-          style={[styles.top, { opacity, transform: [{ translateY }] }]}
-        >
-          <Text style={styles.eyebrow}>{eyebrow}</Text>
-          <Text style={styles.heading}>{t("onboarding.sport.heading")}</Text>
+        <View style={styles.content}>
+          <Animated.View
+            style={[styles.top, { opacity, transform: [{ translateY }] }]}
+          >
+            <Text style={styles.eyebrow}>{eyebrow}</Text>
+            <Text style={styles.heading}>{t("onboarding.sport.heading")}</Text>
 
-          <View style={styles.grid}>
-            {SPORTS.map((sport) => (
-              <SportCard
-                key={sport.id}
-                id={sport.id}
-                icon={sport.icon}
-                label={t(`onboarding.sport.${sport.id}`)}
-                selected={selected === sport.id}
-                onSelect={setSelected}
-              />
-            ))}
+            <View style={styles.grid}>
+              {SPORTS.map((sport) => (
+                <SportCard
+                  key={sport.id}
+                  id={sport.id}
+                  icon={sport.icon}
+                  label={t(`onboarding.sport.${sport.id}`)}
+                  selected={selected === sport.id}
+                  onSelect={setSelected}
+                  cardSize={cardSize}
+                />
+              ))}
+            </View>
+          </Animated.View>
+
+          <View style={styles.bottom}>
+            <OnboardingButton
+              label={t("onboarding.sport.button")}
+              onPress={handleContinue}
+              variant="primary"
+              disabled={!selected}
+            />
           </View>
-        </Animated.View>
-
-        <View style={styles.bottom}>
-          <OnboardingButton
-            label={t("onboarding.sport.button")}
-            onPress={handleContinue}
-            variant="primary"
-            disabled={!selected}
-          />
         </View>
       </View>
     </SafeAreaView>
@@ -164,6 +170,7 @@ export default function Sport() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F5F0E8" },
+  responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
   content: { flex: 1, justifyContent: "space-between" },
   top: { paddingHorizontal: 28, paddingTop: 40 },
   eyebrow: {
@@ -182,7 +189,6 @@ const styles = StyleSheet.create({
   },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 16 },
   card: {
-    width: CARD_SIZE,
     aspectRatio: 1,
     backgroundColor: "#E8DCC8",
     borderRadius: 20,
