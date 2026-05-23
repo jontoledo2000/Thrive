@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   Animated,
   Easing,
+  ScrollView,
   StyleSheet,
   Text,
   TouchableWithoutFeedback,
@@ -99,7 +100,11 @@ export default function Problem() {
         <View style={[styles.responsiveWrapper, { maxWidth }]}>
           <OnboardingProgress current={1} />
 
-          <View style={styles.content}>
+          <ScrollView
+            style={styles.flex}
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+          >
             <View style={styles.top}>
               {SEGMENTS.map((seg, i) => (
                 <Animated.View key={i} style={{ opacity: animatedValues[i] }}>
@@ -113,16 +118,16 @@ export default function Problem() {
                 {t("onboarding.problem.body")}
               </Animated.Text>
             </View>
+          </ScrollView>
 
-            <View style={styles.bottom}>
-              <Animated.View style={{ opacity: buttonOpacity }}>
-                <OnboardingButton
-                  label={t("onboarding.problem.button")}
-                  onPress={handlePress}
-                  variant="primary"
-                />
-              </Animated.View>
-            </View>
+          <View style={styles.bottom}>
+            <Animated.View style={{ opacity: buttonOpacity }}>
+              <OnboardingButton
+                label={t("onboarding.problem.button")}
+                onPress={handlePress}
+                variant="primary"
+              />
+            </Animated.View>
           </View>
         </View>
       </SafeAreaView>
@@ -140,10 +145,8 @@ const styles = StyleSheet.create({
     width: "100%",
     alignSelf: "center",
   },
-  content: {
-    flex: 1,
-    justifyContent: "space-between",
-  },
+  flex: { flex: 1 },
+  scrollContent: { paddingBottom: 24 },
   top: {
     paddingHorizontal: 28,
     paddingTop: 40,
@@ -169,6 +172,7 @@ const styles = StyleSheet.create({
   },
   bottom: {
     paddingHorizontal: 24,
-    paddingBottom: 16,
+    paddingBottom: 32,
+    paddingTop: 12,
   },
 });

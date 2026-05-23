@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import {
     Animated,
     Easing,
+    ScrollView,
     StyleSheet,
     Text,
     TouchableOpacity,
@@ -132,7 +133,11 @@ export default function Sport() {
       <View style={[styles.responsiveWrapper, { maxWidth }]}>
         <OnboardingProgress current={4} />
 
-        <View style={styles.content}>
+        <ScrollView
+          style={styles.flex}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
           <Animated.View
             style={[styles.top, { opacity, transform: [{ translateY }] }]}
           >
@@ -153,15 +158,15 @@ export default function Sport() {
               ))}
             </View>
           </Animated.View>
+        </ScrollView>
 
-          <View style={styles.bottom}>
-            <OnboardingButton
-              label={t("onboarding.sport.button")}
-              onPress={handleContinue}
-              variant="primary"
-              disabled={!selected}
-            />
-          </View>
+        <View style={styles.bottom}>
+          <OnboardingButton
+            label={t("onboarding.sport.button")}
+            onPress={handleContinue}
+            variant="primary"
+            disabled={!selected}
+          />
         </View>
       </View>
     </SafeAreaView>
@@ -171,7 +176,8 @@ export default function Sport() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F5F0E8" },
   responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
-  content: { flex: 1, justifyContent: "space-between" },
+  flex: { flex: 1 },
+  scrollContent: { paddingBottom: 24 },
   top: { paddingHorizontal: 28, paddingTop: 40 },
   eyebrow: {
     fontSize: 13,
@@ -198,5 +204,5 @@ const styles = StyleSheet.create({
   cardSelected: { backgroundColor: "#2D1F0E" },
   cardLabel: { fontSize: 18, fontWeight: "600", color: "#6B5A40" },
   cardLabelSelected: { color: "#F5F0E8" },
-  bottom: { paddingHorizontal: 24, paddingBottom: 16 },
+  bottom: { paddingHorizontal: 24, paddingBottom: 32, paddingTop: 12 },
 });
