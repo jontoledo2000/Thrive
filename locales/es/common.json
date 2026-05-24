@@ -401,7 +401,12 @@
     "error_msg": "No se pudo cambiar el icono. Inténtalo de nuevo."
   },
   "paywall": {
-    "trial_warning": "Después de los 3 días gratuitos se cobrarán %{price}/año automáticamente. Cancela en cualquier momento antes de que termine la prueba para no ser cobrado."
+    "subscription_title": "Thrive Premium",
+    "per_year": "al año",
+    "monthly_equiv": "Solo %{price}/mes",
+    "trial_badge": "3 días gratis para nuevos suscriptores",
+    "trial_warning": "Después de los 3 días gratuitos se cobrarán %{price}/año automáticamente. Cancela antes de que termine la prueba para no ser cobrado.",
+    "cta": "Empezar →"
   },
   "premium": {
     "locked_sport": "Este deporte es exclusivo de Thrive Premium.",
