@@ -134,32 +134,39 @@ export default function PaywallModal() {
           <Ionicons name="close" size={20} color={theme.textMuted} />
         </TouchableOpacity>
 
-        <View style={styles.headerSection}>
-          <Text style={styles.headline}>{t("paywall.headline")}</Text>
-          <Text style={styles.subheadline}>{t("paywall.subheadline")}</Text>
-        </View>
+        <View style={styles.topContent}>
+          <View style={styles.headerSection}>
+            <Text style={styles.headline}>{t("paywall.headline")}</Text>
+            <Text style={styles.subheadline}>{t("paywall.subheadline")}</Text>
+          </View>
 
-        <View style={styles.featuresRow}>
-          {[
-            { icon: "🏃", label: t("paywall.feature_sports") },
-            { icon: "🔥", label: t("paywall.feature_modes") },
-            { icon: "⚡", label: t("paywall.feature_streak") },
-          ].map((feature, i) => (
-            <View key={i} style={styles.featurePill}>
-              <Text style={styles.featureIcon}>{feature.icon}</Text>
-              <Text style={styles.featureLabel}>{feature.label}</Text>
+          <View style={styles.benefitsCard}>
+            {[
+              t("paywall.bullet_sports"),
+              t("paywall.bullet_modes"),
+              t("paywall.bullet_personalization"),
+              t("paywall.bullet_saved"),
+            ].map((label, i) => (
+              <View key={i} style={styles.benefitRow}>
+                <View style={styles.checkCircle}>
+                  <Ionicons name="checkmark" size={15} color="#FFF5EE" />
+                </View>
+                <Text style={styles.benefitLabel}>{label}</Text>
+              </View>
+            ))}
+          </View>
+
+          <View style={styles.priceCard}>
+            <View style={styles.trialBadge}>
+              <Text style={styles.trialBadgeText}>{t("paywall.trial_short")}</Text>
             </View>
-          ))}
-        </View>
-
-        <View style={styles.priceSection}>
-          <Text style={styles.priceMain}>{priceString}</Text>
-          <Text style={styles.priceYear}>{t("paywall.per_year")}</Text>
-          <Text style={styles.priceMonthly}>
-            {t("paywall.monthly_equiv", { price: pricePerMonth })}
-          </Text>
-          <View style={styles.trialBadge}>
-            <Text style={styles.trialBadgeText}>{t("paywall.trial_badge")}</Text>
+            <View style={styles.priceRow}>
+              <Text style={styles.priceMain}>{priceString}</Text>
+              <Text style={styles.priceYear}>{t("paywall.per_year")}</Text>
+            </View>
+            <Text style={styles.priceMonthly}>
+              {t("paywall.monthly_equiv", { price: pricePerMonth })}
+            </Text>
           </View>
         </View>
 
@@ -228,88 +235,99 @@ const styles = StyleSheet.create({
     padding: 8,
     marginBottom: 4,
   },
-  headerSection: {
-    flex: 0.28,
+  topContent: {
+    flex: 1,
     justifyContent: "center",
+    gap: 20,
+  },
+  headerSection: {
+    alignItems: "center",
   },
   headline: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: "700",
     color: theme.text,
     textAlign: "center",
-    lineHeight: 34,
-    marginBottom: 10,
+    lineHeight: 32,
+    marginBottom: 8,
   },
   subheadline: {
     fontSize: 15,
     color: theme.textSecondary,
     textAlign: "center",
-    lineHeight: 22,
+    lineHeight: 21,
   },
-  featuresRow: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: 8,
-    flex: 0.15,
-    alignItems: "center",
-  },
-  featurePill: {
+  benefitsCard: {
     backgroundColor: theme.backgroundCard,
-    borderRadius: 20,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    alignItems: "center",
+    borderRadius: 18,
+    paddingVertical: 18,
+    paddingHorizontal: 18,
+    gap: 15,
+  },
+  benefitRow: {
     flexDirection: "row",
-    gap: 4,
+    alignItems: "center",
+    gap: 12,
   },
-  featureIcon: {
-    fontSize: 14,
-  },
-  featureLabel: {
-    fontSize: 12,
-    color: theme.textSecondary,
-    fontWeight: "500",
-  },
-  priceSection: {
-    flex: 0.32,
+  checkCircle: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: "#D4521C",
     alignItems: "center",
     justifyContent: "center",
   },
-  priceMain: {
-    fontSize: 56,
-    fontWeight: "800",
+  benefitLabel: {
+    flex: 1,
+    fontSize: 15,
+    fontWeight: "500",
     color: theme.text,
-    textAlign: "center",
-    lineHeight: 60,
   },
-  priceYear: {
-    fontSize: 16,
-    color: theme.textSecondary,
-    textAlign: "center",
-    marginTop: 2,
-  },
-  priceMonthly: {
-    fontSize: 13,
-    color: theme.textMuted,
-    textAlign: "center",
-    marginTop: 4,
+  priceCard: {
+    backgroundColor: "#FFFFFF",
+    borderRadius: 18,
+    paddingVertical: 18,
+    paddingHorizontal: 18,
+    alignItems: "center",
+    borderWidth: 1.5,
+    borderColor: "rgba(212, 82, 28, 0.35)",
+    gap: 6,
   },
   trialBadge: {
     backgroundColor: "rgba(212, 82, 28, 0.15)",
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 5,
-    marginTop: 10,
   },
   trialBadgeText: {
     fontSize: 12,
     color: "#D4521C",
-    fontWeight: "600",
+    fontWeight: "700",
+    letterSpacing: 0.3,
+  },
+  priceRow: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    gap: 8,
+    marginTop: 4,
+  },
+  priceMain: {
+    fontSize: 44,
+    fontWeight: "800",
+    color: theme.text,
+    lineHeight: 48,
+  },
+  priceYear: {
+    fontSize: 16,
+    color: theme.textSecondary,
+  },
+  priceMonthly: {
+    fontSize: 13,
+    color: theme.textMuted,
   },
   ctaSection: {
-    flex: 0.25,
-    justifyContent: "flex-end",
     gap: 10,
+    paddingTop: 16,
   },
   ctaButton: {
     backgroundColor: "#D4521C",
