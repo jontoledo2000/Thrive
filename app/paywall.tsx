@@ -14,7 +14,6 @@ import { useEffect, useRef, useState } from "react";
 import {
     Alert,
     Animated,
-    ScrollView,
     StyleSheet,
     Text,
     TouchableOpacity,
@@ -51,7 +50,7 @@ export default function PaywallModal() {
       }
     });
 
-    track('paywall_viewed', { source: 'in_app' });
+    track("paywall_viewed", { source: "in_app" });
 
     Animated.parallel([
       Animated.timing(fadeAnim, {
@@ -77,13 +76,13 @@ export default function PaywallModal() {
       return;
     }
     setLoading(true);
-    track('paywall_trial_started', { source: 'in_app' });
+    track("paywall_trial_started", { source: "in_app" });
     await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     try {
       const { customerInfo } = await Purchases.purchasePackage(pkg);
       if (customerInfo.entitlements.active["premium"]) {
         await Storage.setPremium(true);
-        track('paywall_purchase_completed', { source: 'in_app', price: priceString });
+        track("paywall_purchase_completed", { source: "in_app", price: priceString });
         router.back();
       }
     } catch (e: any) {
@@ -116,217 +115,235 @@ export default function PaywallModal() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={[styles.responsiveWrapper, { maxWidth }]}>
+    <SafeAreaView style={styles.safeArea}>
+      <Animated.View
+        style={[
+          styles.container,
+          { maxWidth, opacity: fadeAnim, transform: [{ translateY: slideAnim }] },
+        ]}
+      >
         <TouchableOpacity
-          style={styles.closeBtn}
+          style={styles.closeButton}
           onPress={() => {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-            track('paywall_skipped', { source: 'in_app' });
+            track("paywall_skipped", { source: "in_app" });
             router.back();
           }}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
-          <Ionicons name="close" size={24} color="#8B5E3C" />
+          <Ionicons name="close" size={20} color={theme.textMuted} />
         </TouchableOpacity>
 
-        <ScrollView
-          contentContainerStyle={styles.scroll}
-          showsVerticalScrollIndicator={false}
-        >
-          <Animated.View
-            style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}
+        <View style={styles.headerSection}>
+          <Text style={styles.headline}>{t("paywall.headline")}</Text>
+          <Text style={styles.subheadline}>{t("paywall.subheadline")}</Text>
+        </View>
+
+        <View style={styles.featuresRow}>
+          {[
+            { icon: "🏃", label: t("paywall.feature_sports") },
+            { icon: "🔥", label: t("paywall.feature_modes") },
+            { icon: "⚡", label: t("paywall.feature_streak") },
+          ].map((feature, i) => (
+            <View key={i} style={styles.featurePill}>
+              <Text style={styles.featureIcon}>{feature.icon}</Text>
+              <Text style={styles.featureLabel}>{feature.label}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={styles.priceSection}>
+          <Text style={styles.priceMain}>{priceString}</Text>
+          <Text style={styles.priceYear}>{t("paywall.per_year")}</Text>
+          <Text style={styles.priceMonthly}>
+            {t("paywall.monthly_equiv", { price: pricePerMonth })}
+          </Text>
+          <View style={styles.trialBadge}>
+            <Text style={styles.trialBadgeText}>{t("paywall.trial_badge")}</Text>
+          </View>
+        </View>
+
+        <View style={styles.ctaSection}>
+          <TouchableOpacity
+            style={[styles.ctaButton, loading && styles.ctaButtonDisabled]}
+            onPress={handleStartTrial}
+            disabled={loading}
+            activeOpacity={0.85}
           >
-            <Text style={styles.subscriptionTitle}>
-              {t("paywall.subscription_title")}
+            <Text style={styles.ctaText}>
+              {loading ? t("paywall.loading") : t("paywall.cta")}
             </Text>
+          </TouchableOpacity>
 
-            <Text style={styles.priceMain}>{priceString}</Text>
-            <Text style={styles.priceYear}>{t("paywall.per_year")}</Text>
+          <Text style={styles.legalText}>
+            {t("paywall.trial_warning", { price: priceString })}
+          </Text>
 
-            <Text style={styles.priceMonthly}>
-              {t("paywall.monthly_equiv", { price: pricePerMonth })}
-            </Text>
-
-            <View style={styles.benefitsList}>
-              {[
-                t("paywall.benefit_sports"),
-                t("paywall.benefit_modes"),
-                t("paywall.benefit_themes"),
-                t("paywall.benefit_icons"),
-                t("paywall.benefit_saved"),
-              ].map((benefit, i) => (
-                <View key={i} style={styles.benefitRow}>
-                  <Ionicons name="checkmark-circle" size={16} color="#D4521C" />
-                  <Text style={styles.benefitText}>{benefit}</Text>
-                </View>
-              ))}
-            </View>
-
-            <Text style={styles.trialBadge}>{t("paywall.trial_badge")}</Text>
-
-            <Text style={styles.trialWarning}>
-              {t("paywall.trial_warning", { price: priceString })}
-            </Text>
-
+          <View style={styles.legalLinks}>
             <TouchableOpacity
-              style={[styles.ctaBtn, loading && styles.ctaBtnDisabled]}
-              onPress={handleStartTrial}
-              disabled={loading}
-              activeOpacity={0.85}
+              onPress={() => Linking.openURL("https://project-tr21h.vercel.app/terms-en.html")}
+              hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
             >
-              <Text style={styles.ctaText}>
-                {loading
-                  ? t("onboarding.paywall.tl_loading")
-                  : t("paywall.cta")}
-              </Text>
+              <Text style={styles.legalLink}>{t("paywall.terms")}</Text>
             </TouchableOpacity>
-
-            <View style={styles.legalLinks}>
-              <TouchableOpacity
-                onPress={() => Linking.openURL("https://project-tr21h.vercel.app/terms-en.html")}
-                hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
-              >
-                <Text style={styles.legalLink}>{t("onboarding.paywall.tl_terms")}</Text>
-              </TouchableOpacity>
-              <Text style={styles.legalSeparator}> · </Text>
-              <TouchableOpacity
-                onPress={() => Linking.openURL("https://project-tr21h.vercel.app/privacy-en.html")}
-                hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
-              >
-                <Text style={styles.legalLink}>{t("onboarding.paywall.tl_privacy")}</Text>
-              </TouchableOpacity>
-            </View>
-
-            <View style={styles.footer}>
-              <TouchableOpacity onPress={handleRestore} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}>
-                <Text style={styles.footerLink}>
-                  {t("onboarding.paywall.restore")}
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </Animated.View>
-        </ScrollView>
-      </View>
+            <Text style={styles.legalSeparator}> · </Text>
+            <TouchableOpacity
+              onPress={() => Linking.openURL("https://project-tr21h.vercel.app/privacy-en.html")}
+              hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+            >
+              <Text style={styles.legalLink}>{t("paywall.privacy")}</Text>
+            </TouchableOpacity>
+            <Text style={styles.legalSeparator}> · </Text>
+            <TouchableOpacity onPress={handleRestore} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}>
+              <Text style={styles.legalLink}>{t("paywall.restore")}</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Animated.View>
     </SafeAreaView>
   );
 }
 
 const theme = {
+  background: "#F5F0E8",
+  backgroundCard: "#E8DCC8",
+  text: "#2D1F0E",
   textSecondary: "#6B5A40",
+  textMuted: "#8B5E3C",
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#F5F0E8" },
-  responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
-  scroll: { paddingHorizontal: 28, paddingBottom: 40, paddingTop: 24 },
-  closeBtn: {
-    marginTop: 12,
-    marginLeft: 20,
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: "#E8DCC8",
+  safeArea: { flex: 1, backgroundColor: theme.background },
+  container: {
+    flex: 1,
+    width: "100%",
+    alignSelf: "center",
+    paddingHorizontal: 24,
+    justifyContent: "space-between",
+    paddingBottom: 16,
+    paddingTop: 8,
+  },
+  closeButton: {
+    alignSelf: "flex-end",
+    padding: 8,
+    marginBottom: 4,
+  },
+  headerSection: {
+    flex: 0.28,
+    justifyContent: "center",
+  },
+  headline: {
+    fontSize: 28,
+    fontWeight: "700",
+    color: theme.text,
+    textAlign: "center",
+    lineHeight: 34,
+    marginBottom: 10,
+  },
+  subheadline: {
+    fontSize: 15,
+    color: theme.textSecondary,
+    textAlign: "center",
+    lineHeight: 22,
+  },
+  featuresRow: {
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 8,
+    flex: 0.15,
+    alignItems: "center",
+  },
+  featurePill: {
+    backgroundColor: theme.backgroundCard,
+    borderRadius: 20,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    alignItems: "center",
+    flexDirection: "row",
+    gap: 4,
+  },
+  featureIcon: {
+    fontSize: 14,
+  },
+  featureLabel: {
+    fontSize: 12,
+    color: theme.textSecondary,
+    fontWeight: "500",
+  },
+  priceSection: {
+    flex: 0.32,
     alignItems: "center",
     justifyContent: "center",
   },
-  subscriptionTitle: {
-    fontSize: 16,
-    fontWeight: "500",
-    color: "#8B5E3C",
-    textAlign: "center",
-    marginBottom: 8,
-  },
   priceMain: {
-    fontSize: 64,
+    fontSize: 56,
     fontWeight: "800",
-    color: "#2D1F0E",
+    color: theme.text,
     textAlign: "center",
-    lineHeight: 70,
+    lineHeight: 60,
   },
   priceYear: {
-    fontSize: 18,
-    fontWeight: "400",
-    color: "#6B5A40",
+    fontSize: 16,
+    color: theme.textSecondary,
     textAlign: "center",
-    marginBottom: 8,
+    marginTop: 2,
   },
   priceMonthly: {
     fontSize: 13,
-    color: "#8B5E3C",
+    color: theme.textMuted,
     textAlign: "center",
-    marginBottom: 12,
-  },
-  benefitsList: {
-    marginVertical: 16,
-    gap: 8,
-    alignSelf: "center",
-    width: "100%",
-    maxWidth: 320,
-  },
-  benefitRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  benefitText: {
-    fontSize: 14,
-    color: theme.textSecondary,
-    flex: 1,
+    marginTop: 4,
   },
   trialBadge: {
+    backgroundColor: "rgba(212, 82, 28, 0.15)",
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+    marginTop: 10,
+  },
+  trialBadgeText: {
     fontSize: 12,
-    color: "#8B5E3C",
-    textAlign: "center",
-    marginBottom: 8,
-    fontStyle: "italic",
+    color: "#D4521C",
+    fontWeight: "600",
   },
-  trialWarning: {
-    fontSize: 11,
-    color: "#8B5E3C",
-    textAlign: "center",
-    lineHeight: 16,
-    paddingHorizontal: 16,
-    marginBottom: 20,
+  ctaSection: {
+    flex: 0.25,
+    justifyContent: "flex-end",
+    gap: 10,
   },
-  ctaBtn: {
+  ctaButton: {
     backgroundColor: "#D4521C",
-    borderRadius: 50,
-    paddingVertical: 18,
+    borderRadius: 16,
+    padding: 17,
     alignItems: "center",
-    marginBottom: 20,
   },
-  ctaBtnDisabled: {
+  ctaButtonDisabled: {
     backgroundColor: "#C8A882",
   },
   ctaText: {
     fontSize: 17,
     fontWeight: "700",
     color: "#FFF5EE",
-    letterSpacing: 0.4,
+    letterSpacing: 0.3,
+  },
+  legalText: {
+    fontSize: 11,
+    color: theme.textMuted,
+    textAlign: "center",
+    lineHeight: 15,
   },
   legalLinks: {
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: 16,
   },
   legalLink: {
-    fontSize: 13,
-    color: "#8B5E3C",
+    fontSize: 11,
+    color: theme.textMuted,
     textDecorationLine: "underline",
   },
   legalSeparator: {
-    fontSize: 13,
-    color: "#D4C5A9",
-  },
-  footer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  footerLink: {
-    fontSize: 12,
-    color: "#C8A882",
+    fontSize: 11,
+    color: theme.textMuted,
   },
 });
