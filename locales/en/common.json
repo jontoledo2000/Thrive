@@ -406,7 +406,12 @@
     "monthly_equiv": "Only %{price}/month",
     "trial_badge": "3-day free trial for new subscribers",
     "trial_warning": "After the 3-day free trial, %{price}/year will be automatically charged. Cancel before the trial ends to avoid being charged.",
-    "cta": "Get Started →"
+    "cta": "Get Started →",
+    "benefit_sports": "All sports — Running, Gym, Yoga, Cycling, Crossfit, Pilates",
+    "benefit_modes": "4 motivation modes — Calm, Drive, Humor, Military",
+    "benefit_themes": "Light, dark and automatic themes",
+    "benefit_icons": "9 alternative app icons to personalize",
+    "benefit_saved": "Unlimited saved quotes"
   },
   "premium": {
     "locked_sport": "This sport is exclusive to Thrive Premium.",

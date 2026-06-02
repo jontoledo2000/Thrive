@@ -406,7 +406,12 @@
     "monthly_equiv": "Solo %{price}/mes",
     "trial_badge": "3 días gratis para nuevos suscriptores",
     "trial_warning": "Después de los 3 días gratuitos se cobrarán %{price}/año automáticamente. Cancela antes de que termine la prueba para no ser cobrado.",
-    "cta": "Empezar →"
+    "cta": "Empezar →",
+    "benefit_sports": "Todos los deportes — Running, Gym, Yoga, Ciclismo, Crossfit, Pilates",
+    "benefit_modes": "4 modos de motivación — Calma, Impulso, Humor, Militar",
+    "benefit_themes": "Temas claro, oscuro y automático",
+    "benefit_icons": "9 iconos alternativos para personalizar la app",
+    "benefit_saved": "Frases guardadas ilimitadas"
   },
   "premium": {
     "locked_sport": "Este deporte es exclusivo de Thrive Premium.",

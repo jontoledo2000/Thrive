@@ -10,6 +10,7 @@ import {
     restorePurchases,
 } from "@/src/revenue";
 import { Storage } from "@/src/storage";
+import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import * as Linking from "expo-linking";
 import { useRouter } from "expo-router";
@@ -178,6 +179,21 @@ export default function OnboardingPaywall() {
               {t("paywall.monthly_equiv", { price: pricePerMonth })}
             </Text>
 
+            <View style={styles.benefitsList}>
+              {[
+                t("paywall.benefit_sports"),
+                t("paywall.benefit_modes"),
+                t("paywall.benefit_themes"),
+                t("paywall.benefit_icons"),
+                t("paywall.benefit_saved"),
+              ].map((benefit, i) => (
+                <View key={i} style={styles.benefitRow}>
+                  <Ionicons name="checkmark-circle" size={16} color="#D4521C" />
+                  <Text style={styles.benefitText}>{benefit}</Text>
+                </View>
+              ))}
+            </View>
+
             <Text style={styles.trialBadge}>{t("paywall.trial_badge")}</Text>
 
             <Text style={styles.trialWarning}>
@@ -227,6 +243,10 @@ export default function OnboardingPaywall() {
   );
 }
 
+const theme = {
+  textSecondary: "#6B5A40",
+};
+
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F5F0E8" },
   responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
@@ -257,6 +277,23 @@ const styles = StyleSheet.create({
     color: "#8B5E3C",
     textAlign: "center",
     marginBottom: 12,
+  },
+  benefitsList: {
+    marginVertical: 16,
+    gap: 8,
+    alignSelf: "center",
+    width: "100%",
+    maxWidth: 320,
+  },
+  benefitRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  benefitText: {
+    fontSize: 14,
+    color: theme.textSecondary,
+    flex: 1,
   },
   trialBadge: {
     fontSize: 12,
