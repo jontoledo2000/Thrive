@@ -157,11 +157,6 @@ export default function OnboardingPaywall() {
     }
   }
 
-  async function handleContinueWithoutPremium() {
-    track("paywall_skipped", { source: "onboarding" });
-    await finishOnboarding(false);
-  }
-
   return (
     <SafeAreaView style={styles.safeArea}>
       <Animated.View
@@ -241,13 +236,6 @@ export default function OnboardingPaywall() {
               <Text style={styles.legalLink}>{t("paywall.restore")}</Text>
             </TouchableOpacity>
           </View>
-
-          <TouchableOpacity
-            onPress={handleContinueWithoutPremium}
-            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-          >
-            <Text style={styles.skipLink}>{t("paywall.skip")}</Text>
-          </TouchableOpacity>
         </View>
       </Animated.View>
     </SafeAreaView>
@@ -401,10 +389,5 @@ const styles = StyleSheet.create({
   legalSeparator: {
     fontSize: 11,
     color: theme.textMuted,
-  },
-  skipLink: {
-    fontSize: 12,
-    color: theme.textMuted,
-    textAlign: "center",
   },
 });

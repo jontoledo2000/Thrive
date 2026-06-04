@@ -53,17 +53,16 @@ const TUTORIAL_STEPS = [
     titleKey: "train_title",
     descriptionKey: "train_desc",
     arrowDirection: "up" as const,
-    // Arrow centered under the button (button center ~55px from right)
+    // Arrow + highlight positions are overridden at render time to track the
+    // safe-area inset (button top = insets.top + 8). See trainTutorialStep below.
     arrowPosition: { top: 116, right: 48 },
     tooltipPosition: "top" as const,
-    // Button: paddingH 20 each side + text ~65px ≈ 105px wide, paddingV 10 each + text ~20px ≈ 40px tall
-    // Header paddingTop 60, paddingHorizontal 24 → button top ≈ 60, right edge ≈ 24
     highlightPosition: {
-      top: 58,
-      right: 22,
-      width: 108,
-      height: 40,
-      borderRadius: 20,
+      top: 84,
+      right: 18,
+      width: 112,
+      height: 48,
+      borderRadius: 24,
     },
   },
   {
@@ -1073,7 +1072,24 @@ export default function HomeScreen() {
       {/* FIRST-TIME TUTORIAL — inside wrapper so its absolute positions match the centered iPad layout */}
       {showTutorial && (
         <TutorialOverlay
-          step={TUTORIAL_STEPS[tutorialStep]}
+          step={(() => {
+            const s = TUTORIAL_STEPS[tutorialStep];
+            // The train button lives in the header at top = insets.top + 8 with
+            // height ≈ 44. Track that inset so the highlight wraps the button
+            // instead of landing below it.
+            if (s.id === "train") {
+              const buttonTop = insets.top + 8;
+              return {
+                ...s,
+                arrowPosition: { top: buttonTop + 52, right: 48 },
+                highlightPosition: {
+                  ...s.highlightPosition,
+                  top: buttonTop - 4,
+                },
+              };
+            }
+            return s;
+          })()}
           stepIndex={tutorialStep}
           totalSteps={TUTORIAL_STEPS.length}
           onNext={nextStep}
