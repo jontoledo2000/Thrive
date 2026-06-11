@@ -121,7 +121,7 @@ export default function Sport() {
     await OnboardingSession.setSport(selected);
     track('onboarding_sport_selected', { sport: selected });
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    router.replace("/onboarding/05-barrier");
+    router.replace("/onboarding/05-age");
   }
 
   const eyebrow = userName

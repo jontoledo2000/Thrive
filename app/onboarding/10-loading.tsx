@@ -4,11 +4,28 @@ import { t } from "@/src/i18n";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { Animated, Easing, StyleSheet, Text, View } from "react-native";
+import {
+    Animated,
+    Easing,
+    StyleSheet,
+    Text,
+    TouchableWithoutFeedback,
+    View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const STEP_KEYS = ["step_1", "step_2", "step_3", "step_4"] as const;
-const STEP_TIMINGS = [800, 1800, 2900, 4000];
+const STEP_KEYS = [
+  "step_sport",
+  "step_age",
+  "step_gender",
+  "step_goal",
+  "step_frequency",
+  "step_barrier",
+  "step_profile",
+] as const;
+// Evenly distributed across the ~3s window
+const STEP_TIMINGS = [300, 700, 1100, 1500, 1900, 2300, 2700];
+const TOTAL_MS = 3000;
 
 function CheckItem({ label, visible }: { label: string; visible: boolean }) {
   const opacity = useRef(new Animated.Value(0)).current;
@@ -21,12 +38,12 @@ function CheckItem({ label, visible }: { label: string; visible: boolean }) {
       Animated.parallel([
         Animated.timing(opacity, {
           toValue: 1,
-          duration: 300,
+          duration: 250,
           useNativeDriver: true,
         }),
         Animated.timing(translateX, {
           toValue: 0,
-          duration: 300,
+          duration: 250,
           easing: Easing.out(Easing.quad),
           useNativeDriver: true,
         }),
@@ -57,13 +74,23 @@ export default function Loading() {
   const circlePulse = useRef(new Animated.Value(1)).current;
   const doneOpacity = useRef(new Animated.Value(0)).current;
 
+  const navigated = useRef(false);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  function goNext() {
+    if (navigated.current) return;
+    navigated.current = true;
+    timers.current.forEach(clearTimeout);
+    router.replace("/onboarding/11-summary");
+  }
+
   useEffect(() => {
-    track('onboarding_loading_viewed');
+    track("onboarding_loading_viewed");
 
     // Progress counter
     Animated.timing(animatedProgress, {
       toValue: 100,
-      duration: 5000,
+      duration: TOTAL_MS,
       easing: Easing.inOut(Easing.quad),
       useNativeDriver: false,
     }).start();
@@ -77,13 +104,13 @@ export default function Loading() {
       Animated.sequence([
         Animated.timing(circlePulse, {
           toValue: 1.04,
-          duration: 800,
+          duration: 700,
           easing: Easing.inOut(Easing.sin),
           useNativeDriver: true,
         }),
         Animated.timing(circlePulse, {
           toValue: 1,
-          duration: 800,
+          duration: 700,
           easing: Easing.inOut(Easing.sin),
           useNativeDriver: true,
         }),
@@ -104,55 +131,62 @@ export default function Loading() {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       Animated.timing(doneOpacity, {
         toValue: 1,
-        duration: 400,
+        duration: 300,
         useNativeDriver: true,
       }).start();
-    }, 4800);
+    }, TOTAL_MS - 200);
 
     // Navigate
-    const navTimer = setTimeout(() => {
-      router.replace("/onboarding/08-summary");
-    }, 5400);
+    const navTimer = setTimeout(goNext, TOTAL_MS + 400);
+
+    timers.current = [...stepTimers, doneTimer, navTimer];
 
     return () => {
       animatedProgress.removeListener(listener);
-      stepTimers.forEach(clearTimeout);
-      clearTimeout(doneTimer);
-      clearTimeout(navTimer);
+      timers.current.forEach(clearTimeout);
     };
   }, []);
 
+  function handleSkip() {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    goNext();
+  }
+
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={[styles.responsiveWrapper, { maxWidth }]}>
-      <View style={styles.content}>
-        <Animated.View
-          style={[
-            styles.circleWrapper,
-            { transform: [{ scale: circlePulse }] },
-          ]}
-        >
-          <View style={styles.circle}>
-            <Text style={styles.percentage}>{progress}%</Text>
+    <TouchableWithoutFeedback onPress={handleSkip}>
+      <SafeAreaView style={styles.container}>
+        <View style={[styles.responsiveWrapper, { maxWidth }]}>
+          <View style={styles.content}>
+            <Animated.View
+              style={[
+                styles.circleWrapper,
+                { transform: [{ scale: circlePulse }] },
+              ]}
+            >
+              <View style={styles.circle}>
+                <Text style={styles.percentage}>{progress}%</Text>
+              </View>
+            </Animated.View>
+
+            <View style={styles.steps}>
+              {STEP_KEYS.map((key, i) => (
+                <CheckItem
+                  key={key}
+                  label={t(`onboarding.loading.${key}`)}
+                  visible={visibleSteps > i}
+                />
+              ))}
+            </View>
+
+            <Animated.Text style={[styles.done, { opacity: doneOpacity }]}>
+              {t("onboarding.loading.done")}
+            </Animated.Text>
           </View>
-        </Animated.View>
 
-        <View style={styles.steps}>
-          {STEP_KEYS.map((key, i) => (
-            <CheckItem
-              key={key}
-              label={t(`onboarding.loading.${key}`)}
-              visible={visibleSteps > i}
-            />
-          ))}
+          <Text style={styles.hint}>{t("onboarding.loading.tap_skip")}</Text>
         </View>
-
-        <Animated.Text style={[styles.done, { opacity: doneOpacity }]}>
-          {t("onboarding.loading.done")}
-        </Animated.Text>
-      </View>
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </TouchableWithoutFeedback>
   );
 }
 
@@ -173,7 +207,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
   },
   circleWrapper: {
-    marginBottom: 48,
+    marginBottom: 40,
   },
   circle: {
     width: 180,
@@ -192,7 +226,7 @@ const styles = StyleSheet.create({
   },
   steps: {
     width: "100%",
-    gap: 12,
+    gap: 11,
   },
   checkItem: {
     flexDirection: "row",
@@ -217,9 +251,15 @@ const styles = StyleSheet.create({
     color: "#6B5A40",
   },
   done: {
-    marginTop: 28,
+    marginTop: 24,
     fontSize: 16,
     fontWeight: "500",
     color: "#2D1F0E",
+  },
+  hint: {
+    fontSize: 13,
+    color: "#C8A882",
+    textAlign: "center",
+    paddingBottom: 28,
   },
 });

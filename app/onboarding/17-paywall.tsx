@@ -1,4 +1,6 @@
+import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { identify, track } from "@/src/analytics";
+import { setAppIcon, type AppIconId } from "@/src/appIcon";
 import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
@@ -10,7 +12,6 @@ import {
     restorePurchases,
 } from "@/src/revenue";
 import { Storage } from "@/src/storage";
-import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import * as Linking from "expo-linking";
 import { useRouter } from "expo-router";
@@ -32,7 +33,6 @@ export default function OnboardingPaywall() {
   const [pkg, setPkg] = useState<PurchasesPackage | null>(null);
   const [loading, setLoading] = useState(false);
   const [priceString, setPriceString] = useState("19,99€");
-  const [pricePerMonth, setPricePerMonth] = useState("1,67€");
 
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(24)).current;
@@ -42,16 +42,6 @@ export default function OnboardingPaywall() {
       if (p) {
         setPkg(p);
         setPriceString(p.product.priceString);
-
-        const monthlyPrice = p.product.price / 12;
-        const currencyCode = p.product.currencyCode ?? "EUR";
-        const formatted = new Intl.NumberFormat(undefined, {
-          style: "currency",
-          currency: currencyCode,
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        }).format(monthlyPrice);
-        setPricePerMonth(formatted);
       }
     });
 
@@ -112,7 +102,18 @@ export default function OnboardingPaywall() {
     await Storage.setLastOpen(new Date().toISOString());
     await Storage.setTotalViews(0);
 
-    if (!hasPremium) {
+    // Apply visual preferences chosen in 14-style.
+    const preferredTheme = await OnboardingSession.getPreferredTheme();
+    const preferredIcon = await OnboardingSession.getPreferredIcon();
+
+    if (hasPremium) {
+      if (preferredTheme === "light" || preferredTheme === "dark" || preferredTheme === "system") {
+        await Storage.setColorScheme(preferredTheme);
+      }
+      if (preferredIcon) {
+        await setAppIcon(preferredIcon as AppIconId);
+      }
+    } else {
       await Storage.setColorScheme("system");
       await Storage.setSelectedIcon("default");
     }
@@ -157,8 +158,33 @@ export default function OnboardingPaywall() {
     }
   }
 
+  const TIMELINE = [
+    {
+      day: t("onboarding.paywall.tl_today"),
+      icon: "🔓",
+      title: t("onboarding.paywall.tl_today_title"),
+      desc: t("onboarding.paywall.tl_today_desc"),
+      active: true,
+    },
+    {
+      day: t("onboarding.paywall.tl_day2"),
+      icon: "🔔",
+      title: t("onboarding.paywall.tl_day2_title"),
+      desc: t("onboarding.paywall.tl_day2_desc"),
+      active: false,
+    },
+    {
+      day: t("onboarding.paywall.tl_day4"),
+      icon: "✨",
+      title: t("onboarding.paywall.tl_day4_title"),
+      desc: t("onboarding.paywall.tl_day4_desc", { price: priceString }),
+      active: false,
+    },
+  ];
+
   return (
     <SafeAreaView style={styles.safeArea}>
+      <OnboardingProgress current={17} />
       <Animated.View
         style={[
           styles.container,
@@ -167,38 +193,48 @@ export default function OnboardingPaywall() {
       >
         <View style={styles.topContent}>
           <View style={styles.headerSection}>
-            <Text style={styles.headline}>{t("paywall.headline")}</Text>
-            <Text style={styles.subheadline}>{t("paywall.subheadline")}</Text>
-          </View>
-
-          <View style={styles.benefitsCard}>
-            {[
-              t("paywall.bullet_sports"),
-              t("paywall.bullet_modes"),
-              t("paywall.bullet_personalization"),
-              t("paywall.bullet_saved"),
-            ].map((label, i) => (
-              <View key={i} style={styles.benefitRow}>
-                <View style={styles.checkCircle}>
-                  <Ionicons name="checkmark" size={15} color="#FFF5EE" />
-                </View>
-                <Text style={styles.benefitLabel}>{label}</Text>
-              </View>
-            ))}
-          </View>
-
-          <View style={styles.priceCard}>
-            <View style={styles.trialBadge}>
-              <Text style={styles.trialBadgeText}>{t("paywall.trial_short")}</Text>
-            </View>
-            <View style={styles.priceRow}>
-              <Text style={styles.priceMain}>{priceString}</Text>
-              <Text style={styles.priceYear}>{t("paywall.per_year")}</Text>
-            </View>
-            <Text style={styles.priceMonthly}>
-              {t("paywall.monthly_equiv", { price: pricePerMonth })}
+            <Text style={styles.headline}>{t("onboarding.paywall.headline")}</Text>
+            <Text style={styles.subheadline}>
+              {t("onboarding.paywall.subheadline")}
             </Text>
           </View>
+
+          <View style={styles.timeline}>
+            {TIMELINE.map((step, i) => {
+              const isLast = i === TIMELINE.length - 1;
+              return (
+                <View key={i} style={styles.timelineRow}>
+                  <View style={styles.timelineMarker}>
+                    <View
+                      style={[
+                        styles.dot,
+                        step.active ? styles.dotActive : styles.dotFuture,
+                      ]}
+                    >
+                      <Text style={styles.dotIcon}>{step.icon}</Text>
+                    </View>
+                    {!isLast && <View style={styles.line} />}
+                  </View>
+                  <View style={styles.timelineContent}>
+                    <Text
+                      style={[
+                        styles.timelineDay,
+                        step.active && styles.timelineDayActive,
+                      ]}
+                    >
+                      {step.day}
+                    </Text>
+                    <Text style={styles.timelineTitle}>{step.title}</Text>
+                    <Text style={styles.timelineDesc}>{step.desc}</Text>
+                  </View>
+                </View>
+              );
+            })}
+          </View>
+
+          <Text style={styles.priceNote}>
+            {t("onboarding.paywall.after_trial", { price: priceString })}
+          </Text>
         </View>
 
         <View style={styles.ctaSection}>
@@ -209,13 +245,9 @@ export default function OnboardingPaywall() {
             activeOpacity={0.85}
           >
             <Text style={styles.ctaText}>
-              {loading ? t("paywall.loading") : t("paywall.cta")}
+              {loading ? t("paywall.loading") : t("onboarding.paywall.cta")}
             </Text>
           </TouchableOpacity>
-
-          <Text style={styles.legalText}>
-            {t("paywall.trial_warning", { price: priceString })}
-          </Text>
 
           <View style={styles.legalLinks}>
             <TouchableOpacity
@@ -244,7 +276,6 @@ export default function OnboardingPaywall() {
 
 const theme = {
   background: "#F5F0E8",
-  backgroundCard: "#E8DCC8",
   text: "#2D1F0E",
   textSecondary: "#6B5A40",
   textMuted: "#8B5E3C",
@@ -264,17 +295,17 @@ const styles = StyleSheet.create({
   topContent: {
     flex: 1,
     justifyContent: "center",
-    gap: 20,
+    gap: 28,
   },
   headerSection: {
     alignItems: "center",
   },
   headline: {
-    fontSize: 26,
+    fontSize: 27,
     fontWeight: "700",
     color: theme.text,
     textAlign: "center",
-    lineHeight: 32,
+    lineHeight: 33,
     marginBottom: 8,
   },
   subheadline: {
@@ -283,77 +314,75 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 21,
   },
-  benefitsCard: {
-    backgroundColor: theme.backgroundCard,
-    borderRadius: 18,
-    paddingVertical: 18,
-    paddingHorizontal: 18,
-    gap: 15,
+  timeline: {
+    paddingHorizontal: 4,
   },
-  benefitRow: {
+  timelineRow: {
     flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
+    gap: 16,
   },
-  checkCircle: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: "#D4521C",
+  timelineMarker: {
+    alignItems: "center",
+    width: 48,
+  },
+  dot: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     alignItems: "center",
     justifyContent: "center",
   },
-  benefitLabel: {
+  dotActive: {
+    backgroundColor: "#D4521C",
+  },
+  dotFuture: {
+    backgroundColor: "transparent",
+    borderWidth: 2,
+    borderColor: "#D4521C",
+  },
+  dotIcon: { fontSize: 20 },
+  line: {
     flex: 1,
-    fontSize: 15,
-    fontWeight: "500",
-    color: theme.text,
+    width: 2,
+    minHeight: 22,
+    backgroundColor: "#D4521C",
+    marginVertical: 4,
   },
-  priceCard: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 18,
-    paddingVertical: 18,
-    paddingHorizontal: 18,
-    alignItems: "center",
-    borderWidth: 1.5,
-    borderColor: "rgba(212, 82, 28, 0.35)",
-    gap: 6,
+  timelineContent: {
+    flex: 1,
+    paddingBottom: 24,
+    paddingTop: 4,
   },
-  trialBadge: {
-    backgroundColor: "rgba(212, 82, 28, 0.15)",
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-  },
-  trialBadgeText: {
+  timelineDay: {
     fontSize: 12,
-    color: "#D4521C",
     fontWeight: "700",
-    letterSpacing: 0.3,
+    color: theme.textMuted,
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+    marginBottom: 3,
   },
-  priceRow: {
-    flexDirection: "row",
-    alignItems: "baseline",
-    gap: 8,
-    marginTop: 4,
+  timelineDayActive: {
+    color: "#D4521C",
   },
-  priceMain: {
-    fontSize: 44,
-    fontWeight: "800",
+  timelineTitle: {
+    fontSize: 17,
+    fontWeight: "700",
     color: theme.text,
-    lineHeight: 48,
+    marginBottom: 4,
   },
-  priceYear: {
-    fontSize: 16,
+  timelineDesc: {
+    fontSize: 14,
     color: theme.textSecondary,
+    lineHeight: 20,
   },
-  priceMonthly: {
+  priceNote: {
     fontSize: 13,
     color: theme.textMuted,
+    textAlign: "center",
   },
   ctaSection: {
-    gap: 10,
-    paddingTop: 16,
+    gap: 12,
+    paddingTop: 8,
   },
   ctaButton: {
     backgroundColor: "#D4521C",
@@ -369,12 +398,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#FFF5EE",
     letterSpacing: 0.3,
-  },
-  legalText: {
-    fontSize: 11,
-    color: theme.textMuted,
-    textAlign: "center",
-    lineHeight: 15,
   },
   legalLinks: {
     flexDirection: "row",
