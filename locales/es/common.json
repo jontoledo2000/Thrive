@@ -323,6 +323,12 @@
     "widget_lock": "Widget bloqueo",
     "reminders": "Recordatorios",
     "app_icon": "Icono app",
+    "restore_purchases": "Restaurar compras",
+    "restore_success_title": "¡Compra restaurada!",
+    "restore_success_message": "Tu suscripción premium ha sido activada.",
+    "restore_none_title": "Sin compras",
+    "restore_none_message": "No encontramos ninguna compra activa asociada a tu cuenta.",
+    "restore_error": "No se pudo restaurar. Inténtalo de nuevo.",
     "languages": {
       "es": "Español",
       "en": "English"
@@ -399,7 +405,8 @@
     "version": "Versión"
   },
   "common": {
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "error": "Error"
   },
   "reminders": {
     "permission_alert_title": "Notificaciones desactivadas",

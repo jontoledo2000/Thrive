@@ -15,6 +15,8 @@ import * as Linking from "expo-linking";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
+    ActivityIndicator,
+    Alert,
     Animated,
     Dimensions,
     Keyboard,
@@ -28,6 +30,7 @@ import {
     TouchableOpacity,
     View
 } from "react-native";
+import Purchases from "react-native-purchases";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const { width: screenWidth } = Dimensions.get("window");
@@ -249,6 +252,7 @@ export default function Settings() {
   const [streak, setStreak] = useState(0);
   const [userName, setUserName] = useState("");
   const [language, setLanguage] = useState<LangKey>("es");
+  const [restoringPurchases, setRestoringPurchases] = useState(false);
 
   const [sportSheetVisible, setSportSheetVisible] = useState(false);
   const [modeSheetVisible, setModeSheetVisible] = useState(false);
@@ -553,6 +557,51 @@ export default function Settings() {
             );
           })}
         </View>
+
+        {/* Restaurar compras — solo para usuarios no premium */}
+        {!isPremium && (
+          <TouchableOpacity
+            style={[
+              styles.restoreButton,
+              { backgroundColor: theme.backgroundCard, borderColor: theme.border },
+            ]}
+            onPress={async () => {
+              try {
+                setRestoringPurchases(true);
+                const customerInfo = await Purchases.restorePurchases();
+                if (customerInfo.entitlements.active["premium"]) {
+                  await Storage.setPremium(true);
+                  refreshPremium();
+                  Alert.alert(
+                    t("settings.restore_success_title") as string,
+                    t("settings.restore_success_message") as string,
+                  );
+                } else {
+                  Alert.alert(
+                    t("settings.restore_none_title") as string,
+                    t("settings.restore_none_message") as string,
+                  );
+                }
+              } catch (e) {
+                Alert.alert(
+                  t("common.error") as string,
+                  t("settings.restore_error") as string,
+                );
+              } finally {
+                setRestoringPurchases(false);
+              }
+            }}
+            activeOpacity={0.7}
+          >
+            {restoringPurchases ? (
+              <ActivityIndicator size="small" color={theme.textMuted} />
+            ) : (
+              <Text style={[styles.restoreText, { color: theme.textMuted }]}>
+                {t("settings.restore_purchases") as string}
+              </Text>
+            )}
+          </TouchableOpacity>
+        )}
 
         {/* Configuración */}
         <Text style={[styles.sectionHeader, { color: theme.textMuted }]}>
@@ -966,6 +1015,17 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 10,
     marginHorizontal: 20,
+  },
+  restoreButton: {
+    marginHorizontal: 20,
+    marginTop: 8,
+    padding: 14,
+    borderRadius: 12,
+    alignItems: "center",
+    borderWidth: 0.5,
+  },
+  restoreText: {
+    fontSize: 13,
   },
   quickCard: {
     height: 90,

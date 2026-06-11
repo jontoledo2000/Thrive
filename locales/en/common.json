@@ -323,6 +323,12 @@
     "widget_lock": "Lock widget",
     "reminders": "Reminders",
     "app_icon": "App icon",
+    "restore_purchases": "Restore purchases",
+    "restore_success_title": "Purchase restored!",
+    "restore_success_message": "Your premium subscription has been activated.",
+    "restore_none_title": "No purchases found",
+    "restore_none_message": "We couldn't find any active purchases associated with your account.",
+    "restore_error": "Could not restore. Please try again.",
     "languages": {
       "es": "Español",
       "en": "English"
@@ -399,7 +405,8 @@
     "version": "Version"
   },
   "common": {
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "error": "Error"
   },
   "reminders": {
     "permission_alert_title": "Notifications disabled",
