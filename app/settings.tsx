@@ -742,7 +742,7 @@ export default function Settings() {
               {t("profile.version") as string}
             </Text>
             <Text style={[styles.configValue, { color: theme.textMuted }]}>
-              1.0.0
+              1.0.3
             </Text>
           </View>
         </View>
