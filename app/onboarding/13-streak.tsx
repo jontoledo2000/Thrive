@@ -171,13 +171,13 @@ export default function Streak() {
 
   function handleContinue() {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace("/onboarding/13-graph");
+    router.replace("/onboarding/14-graph");
   }
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={[styles.responsiveWrapper, { maxWidth }]}>
-      <OnboardingProgress current={12} />
+      <OnboardingProgress current={13} />
 
       <View style={styles.content}>
         {/* Circle + aura */}

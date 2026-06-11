@@ -103,13 +103,13 @@ export default function Trial() {
 
   function handleStart() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    router.replace("/onboarding/16-notification");
+    router.replace("/onboarding/17-notification");
   }
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={[styles.responsiveWrapper, { maxWidth }]}>
-        <OnboardingProgress current={15} fillColor="#D4521C" trackColor="#3A3226" />
+        <OnboardingProgress current={16} fillColor="#D4521C" trackColor="#3A3226" />
 
         <View style={styles.content}>
           <Animated.View

@@ -77,7 +77,7 @@ export default function Style() {
     await OnboardingSession.setPreferredTheme(theme);
     await OnboardingSession.setPreferredIcon(icon);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    router.replace("/onboarding/15-trial");
+    router.replace("/onboarding/16-trial");
   }
 
   const heading = userName
@@ -87,7 +87,7 @@ export default function Style() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={[styles.responsiveWrapper, { maxWidth }]}>
-        <OnboardingProgress current={14} />
+        <OnboardingProgress current={15} />
 
         <ScrollView
           style={styles.flex}

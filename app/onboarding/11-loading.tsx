@@ -81,7 +81,7 @@ export default function Loading() {
     if (navigated.current) return;
     navigated.current = true;
     timers.current.forEach(clearTimeout);
-    router.replace("/onboarding/11-summary");
+    router.replace("/onboarding/12-summary");
   }
 
   useEffect(() => {

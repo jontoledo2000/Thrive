@@ -102,7 +102,7 @@ export default function OnboardingPaywall() {
     await Storage.setLastOpen(new Date().toISOString());
     await Storage.setTotalViews(0);
 
-    // Apply visual preferences chosen in 14-style.
+    // Apply visual preferences chosen in 15-style.
     const preferredTheme = await OnboardingSession.getPreferredTheme();
     const preferredIcon = await OnboardingSession.getPreferredIcon();
 
@@ -184,7 +184,7 @@ export default function OnboardingPaywall() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <OnboardingProgress current={17} />
+      <OnboardingProgress current={18} />
       <Animated.View
         style={[
           styles.container,

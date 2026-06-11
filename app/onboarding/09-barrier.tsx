@@ -1,4 +1,3 @@
-import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { track } from "@/src/analytics";
 import { useDeviceType } from "@/src/device";
@@ -11,7 +10,6 @@ import { useEffect, useRef, useState } from "react";
 import {
     Animated,
     Easing,
-    ScrollView,
     StyleSheet,
     Text,
     TouchableOpacity,
@@ -27,27 +25,16 @@ const BARRIERS = [
   { id: "consistency", emoji: "📉" },
 ] as const;
 
-const COMMITMENTS = [
-  { id: "all_in", emoji: "🚀", mode: "militar" },
-  { id: "ready", emoji: "💪", mode: "impulso" },
-  { id: "trying", emoji: "🙏", mode: "calma" },
-  { id: "curious", emoji: "🤔", mode: "calma" },
-  { id: "browsing", emoji: "👀", mode: "humor" },
-] as const;
-
 export default function Barrier() {
   const router = useRouter();
   const { maxWidth } = useDeviceType();
-  const [barrier, setBarrier] = useState<string | null>(null);
-  const [commitment, setCommitment] = useState<string | null>(null);
-  const [userName, setUserName] = useState("");
+  const [selected, setSelected] = useState<string | null>(null);
   const navigating = useRef(false);
 
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(8)).current;
 
   useEffect(() => {
-    OnboardingSession.getName().then(setUserName);
     Animated.parallel([
       Animated.timing(opacity, {
         toValue: 1,
@@ -64,52 +51,30 @@ export default function Barrier() {
     ]).start();
   }, []);
 
-  function handleBarrier(id: string) {
-    setBarrier(id);
+  async function handleSelect(id: string) {
+    if (navigating.current) return;
+    setSelected(id);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-  }
 
-  function handleCommitment(id: string) {
-    setCommitment(id);
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    setTimeout(async () => {
+      if (navigating.current) return;
+      navigating.current = true;
+      await OnboardingSession.setBarrier(id);
+      track("onboarding_barrier_selected", { barrier: id });
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+      router.replace("/onboarding/10-commitment");
+    }, 600);
   }
-
-  async function handleContinue() {
-    if (!barrier || !commitment || navigating.current) return;
-    navigating.current = true;
-    const mode =
-      COMMITMENTS.find((c) => c.id === commitment)?.mode ?? "impulso";
-    await OnboardingSession.setBarrier(barrier);
-    await OnboardingSession.setCommitment(commitment);
-    await OnboardingSession.setRecommendedMode(mode);
-    track("onboarding_barrier_selected", { barrier });
-    track("onboarding_commitment_selected", {
-      commitment,
-      recommended_mode: mode,
-    });
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace("/onboarding/10-loading");
-  }
-
-  const ready = !!barrier && !!commitment;
-  const commitmentEyebrow = t("onboarding.commitment.eyebrow", {
-    name: userName,
-  });
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={[styles.responsiveWrapper, { maxWidth }]}>
         <OnboardingProgress current={9} />
 
-        <ScrollView
-          style={styles.flex}
-          contentContainerStyle={styles.scroll}
-          showsVerticalScrollIndicator={false}
-        >
+        <View style={styles.content}>
           <Animated.View
-            style={[styles.section, { opacity, transform: [{ translateY }] }]}
+            style={[styles.top, { opacity, transform: [{ translateY }] }]}
           >
-            {/* Barrier */}
             <Text style={styles.eyebrow}>{t("onboarding.barrier.eyebrow")}</Text>
             <Text style={styles.heading}>
               {t("onboarding.barrier.heading_1")}{" "}
@@ -117,92 +82,39 @@ export default function Barrier() {
                 {t("onboarding.barrier.heading_accent")}
               </Text>
             </Text>
-
-            <View style={styles.list}>
-              {BARRIERS.map((item) => {
-                const isSelected = barrier === item.id;
-                return (
-                  <TouchableOpacity
-                    key={item.id}
-                    style={[styles.option, isSelected && styles.optionSelected]}
-                    onPress={() => handleBarrier(item.id)}
-                    activeOpacity={0.85}
-                  >
-                    <Text style={styles.emoji}>{item.emoji}</Text>
-                    <Text
-                      style={[
-                        styles.optionLabel,
-                        isSelected && styles.optionLabelSelected,
-                      ]}
-                      numberOfLines={2}
-                    >
-                      {t(`onboarding.barrier.${item.id}`)}
-                    </Text>
-                    <View
-                      style={[styles.radio, isSelected && styles.radioSelected]}
-                    >
-                      {isSelected && (
-                        <Ionicons name="checkmark" size={12} color="#FFF5EE" />
-                      )}
-                    </View>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
-
-            {/* Commitment */}
-            <Text style={[styles.eyebrow, styles.eyebrowGap]}>
-              {commitmentEyebrow}
-            </Text>
-            <Text style={styles.heading}>
-              {t("onboarding.commitment.heading_1")}{" "}
-              <Text style={styles.headingAccent}>
-                {t("onboarding.commitment.heading_accent")}
-              </Text>{" "}
-              {t("onboarding.commitment.heading_2")}
-            </Text>
-
-            <View style={styles.list}>
-              {COMMITMENTS.map((item) => {
-                const isSelected = commitment === item.id;
-                return (
-                  <TouchableOpacity
-                    key={item.id}
-                    style={[styles.option, isSelected && styles.optionSelected]}
-                    onPress={() => handleCommitment(item.id)}
-                    activeOpacity={0.85}
-                  >
-                    <Text style={styles.emoji}>{item.emoji}</Text>
-                    <Text
-                      style={[
-                        styles.optionLabel,
-                        isSelected && styles.optionLabelSelected,
-                      ]}
-                      numberOfLines={2}
-                    >
-                      {t(`onboarding.commitment.${item.id}`)}
-                    </Text>
-                    <View
-                      style={[styles.radio, isSelected && styles.radioSelected]}
-                    >
-                      {isSelected && (
-                        <Ionicons name="checkmark" size={12} color="#FFF5EE" />
-                      )}
-                    </View>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
           </Animated.View>
-        </ScrollView>
 
-        <View style={styles.bottom}>
-          <OnboardingButton
-            label={t("onboarding.barrier.button")}
-            onPress={handleContinue}
-            variant="primary"
-            disabled={!ready}
-          />
+          <View style={styles.list}>
+            {BARRIERS.map((barrier) => {
+              const isSelected = selected === barrier.id;
+              return (
+                <TouchableOpacity
+                  key={barrier.id}
+                  style={[styles.option, isSelected && styles.optionSelected]}
+                  onPress={() => handleSelect(barrier.id)}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.emoji}>{barrier.emoji}</Text>
+                  <Text
+                    style={[
+                      styles.optionLabel,
+                      isSelected && styles.optionLabelSelected,
+                    ]}
+                    numberOfLines={2}
+                  >
+                    {t(`onboarding.barrier.${barrier.id}`)}
+                  </Text>
+                  <View style={[styles.radio, isSelected && styles.radioSelected]}>
+                    {isSelected && (
+                      <Ionicons name="checkmark" size={12} color="#FFF5EE" />
+                    )}
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
+          <Text style={styles.hint}>{t("onboarding.barrier.hint")}</Text>
         </View>
       </View>
     </SafeAreaView>
@@ -212,26 +124,24 @@ export default function Barrier() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F5F0E8" },
   responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
-  flex: { flex: 1 },
-  scroll: { paddingHorizontal: 28, paddingTop: 32, paddingBottom: 16 },
-  section: {},
+  content: { flex: 1 },
+  top: { paddingHorizontal: 28, paddingTop: 40 },
   eyebrow: {
     fontSize: 13,
-    color: "#D4521C",
-    fontWeight: "500",
+    color: "#C8A882",
+    fontWeight: "400",
     letterSpacing: 0.5,
     marginBottom: 8,
   },
-  eyebrowGap: { marginTop: 32 },
   heading: {
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: "700",
     color: "#2D1F0E",
-    lineHeight: 30,
-    marginBottom: 20,
+    lineHeight: 34,
+    marginBottom: 28,
   },
   headingAccent: { color: "#D4521C" },
-  list: { gap: 10 },
+  list: { paddingHorizontal: 28, gap: 10 },
   option: {
     flexDirection: "row",
     alignItems: "center",
@@ -239,7 +149,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#E8DCC8",
     borderRadius: 14,
     paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingVertical: 16,
     borderWidth: 1.5,
     borderColor: "transparent",
   },
@@ -257,5 +167,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   radioSelected: { backgroundColor: "#D4521C", borderColor: "#D4521C" },
-  bottom: { paddingHorizontal: 24, paddingBottom: 24, paddingTop: 8 },
+  hint: {
+    fontSize: 12,
+    color: "#C8A882",
+    textAlign: "center",
+    paddingTop: 20,
+    paddingBottom: 24,
+  },
 });

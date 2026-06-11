@@ -236,7 +236,7 @@ export default function Graph() {
     if (!animationDone.current) {
       skipToEnd();
     } else {
-      router.replace("/onboarding/14-style");
+      router.replace("/onboarding/15-style");
     }
   }
 
@@ -248,7 +248,7 @@ export default function Graph() {
     <TouchableWithoutFeedback onPress={handlePress}>
       <SafeAreaView style={styles.container}>
         <View style={[styles.responsiveWrapper, { maxWidth }]}>
-        <OnboardingProgress current={13} />
+        <OnboardingProgress current={14} />
 
         <View style={styles.content}>
           {/* Header */}

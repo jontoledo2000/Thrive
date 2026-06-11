@@ -108,7 +108,7 @@ export default function NotificationReminder() {
     track("onboarding_trial_reminder_enabled", { granted });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     setBusy(false);
-    router.replace("/onboarding/17-paywall");
+    router.replace("/onboarding/18-paywall");
   }
 
   async function handleSkip() {
@@ -117,13 +117,13 @@ export default function NotificationReminder() {
     await persistDefaultReminder(false);
     track("onboarding_trial_reminder_skipped");
     setBusy(false);
-    router.replace("/onboarding/17-paywall");
+    router.replace("/onboarding/18-paywall");
   }
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={[styles.responsiveWrapper, { maxWidth }]}>
-        <OnboardingProgress current={16} fillColor="#D4521C" trackColor="#3A3226" />
+        <OnboardingProgress current={17} fillColor="#D4521C" trackColor="#3A3226" />
 
         <View style={styles.content}>
           <Animated.View

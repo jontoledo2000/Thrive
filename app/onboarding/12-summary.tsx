@@ -11,7 +11,6 @@ import { useEffect, useRef, useState } from "react";
 import {
     Animated,
     Easing,
-    ScrollView,
     StyleSheet,
     Text,
     View,
@@ -60,13 +59,13 @@ function AnimatedCard({
       Animated.parallel([
         Animated.timing(opacity, {
           toValue: 1,
-          duration: 500,
+          duration: 450,
           easing: Easing.out(Easing.quad),
           useNativeDriver: true,
         }),
         Animated.timing(translateY, {
           toValue: 0,
-          duration: 500,
+          duration: 450,
           easing: Easing.out(Easing.cubic),
           useNativeDriver: true,
         }),
@@ -124,13 +123,13 @@ export default function Summary() {
     Animated.parallel([
       Animated.timing(headerOpacity, {
         toValue: 1,
-        duration: 500,
+        duration: 450,
         easing: Easing.out(Easing.quad),
         useNativeDriver: true,
       }),
       Animated.timing(headerY, {
         toValue: 0,
-        duration: 500,
+        duration: 450,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
@@ -139,13 +138,12 @@ export default function Summary() {
 
   function handleContinue() {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace("/onboarding/12-streak");
+    router.replace("/onboarding/13-streak");
   }
 
   const sportName = t(`onboarding.sport.${sport}`);
   const sportIcon = SPORT_ICONS[sport] ?? "barbell-outline";
   const modeName = t(`modes.${mode}`);
-  const modeDesc = t(`onboarding.summary.mode_desc_${mode}`);
   const barrierText = t(`onboarding.summary.barrier_${barrier}`);
   const goalName = t(`onboarding.goal.${goal}`);
   const frequencyName = t(`onboarding.frequency.${frequency}`);
@@ -155,12 +153,9 @@ export default function Summary() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={[styles.responsiveWrapper, { maxWidth }]}>
-        <OnboardingProgress current={11} />
+        <OnboardingProgress current={12} />
 
-        <ScrollView
-          contentContainerStyle={styles.scroll}
-          showsVerticalScrollIndicator={false}
-        >
+        <View style={styles.content}>
           <Animated.View
             style={[
               styles.header,
@@ -168,71 +163,55 @@ export default function Summary() {
             ]}
           >
             <Text style={styles.heading}>
-              {heading1}
-              {"\n"}
+              {heading1}{" "}
               <Text style={styles.headingAccent}>
                 {t("onboarding.summary.heading_accent")}
               </Text>
             </Text>
-            <Text style={styles.subheading}>
-              {t("onboarding.summary.subheading")}
-            </Text>
           </Animated.View>
 
-          <AnimatedCard delay={350} style={styles.cardDark}>
-            <Text style={styles.cardLabel}>
-              {t("onboarding.summary.sport_label")}
-            </Text>
-            <View style={styles.cardRow}>
-              <Ionicons name={sportIcon} size={28} color="#D4521C" />
-              <Text style={styles.cardValueLight}>{sportName}</Text>
-            </View>
-          </AnimatedCard>
-
-          <View style={styles.row}>
-            <AnimatedCard delay={500} style={[styles.cardLight, styles.cardHalf]}>
-              <Text style={styles.cardLabel}>
-                {t("onboarding.summary.goal_label")}
+          {/* 2×2 grid — compact, no scroll */}
+          <View style={styles.grid}>
+            <AnimatedCard delay={250} style={[styles.cell, styles.cellDark]}>
+              <Text style={styles.cellLabel}>
+                {t("onboarding.summary.sport_label")}
               </Text>
-              <Text style={styles.cardEmoji}>{GOAL_ICONS[goal] ?? "🎯"}</Text>
-              <Text style={styles.cardValueSmall}>{goalName}</Text>
+              <Ionicons name={sportIcon} size={26} color="#D4521C" />
+              <Text style={styles.cellValueLight}>{sportName}</Text>
             </AnimatedCard>
 
-            <AnimatedCard delay={600} style={[styles.cardLight, styles.cardHalf]}>
-              <Text style={styles.cardLabel}>
+            <AnimatedCard delay={350} style={[styles.cell, styles.cellLight]}>
+              <Text style={styles.cellLabel}>
+                {t("onboarding.summary.mode_label")}
+              </Text>
+              <Ionicons name="flash-outline" size={26} color="#D4521C" />
+              <Text style={styles.cellValueDark}>{modeName}</Text>
+            </AnimatedCard>
+
+            <AnimatedCard delay={450} style={[styles.cell, styles.cellLight]}>
+              <Text style={styles.cellLabel}>
+                {t("onboarding.summary.goal_label")}
+              </Text>
+              <Text style={styles.cellEmoji}>{GOAL_ICONS[goal] ?? "🎯"}</Text>
+              <Text style={styles.cellValueDark}>{goalName}</Text>
+            </AnimatedCard>
+
+            <AnimatedCard delay={550} style={[styles.cell, styles.cellLight]}>
+              <Text style={styles.cellLabel}>
                 {t("onboarding.summary.frequency_label")}
               </Text>
-              <Text style={styles.cardEmoji}>
+              <Text style={styles.cellEmoji}>
                 {FREQUENCY_ICONS[frequency] ?? "🔥"}
               </Text>
-              <Text style={styles.cardValueSmall}>{frequencyName}</Text>
+              <Text style={styles.cellValueDark}>{frequencyName}</Text>
             </AnimatedCard>
           </View>
 
-          <AnimatedCard delay={700} style={styles.cardLight}>
-            <Text style={styles.cardLabel}>
-              {t("onboarding.summary.mode_label")}
-            </Text>
-            <View style={styles.cardRow}>
-              <Ionicons name="flash-outline" size={28} color="#D4521C" />
-              <Text style={styles.cardValueDark}>{modeName}</Text>
-            </View>
-            <Text style={styles.modeDesc}>{modeDesc}</Text>
-          </AnimatedCard>
-
-          <AnimatedCard delay={800} style={styles.cardLight}>
-            <Text style={styles.cardLabel}>
-              {t("onboarding.summary.barrier_label")}
-            </Text>
+          {/* Personalized challenge line */}
+          <AnimatedCard delay={650} style={styles.barrierCard}>
             <Text style={styles.barrierText}>{barrierText}</Text>
           </AnimatedCard>
-
-          <AnimatedCard delay={900} style={styles.metric}>
-            <Text style={styles.metricText}>
-              {t("onboarding.summary.metric")}
-            </Text>
-          </AnimatedCard>
-        </ScrollView>
+        </View>
 
         <View style={styles.bottom}>
           <OnboardingButton
@@ -249,62 +228,49 @@ export default function Summary() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F5F0E8" },
   responsiveWrapper: { flex: 1, width: "100%", alignSelf: "center" },
-  scroll: { paddingBottom: 16 },
-  header: { paddingHorizontal: 28, paddingTop: 40 },
+  content: { flex: 1, paddingHorizontal: 24, justifyContent: "center" },
+  header: { marginBottom: 20, paddingHorizontal: 4 },
   heading: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: "700",
     color: "#2D1F0E",
-    lineHeight: 34,
+    lineHeight: 32,
   },
   headingAccent: { color: "#D4521C" },
-  subheading: { fontSize: 15, color: "#6B5A40", marginTop: 12, lineHeight: 22 },
-  cardDark: {
-    backgroundColor: "#2D1F0E",
-    borderRadius: 16,
-    padding: 20,
-    marginHorizontal: 24,
-    marginTop: 24,
-  },
-  cardLight: {
-    backgroundColor: "#E8DCC8",
-    borderRadius: 16,
-    padding: 20,
-    marginHorizontal: 24,
-    marginTop: 12,
-  },
-  row: {
+  grid: {
     flexDirection: "row",
-    marginHorizontal: 24,
-    marginTop: 12,
-    gap: 12,
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    rowGap: 12,
   },
-  cardHalf: {
-    flex: 1,
-    marginHorizontal: 0,
-    marginTop: 0,
+  cell: {
+    width: "48%",
+    borderRadius: 16,
+    padding: 16,
+    gap: 8,
   },
-  cardLabel: {
+  cellDark: { backgroundColor: "#2D1F0E" },
+  cellLight: { backgroundColor: "#E8DCC8" },
+  cellLabel: {
     fontSize: 10,
     color: "#8B5E3C",
-    letterSpacing: 1.5,
+    letterSpacing: 1,
     textTransform: "uppercase",
-    marginBottom: 12,
   },
-  cardRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  cardValueLight: { fontSize: 22, fontWeight: "600", color: "#F5F0E8" },
-  cardValueDark: { fontSize: 22, fontWeight: "600", color: "#2D1F0E" },
-  cardValueSmall: { fontSize: 16, fontWeight: "600", color: "#2D1F0E" },
-  cardEmoji: { fontSize: 28, marginBottom: 6 },
-  modeDesc: { fontSize: 13, color: "#6B5A40", marginTop: 10, lineHeight: 18 },
-  barrierText: { fontSize: 15, color: "#2D1F0E", lineHeight: 22 },
-  metric: { marginHorizontal: 24, marginTop: 20 },
-  metricText: {
-    fontSize: 13,
-    color: "#8B5E3C",
+  cellEmoji: { fontSize: 26, lineHeight: 30 },
+  cellValueLight: { fontSize: 17, fontWeight: "700", color: "#F5F0E8" },
+  cellValueDark: { fontSize: 17, fontWeight: "700", color: "#2D1F0E" },
+  barrierCard: {
+    backgroundColor: "#F0E6D6",
+    borderRadius: 16,
+    padding: 18,
+    marginTop: 12,
+  },
+  barrierText: {
+    fontSize: 14,
+    color: "#6B5A40",
+    lineHeight: 20,
     textAlign: "center",
-    fontStyle: "italic",
-    lineHeight: 18,
   },
-  bottom: { paddingHorizontal: 24, paddingBottom: 16, paddingTop: 8 },
+  bottom: { paddingHorizontal: 24, paddingBottom: 24, paddingTop: 12 },
 });
