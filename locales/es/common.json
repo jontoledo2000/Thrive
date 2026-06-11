@@ -60,9 +60,11 @@
       "purchase_error_body": "No se pudo completar la compra. Inténtalo de nuevo."
     },
     "notifications_setup": {
+      "heading": "¿Cuándo quieres entrenar?",
+      "heading_name": "¿Cuándo quieres entrenar, %{name}?",
       "heading_1": "Recibe frases",
       "heading_accent": "durante el día",
-      "subheading": "Pequeños empujones para que no pierdas el hilo.",
+      "subheading": "Te recordaremos para que no rompas tu racha.",
       "how_many": "Cuántas",
       "start_at": "Comenzar a las",
       "end_at": "Terminar a las",

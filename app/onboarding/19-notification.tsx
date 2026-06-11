@@ -3,9 +3,6 @@ import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { track } from "@/src/analytics";
 import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
-import { scheduleReminders } from "@/src/notifications";
-import { OnboardingSession } from "@/src/onboardingSession";
-import { Reminder, Storage } from "@/src/storage";
 import * as Haptics from "expo-haptics";
 import * as Notifications from "expo-notifications";
 import { useRouter } from "expo-router";
@@ -18,20 +15,6 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-// Default daily reminder created so the core reminders feature has data.
-function buildDefaultReminder(): Reminder {
-  return {
-    id: Date.now().toString(),
-    days: [0, 1, 2, 3, 4, 5, 6],
-    count: 3,
-    fromHour: 9,
-    fromMinute: 0,
-    toHour: 21,
-    toMinute: 0,
-    enabled: true,
-  };
-}
 
 export default function NotificationReminder() {
   const router = useRouter();
@@ -89,41 +72,30 @@ export default function NotificationReminder() {
     return () => clearTimeout(timer);
   }, []);
 
-  async function persistDefaultReminder(schedule: boolean) {
-    const reminder = buildDefaultReminder();
-    await Storage.setReminders([reminder]);
-    await OnboardingSession.setNotifCount(reminder.count);
-    if (schedule) {
-      const sport = await OnboardingSession.getSport();
-      await scheduleReminders([reminder], sport || "running");
-    }
-  }
-
   async function handleAllow() {
     if (busy) return;
     setBusy(true);
+    // Only asks for permission to warn the day before the trial ends.
+    // Training reminders are configured separately in 15-notifications.
     const { status } = await Notifications.requestPermissionsAsync();
-    const granted = status === "granted";
-    await persistDefaultReminder(granted);
-    track("onboarding_trial_reminder_enabled", { granted });
+    track("onboarding_trial_reminder_enabled", {
+      granted: status === "granted",
+    });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     setBusy(false);
-    router.replace("/onboarding/19-paywall");
+    router.replace("/onboarding/20-paywall");
   }
 
   async function handleSkip() {
     if (busy) return;
-    setBusy(true);
-    await persistDefaultReminder(false);
     track("onboarding_trial_reminder_skipped");
-    setBusy(false);
-    router.replace("/onboarding/19-paywall");
+    router.replace("/onboarding/20-paywall");
   }
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={[styles.responsiveWrapper, { maxWidth }]}>
-        <OnboardingProgress current={18} fillColor="#D4521C" trackColor="#3A3226" />
+        <OnboardingProgress current={19} fillColor="#D4521C" trackColor="#3A3226" />
 
         <View style={styles.content}>
           <Animated.View

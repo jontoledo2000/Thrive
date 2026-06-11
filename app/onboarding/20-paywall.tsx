@@ -175,7 +175,7 @@ export default function OnboardingPaywall() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <OnboardingProgress current={19} />
+      <OnboardingProgress current={20} />
       <Animated.View
         style={[
           styles.container,

@@ -1,13 +1,13 @@
 import { View, StyleSheet } from 'react-native';
 
 interface Props {
-  current: number; // 1-19
-  total?: number;  // 19
+  current: number; // 1-20
+  total?: number;  // 20
   fillColor?: string;
   trackColor?: string;
 }
 
-export function OnboardingProgress({ current, total = 19, fillColor = '#D4521C', trackColor = '#E8DCC8' }: Props) {
+export function OnboardingProgress({ current, total = 20, fillColor = '#D4521C', trackColor = '#E8DCC8' }: Props) {
   return (
     <View style={[styles.container, { backgroundColor: trackColor }]}>
       <View style={[styles.fill, { width: `${(current / total) * 100}%`, backgroundColor: fillColor }]} />

@@ -236,7 +236,7 @@ export default function Graph() {
     if (!animationDone.current) {
       skipToEnd();
     } else {
-      router.replace("/onboarding/15-icon");
+      router.replace("/onboarding/15-notifications");
     }
   }
 

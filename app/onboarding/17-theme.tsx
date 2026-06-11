@@ -1,14 +1,12 @@
 import { OnboardingButton } from "@/components/OnboardingButton";
 import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { track } from "@/src/analytics";
-import { APP_ICONS, type AppIconId, setAppIcon } from "@/src/appIcon";
 import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
-import { OnboardingSession } from "@/src/onboardingSession";
 import { Storage } from "@/src/storage";
+import { THEMES, type ThemeId } from "@/src/theme";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import { getLocales } from "expo-localization";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -22,22 +20,19 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function IconStep() {
+const THEME_IDS = Object.keys(THEMES) as ThemeId[];
+
+export default function ThemeStep() {
   const router = useRouter();
   const { maxWidth } = useDeviceType();
-  const [userName, setUserName] = useState("");
-  const [icon, setIcon] = useState<AppIconId>("default");
-  const [lang, setLang] = useState("es");
+  const [selected, setSelected] = useState<ThemeId>("noche");
 
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(8)).current;
 
   useEffect(() => {
-    OnboardingSession.getName().then(setUserName);
-    Storage.getLanguage().then((saved) => {
-      setLang(saved ?? getLocales()[0]?.languageCode ?? "es");
-    });
-    track("onboarding_style_viewed", { step: "icon" });
+    Storage.getTheme().then(setSelected);
+    track("onboarding_style_viewed", { step: "theme" });
     Animated.parallel([
       Animated.timing(opacity, {
         toValue: 1,
@@ -54,27 +49,23 @@ export default function IconStep() {
     ]).start();
   }, []);
 
-  async function selectIcon(id: AppIconId) {
-    setIcon(id);
+  async function selectTheme(id: ThemeId) {
+    setSelected(id);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    track("onboarding_style_icon_selected", { icon_id: id });
+    track("onboarding_style_theme_selected", { theme: id });
     // Apply immediately — premiumGuard reverts to default if not premium.
-    await setAppIcon(id);
+    await Storage.setTheme(id);
   }
 
   function handleContinue() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    router.replace("/onboarding/16-theme");
+    router.replace("/onboarding/18-trial");
   }
-
-  const heading = userName
-    ? t("onboarding.icon.heading_name", { name: userName })
-    : t("onboarding.icon.heading");
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={[styles.responsiveWrapper, { maxWidth }]}>
-        <OnboardingProgress current={15} />
+        <OnboardingProgress current={17} />
 
         <ScrollView
           style={styles.flex}
@@ -84,39 +75,38 @@ export default function IconStep() {
           <Animated.View
             style={[styles.top, { opacity, transform: [{ translateY }] }]}
           >
-            <Text style={styles.heading}>{heading}</Text>
-            <Text style={styles.subheading}>{t("onboarding.icon.subheading")}</Text>
+            <Text style={styles.heading}>{t("onboarding.theme.heading")}</Text>
+            <Text style={styles.subheading}>{t("onboarding.theme.subheading")}</Text>
           </Animated.View>
 
           <View style={styles.grid}>
-            {APP_ICONS.map((ic) => {
-              const isSelected = icon === ic.id;
+            {THEME_IDS.map((id) => {
+              const th = THEMES[id];
+              const isSelected = selected === id;
               return (
                 <TouchableOpacity
-                  key={ic.id}
+                  key={id}
                   style={styles.cell}
-                  onPress={() => selectIcon(ic.id)}
+                  onPress={() => selectTheme(id)}
                   activeOpacity={0.85}
                 >
                   <View
                     style={[
                       styles.preview,
-                      { backgroundColor: ic.bg },
+                      { backgroundColor: th.bg },
                       isSelected && styles.previewSelected,
                     ]}
                   >
                     <Text
-                      style={[
-                        styles.iconText,
-                        { color: ic.textColor },
-                        ic.text === "Thrive" && styles.iconTextWord,
-                      ]}
+                      style={[styles.previewQuote, { color: th.text }]}
+                      numberOfLines={2}
                     >
-                      {ic.text}
+                      {t("onboarding.theme.preview")}
                     </Text>
+                    <View style={[styles.previewBar, { backgroundColor: th.navBg }]} />
                     {isSelected && (
                       <View style={styles.selectedBadge}>
-                        <Ionicons name="checkmark" size={12} color="#FFF5EE" />
+                        <Ionicons name="checkmark" size={13} color="#FFF5EE" />
                       </View>
                     )}
                   </View>
@@ -124,7 +114,7 @@ export default function IconStep() {
                     style={[styles.label, isSelected && styles.labelSelected]}
                     numberOfLines={1}
                   >
-                    {lang === "en" ? ic.labelEn : ic.labelEs}
+                    {t(`themes.${id}`)}
                   </Text>
                 </TouchableOpacity>
               );
@@ -134,7 +124,7 @@ export default function IconStep() {
 
         <View style={styles.bottom}>
           <OnboardingButton
-            label={t("onboarding.icon.button")}
+            label={t("onboarding.theme.button")}
             onPress={handleContinue}
             variant="primary"
           />
@@ -161,32 +151,43 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    rowGap: 18,
+    rowGap: 16,
   },
-  cell: { width: "30%", alignItems: "center", gap: 8 },
+  cell: { width: "48%", gap: 8 },
   preview: {
-    width: 80,
-    height: 80,
-    borderRadius: 18,
-    alignItems: "center",
-    justifyContent: "center",
+    width: "100%",
+    height: 96,
+    borderRadius: 16,
+    padding: 14,
+    justifyContent: "space-between",
     overflow: "hidden",
+    borderWidth: 2.5,
+    borderColor: "transparent",
   },
-  previewSelected: { borderWidth: 2.5, borderColor: "#D4521C" },
-  iconText: { fontSize: 38, fontWeight: "800" },
-  iconTextWord: { fontSize: 12, fontWeight: "700", letterSpacing: 0.5 },
+  previewSelected: { borderColor: "#D4521C" },
+  previewQuote: { fontSize: 14, fontWeight: "600", lineHeight: 18 },
+  previewBar: {
+    height: 10,
+    borderRadius: 5,
+    width: "60%",
+  },
   selectedBadge: {
     position: "absolute",
-    top: 6,
-    right: 6,
-    width: 20,
-    height: 20,
-    borderRadius: 10,
+    top: 8,
+    right: 8,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
     backgroundColor: "#D4521C",
     alignItems: "center",
     justifyContent: "center",
   },
-  label: { fontSize: 12, fontWeight: "500", color: "#8B5E3C", textAlign: "center" },
+  label: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#8B5E3C",
+    textAlign: "center",
+  },
   labelSelected: { color: "#D4521C" },
   bottom: { paddingHorizontal: 24, paddingBottom: 24, paddingTop: 8 },
 });

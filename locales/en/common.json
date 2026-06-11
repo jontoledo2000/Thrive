@@ -60,9 +60,11 @@
       "purchase_error_body": "We couldn't complete the purchase. Please try again."
     },
     "notifications_setup": {
+      "heading": "When do you want to train?",
+      "heading_name": "When do you want to train, %{name}?",
       "heading_1": "Get quotes",
       "heading_accent": "throughout the day",
-      "subheading": "Small pushes so you never lose momentum.",
+      "subheading": "We'll remind you so you don't break your streak.",
       "how_many": "How many",
       "start_at": "Start at",
       "end_at": "End at",
