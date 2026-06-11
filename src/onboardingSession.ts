@@ -30,12 +30,6 @@ export const OnboardingSession = {
   setRecommendedMode: (v: string) => AsyncStorage.setItem(`${PREFIX}mode`, v),
   getRecommendedMode: async () => (await AsyncStorage.getItem(`${PREFIX}mode`)) ?? 'impulso',
 
-  setPreferredTheme: (v: string) => AsyncStorage.setItem(`${PREFIX}theme`, v),
-  getPreferredTheme: async () => await AsyncStorage.getItem(`${PREFIX}theme`),
-
-  setPreferredIcon: (v: string) => AsyncStorage.setItem(`${PREFIX}icon`, v),
-  getPreferredIcon: async () => await AsyncStorage.getItem(`${PREFIX}icon`),
-
   setNotifCount: (v: number) => AsyncStorage.setItem(`${PREFIX}notif_count`, String(v)),
   getNotifCount: async () =>
     parseInt((await AsyncStorage.getItem(`${PREFIX}notif_count`)) ?? '3'),
@@ -51,8 +45,6 @@ export const OnboardingSession = {
       'barrier',
       'commitment',
       'mode',
-      'theme',
-      'icon',
       'notif_count',
     ];
     await Promise.all(keys.map(k => AsyncStorage.removeItem(`${PREFIX}${k}`)));

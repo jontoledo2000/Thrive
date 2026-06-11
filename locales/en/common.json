@@ -217,16 +217,16 @@
       "daily": "Every day",
       "daily_desc": "Maximum dedication"
     },
-    "style": {
-      "heading": "Make it yours",
-      "heading_name": "Make it yours, %{name}",
-      "subheading": "Choose how you want Thrive to look.",
-      "theme_label": "Theme",
-      "theme_system": "Automatic",
-      "theme_dark": "Dark",
-      "theme_light": "Light",
-      "icon_label": "Icon",
-      "premium_note": "Styles with 🔒 unlock if you subscribe.",
+    "icon": {
+      "heading": "Choose your icon",
+      "heading_name": "Choose your icon, %{name}",
+      "subheading": "The icon you'll see on your home screen.",
+      "button": "Continue →"
+    },
+    "theme": {
+      "heading": "Choose your style",
+      "subheading": "The look of your main screen.",
+      "preview": "Today is the day.",
       "button": "Continue →"
     },
     "trial": {

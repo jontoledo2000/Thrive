@@ -1,6 +1,5 @@
 import { OnboardingProgress } from "@/components/OnboardingProgress";
 import { identify, track } from "@/src/analytics";
-import { setAppIcon, type AppIconId } from "@/src/appIcon";
 import { useDeviceType } from "@/src/device";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
@@ -102,20 +101,12 @@ export default function OnboardingPaywall() {
     await Storage.setLastOpen(new Date().toISOString());
     await Storage.setTotalViews(0);
 
-    // Apply visual preferences chosen in 15-style.
-    const preferredTheme = await OnboardingSession.getPreferredTheme();
-    const preferredIcon = await OnboardingSession.getPreferredIcon();
-
-    if (hasPremium) {
-      if (preferredTheme === "light" || preferredTheme === "dark" || preferredTheme === "system") {
-        await Storage.setColorScheme(preferredTheme);
-      }
-      if (preferredIcon) {
-        await setAppIcon(preferredIcon as AppIconId);
-      }
-    } else {
+    // The icon (15-icon) and visual theme (16-theme) were applied immediately
+    // when chosen. If the user isn't premium, revert them to the free defaults.
+    if (!hasPremium) {
       await Storage.setColorScheme("system");
       await Storage.setSelectedIcon("default");
+      await Storage.setTheme("noche");
     }
 
     await OnboardingSession.clear();
@@ -184,7 +175,7 @@ export default function OnboardingPaywall() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <OnboardingProgress current={18} />
+      <OnboardingProgress current={19} />
       <Animated.View
         style={[
           styles.container,
