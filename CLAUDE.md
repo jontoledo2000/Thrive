@@ -393,10 +393,11 @@ La pantalla 19 (paywall) es la única que persiste el resto de datos definitivos
 
 ## Features implementadas (continuación 3)
 
-- **Selección de icono de app** — pendiente, requiere `expo-dynamic-app-icon` estable
-  - Los assets siguen en `assets/icons/` (8 variantes generadas con `scripts/generate-icons.js`)
-  - La tarjeta "Icono app" en settings muestra badge "Próximamente" (sin navegación por ahora)
-  - `expo-dynamic-app-icon` desinstalado hasta que haya soporte estable con el stack actual
+- **Selección de icono de app** — `expo-dynamic-app-icon@1.2.0` instalado y configurado en `app.json`
+  - El plugin declara los 9 iconos (`default` + 8 alternativos) mapeados a `assets/icons/icon-*.png`
+  - Los ids del plugin coinciden con `AppIconId` en `src/appIcon.ts` (`setAppIcon(id)`)
+  - Solo funciona en build nativo (prebuild + Xcode / EAS dev build); **en Expo Go el módulo nativo no existe** y `setAppIcon` cae al fallback (guarda la preferencia, no cambia el icono)
+  - Tras editar el set de iconos hay que reconstruir (`npx expo prebuild` + build nativo)
 
 - **Feedback** — `app/feedback.tsx` accesible desde Legal en settings
   - Pills de tipo: Sugerencia / Error / Elogio / Otro
@@ -443,7 +444,7 @@ La pantalla 19 (paywall) es la única que persiste el resto de datos definitivos
 2. **Widget iOS** — pendiente de integración nativa con Xcode; los archivos Swift están en `widgets/` listos para añadir manualmente al proyecto Xcode; `src/widgetData.ts` con App Group configurado
 3. ~~**Compartir frase como imagen**~~ — implementado ✅ (`ShareCard` + `captureAndShare`; disponible en home y favoritas)
 4. ~~**Paywall**~~ — implementado ✅ con RevenueCat (`/paywall` modal + onboarding `19-paywall`)
-5. **Icono de app** — pendiente, requiere `expo-dynamic-app-icon` estable; tarjeta en settings muestra "Próximamente"
+5. **Icono de app** — `expo-dynamic-app-icon` configurado en `app.json`; funciona en build nativo (no en Expo Go)
 6. **Supabase** — sincronización en la nube cuando haya usuarios reales
 
 ---

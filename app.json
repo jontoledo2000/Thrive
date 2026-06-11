@@ -46,7 +46,20 @@
       ],
       "expo-localization",
       "@react-native-community/datetimepicker",
-      "expo-dynamic-app-icon"
+      [
+        "expo-dynamic-app-icon",
+        {
+          "default": { "image": "./assets/icons/icon-default.png", "prerendered": true },
+          "tierra": { "image": "./assets/icons/icon-tierra.png", "prerendered": true },
+          "fuego": { "image": "./assets/icons/icon-fuego.png", "prerendered": true },
+          "crema": { "image": "./assets/icons/icon-crema.png", "prerendered": true },
+          "noche": { "image": "./assets/icons/icon-noche.png", "prerendered": true },
+          "thrive-oscuro": { "image": "./assets/icons/icon-thrive-oscuro.png", "prerendered": true },
+          "thrive-naranja": { "image": "./assets/icons/icon-thrive-naranja.png", "prerendered": true },
+          "thrive-tierra": { "image": "./assets/icons/icon-thrive-tierra.png", "prerendered": true },
+          "thrive-minimal": { "image": "./assets/icons/icon-thrive-minimal.png", "prerendered": true }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
