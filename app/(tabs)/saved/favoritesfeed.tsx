@@ -112,13 +112,15 @@ export default function FavoritesFeed() {
       Storage.getSport(),
       Storage.getModes(),
     ]);
-    track('quote_shared', {
-      sport: sport ?? 'running',
-      mode: modes[0] ?? 'impulso',
-    });
     const message =
       (t("home.share_message", { quote }) as string) || `${quote} — Thrive`;
-    await Share.share({ message });
+    const result = await Share.share({ message });
+    if (result.action !== Share.dismissedAction) {
+      track('quote_shared', {
+        sport: sport ?? 'running',
+        mode: modes[0] ?? 'impulso',
+      });
+    }
   };
 
   if (quotes.length === 0) {

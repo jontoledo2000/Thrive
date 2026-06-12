@@ -72,13 +72,9 @@ export default function Favorites() {
   const handleShare = async (entry: SavedQuoteEntry) => {
     if (isSharing) return;
     const modes = await Storage.getModes();
-    track('quote_shared', {
-      sport: entry.sport ?? 'running',
-      mode: modes[0] ?? 'impulso',
-    });
     setShareQuote({ text: entry.quote, sport: entry.sport ?? "running" });
     await new Promise((resolve) => setTimeout(resolve, 100));
-    await captureAndShare(
+    const shared = await captureAndShare(
       shareCardRef,
       () => setIsSharing(true),
       () => {
@@ -86,6 +82,12 @@ export default function Favorites() {
         setShareQuote(null);
       },
     );
+    if (shared) {
+      track('quote_shared', {
+        sport: entry.sport ?? 'running',
+        mode: modes[0] ?? 'impulso',
+      });
+    }
   };
 
   const handleCollections = () => {

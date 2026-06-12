@@ -124,7 +124,7 @@ export async function setAppIcon(iconId: AppIconId): Promise<boolean> {
   } catch (e) {
     console.error("Dynamic app icon not available:", e);
     await saveSelectedIcon(iconId);
-    track("icon_changed", { icon_id: iconId });
+    track("icon_change_failed", { icon_id: iconId });
     return false;
   }
 }

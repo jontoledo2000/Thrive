@@ -321,11 +321,11 @@ export default function Reminders() {
             enabled: true,
           },
         ];
+    setEditorVisible(false);
+    await persist(updated);
     if (isNewReminder) {
       track('reminder_created', { count: updated.length });
     }
-    setEditorVisible(false);
-    await persist(updated);
   }
 
   async function handleDelete(id: string) {

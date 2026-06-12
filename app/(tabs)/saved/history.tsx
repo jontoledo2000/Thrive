@@ -68,11 +68,13 @@ export default function History() {
       Storage.getSport(),
       Storage.getModes(),
     ]);
-    track('quote_shared', {
-      sport: sport ?? 'running',
-      mode: modes[0] ?? 'impulso',
-    });
-    await Share.share({ message: quote });
+    const result = await Share.share({ message: quote });
+    if (result.action !== Share.dismissedAction) {
+      track('quote_shared', {
+        sport: sport ?? 'running',
+        mode: modes[0] ?? 'impulso',
+      });
+    }
   };
 
   const handleCollections = () => {

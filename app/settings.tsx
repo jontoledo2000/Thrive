@@ -452,7 +452,7 @@ export default function Settings() {
     {
       icon: "notifications-outline" as const,
       labelKey: "settings.reminders",
-      route: "/reminders",
+      route: "/reminders" as const,
     },
     {
       icon: "grid-outline" as const,
@@ -531,7 +531,7 @@ export default function Settings() {
                             });
                           } else {
                             router.push(
-                              (item as { route: string }).route as string,
+                              (item as { route: "/reminders" }).route,
                             );
                           }
                         }

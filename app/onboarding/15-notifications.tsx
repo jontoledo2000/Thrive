@@ -131,6 +131,7 @@ export default function NotificationsSetup() {
   useEffect(() => {
     OnboardingSession.getSport().then(setSport);
     OnboardingSession.getName().then(setUserName);
+    track("onboarding_notifications_viewed");
 
     Animated.parallel([
       Animated.timing(headerOpacity, {

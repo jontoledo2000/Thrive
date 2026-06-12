@@ -704,11 +704,10 @@ export default function HomeScreen() {
       }
       if (isSharing) return;
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-      track('quote_shared', { sport, mode: modesRef.current[0] ?? 'impulso' });
       setShowShareCard(true);
       // Wait for the card to render before capturing
       await new Promise((resolve) => setTimeout(resolve, 100));
-      await captureAndShare(
+      const shared = await captureAndShare(
         shareCardRef,
         () => setIsSharing(true),
         () => {
@@ -716,6 +715,9 @@ export default function HomeScreen() {
           setShowShareCard(false);
         },
       );
+      if (shared) {
+        track('quote_shared', { sport, mode: modesRef.current[0] ?? 'impulso' });
+      }
     },
     [isSharing, shareCardRef, isPremium, router, sport],
   );

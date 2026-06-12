@@ -28,6 +28,8 @@ export default function NotificationReminder() {
   const previewY = useRef(new Animated.Value(16)).current;
 
   useEffect(() => {
+    track("onboarding_trial_reminder_viewed");
+
     Animated.spring(iconScale, {
       toValue: 1,
       useNativeDriver: true,

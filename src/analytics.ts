@@ -1,3 +1,4 @@
+import type { PostHogEventProperties } from '@posthog/core';
 import PostHog from 'posthog-react-native';
 
 // Cliente compartido — se pasa también al PostHogProvider en _layout.tsx
@@ -9,14 +10,14 @@ export const posthogClient = new PostHog(
   },
 );
 
-export function track(event: string, properties?: Record<string, unknown>) {
+export function track(event: string, properties?: PostHogEventProperties) {
   posthogClient.capture(event, properties);
 }
 
-export function identify(userId: string, properties?: Record<string, unknown>) {
+export function identify(userId: string, properties?: PostHogEventProperties) {
   posthogClient.identify(userId, properties);
 }
 
-export function screen(name: string, properties?: Record<string, unknown>) {
+export function screen(name: string, properties?: PostHogEventProperties) {
   posthogClient.screen(name, properties);
 }

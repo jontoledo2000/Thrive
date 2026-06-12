@@ -96,12 +96,14 @@ export default function MyQuotes() {
       Storage.getSport(),
       Storage.getModes(),
     ]);
-    track('quote_shared', {
-      sport: sport ?? 'running',
-      mode: modes[0] ?? 'impulso',
-    });
     const message = author ? `${text} — ${author}` : text;
-    await Share.share({ message });
+    const result = await Share.share({ message });
+    if (result.action !== Share.dismissedAction) {
+      track('quote_shared', {
+        sport: sport ?? 'running',
+        mode: modes[0] ?? 'impulso',
+      });
+    }
   };
 
   const handleToggleLike = async (text: string) => {
