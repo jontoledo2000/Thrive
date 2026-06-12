@@ -268,6 +268,15 @@
     "empty_title": "Sin frases disponibles",
     "empty_subtitle": "Prueba cambiando la intensidad o el tono en ajustes"
   },
+  "milestone": {
+    "week_title": "¡Una semana!",
+    "month_title": "¡Un mes seguido!",
+    "hundred_title": "¡100 días!",
+    "year_title": "¡Un año entero!",
+    "streak": "%{streak} días de racha",
+    "subtitle": "La constancia es tu superpoder. Sigue así.",
+    "cta": "¡A por más! 💪"
+  },
   "tabs": {
     "home": "Inicio",
     "saved": "Guardadas"

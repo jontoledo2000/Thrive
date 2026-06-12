@@ -1,5 +1,7 @@
 import { track } from "@/src/analytics";
 import { useDeviceType } from "@/src/device";
+import { maybeRequestReview } from "@/src/review";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { useFocusEffect, useRouter } from "expo-router";
@@ -22,6 +24,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import ViewShot from "react-native-view-shot";
 import ShareCard from "../../components/ShareCard";
 import StreakCalendar from "../../components/StreakCalendar";
+import { StreakMilestone, isMilestone } from "../../components/StreakMilestone";
 import { TutorialOverlay } from "../../components/TutorialOverlay";
 import { t } from "../../src/i18n";
 import {
@@ -279,6 +282,9 @@ export default function HomeScreen() {
   const [savedQuotes, setSavedQuotes] = useState<Set<string>>(new Set());
   const [isEmpty, setIsEmpty] = useState(false);
 
+  const [showMilestone, setShowMilestone] = useState(false);
+  const [milestoneStreak, setMilestoneStreak] = useState(0);
+
   const [themeId, setThemeId] = useState<ThemeId>(DEFAULT_THEME_ID);
   const [themeSheetVisible, setThemeSheetVisible] = useState(false);
 
@@ -522,6 +528,30 @@ export default function HomeScreen() {
       refreshPremium();
     }, [refreshPremium]),
   );
+
+  // Pide reseña en la store tras alcanzar el umbral de racha (una sola vez)
+  useEffect(() => {
+    if (streak >= 3) {
+      maybeRequestReview(streak);
+    }
+  }, [streak]);
+
+  // Celebra milestones de racha (7/30/100/365) una sola vez por milestone
+  useEffect(() => {
+    async function checkMilestone() {
+      const current = await Storage.getStreak();
+      const milestoneShown = await AsyncStorage.getItem(
+        `milestone_shown_${current}`,
+      );
+      if (isMilestone(current) && !milestoneShown) {
+        await AsyncStorage.setItem(`milestone_shown_${current}`, "true");
+        setMilestoneStreak(current);
+        setShowMilestone(true);
+        track("streak_milestone_reached", { streak: current });
+      }
+    }
+    checkMilestone();
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -1211,6 +1241,14 @@ export default function HomeScreen() {
           </View>
         </Pressable>
       </Modal>
+
+      {/* STREAK MILESTONE CELEBRATION */}
+      <StreakMilestone
+        streak={milestoneStreak}
+        visible={showMilestone}
+        onClose={() => setShowMilestone(false)}
+        theme={uiTheme}
+      />
 
       {/* SHARE CARD — rendered off-screen for capture */}
       {showShareCard && (

@@ -38,7 +38,8 @@ App de frases motivadoras para fitness dirigida a principiantes. El usuario elig
 MotivaApp/
 ├── app/
 │   ├── _layout.tsx              # Layout raíz con Stack, headerShown: false
-│   ├── index.tsx                # Entrada — redirige a onboarding o home según AsyncStorage
+│   ├── index.tsx                # Entrada — muestra splash una vez, luego redirige a onboarding o home
+│   ├── splash.tsx              # Splash screen animado (reanimated) al arrancar la app
 │   ├── settings.tsx             # Perfil unificado: acciones rápidas, racha, configuración (nombre, deporte, modo, tema, idioma, notificaciones), legal
 │   ├── (tabs)/
 │   │   ├── _layout.tsx          # Tab bar (Inicio + Guardadas)
@@ -80,12 +81,14 @@ MotivaApp/
 │   ├── ProgressDots.tsx         # Indicador de progreso del onboarding (legacy, puede eliminarse)
 │   ├── ScreenHeader.tsx         # Header compartido: ← título centrado + slot derecha opcional (usado en settings, saved)
 │   ├── ShareCard.tsx            # Tarjeta cuadrada 1:1 para compartir frase como imagen (capturada con ViewShot)
-│   └── StreakCalendar.tsx       # Calendario de racha (bottom sheet)
+│   ├── StreakCalendar.tsx       # Calendario de racha (bottom sheet)
+│   └── StreakMilestone.tsx      # Modal de celebración en milestones de racha (7/30/100/365)
 ├── src/
 │   ├── i18n.ts                  # Configuración i18n, detecta idioma guardado o del sistema
 │   ├── storage.ts               # Helpers de AsyncStorage (todas las operaciones)
 │   ├── quotes.ts                # Lógica de frases: filtrado, anti-repetición, modo sesión
 │   ├── notifications.ts        # Programar/cancelar notificaciones locales diarias
+│   ├── review.ts               # maybeRequestReview: pide reseña en la store tras 3 días de racha (una vez)
 │   └── share.ts                 # Helper captureAndShare: captura ViewShot ref y llama expo-sharing
 ├── locales/
 │   ├── es/
@@ -415,6 +418,28 @@ La pantalla 20 (paywall) es la única que persiste el resto de datos definitivos
   - `Storage.getTutorialDone()` / `Storage.setTutorialDone()` — clave `tutorial_done`
   - Se muestra solo la primera vez; tooltip arriba o abajo según el paso
   - Textos en i18n bajo la clave `tutorial.*` (ES + EN)
+
+---
+
+## Features implementadas (continuación 4)
+
+- **Prompt de valoración** — `src/review.ts` con `maybeRequestReview(streak)`
+  - Usa `expo-store-review`; pide la reseña nativa al alcanzar 3 días de racha
+  - Clave AsyncStorage `review_requested` para no volver a pedirla
+  - Se invoca desde `app/(tabs)/home.tsx` en un `useEffect` cuando `streak >= 3`
+  - Analítica: `track('review_requested', { streak })`
+
+- **Milestone de racha** — `components/StreakMilestone.tsx` (modal de celebración con reanimated + haptics)
+  - Milestones en 7/30/100/365 días (`isMilestone(streak)`); emoji y título según el hito
+  - Clave AsyncStorage `milestone_shown_${streak}` para mostrarlo solo una vez por hito
+  - Se controla desde `home.tsx`; recibe `theme={uiTheme}` (light/dark) para colores
+  - Textos en i18n bajo la clave `milestone.*` (ES + EN)
+  - Analítica: `track('streak_milestone_reached', { streak })`
+
+- **Splash screen animado** — `app/splash.tsx` (reanimated: logo 🔥 + THRIVE + tagline)
+  - Se muestra una sola vez por arranque; `app/index.tsx` usa un flag de módulo (`splashShown`) y redirige a `/splash`, que tras ~1.8s navega a `/` (evita bucle index↔splash)
+  - Registrado en `app/_layout.tsx` como `Stack.Screen name="splash"`
+  - Analítica: `track('splash_viewed')`
 
 ---
 
