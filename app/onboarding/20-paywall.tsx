@@ -114,23 +114,30 @@ export default function OnboardingPaywall() {
   }
 
   async function handleStartTrial() {
+    if (!pkg) {
+      Alert.alert(
+        t("onboarding.paywall.unavailable_title"),
+        t("onboarding.paywall.unavailable_body"),
+        [{ text: "OK" }],
+      );
+      return;
+    }
+
     setLoading(true);
     track("paywall_trial_started", { source: "onboarding" });
     await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    if (pkg) {
-      const success = await purchasePackage(pkg);
-      if (success) {
-        await Storage.setPremium(true);
-        track("paywall_purchase_completed", { source: "onboarding", price: priceString });
-      } else {
-        track("paywall_skipped", { source: "onboarding" });
-      }
-    } else {
+
+    const success = await purchasePackage(pkg);
+    if (success) {
       await Storage.setPremium(true);
       track("paywall_purchase_completed", { source: "onboarding", price: priceString });
+      setLoading(false);
+      await finishOnboarding(true);
+      return;
     }
+
+    track("paywall_skipped", { source: "onboarding" });
     setLoading(false);
-    await finishOnboarding(true);
   }
 
   async function handleRestore() {
