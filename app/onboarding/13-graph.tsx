@@ -230,7 +230,7 @@ export default function Graph() {
     if (!animationDone.current) {
       skipToEnd();
     } else {
-      router.replace("/onboarding/11-notifications");
+      router.replace("/onboarding/14-style");
     }
   }
 
@@ -239,7 +239,7 @@ export default function Graph() {
   return (
     <TouchableWithoutFeedback onPress={handlePress}>
       <SafeAreaView style={styles.container}>
-        <OnboardingProgress current={10} />
+        <OnboardingProgress current={13} />
 
         <View style={styles.content}>
           {/* Header */}

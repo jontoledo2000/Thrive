@@ -1,4 +1,4 @@
-import { OnboardingButton } from "@/components/OnboardingButton";
+import { track } from "@/src/analytics";
 import { t } from "@/src/i18n";
 import { OnboardingSession } from "@/src/onboardingSession";
 import { FREE_LIMITS } from "@/src/premium";
@@ -8,13 +8,15 @@ import {
     purchasePackage,
     restorePurchases,
 } from "@/src/revenue";
+import { setAppIcon } from "@/src/appIcon";
+import type { AppIconId } from "@/src/appIcon";
 import { Storage } from "@/src/storage";
+import type { ThemeId } from "@/src/theme";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
-    Alert,
     Animated,
     ScrollView,
     StyleSheet,
@@ -25,56 +27,21 @@ import {
 import { PurchasesPackage } from "react-native-purchases";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const SPORT_LABEL: Record<string, string> = {
-  running: "Running",
-  gym: "Gym",
-  yoga: "Yoga",
-  cycling: "Ciclismo",
-};
-
-const MODE_LABEL: Record<string, string> = {
-  calma: "Calma",
-  impulso: "Impulso",
-  humor: "Humor",
-  militar: "Militar",
-};
-
-const TIMELINE_ICONS = [
-  "lock-open-outline",
-  "notifications-outline",
-  "star-outline",
-] as const;
+const TIMELINE_ICONS = ["🔓", "🔔", "✨"] as const;
 
 export default function Paywall() {
   const router = useRouter();
-  const [name, setName] = useState("");
-  const [sport, setSport] = useState("running");
-  const [mode, setMode] = useState("impulso");
-  const [notifCount, setNotifCount] = useState(3);
   const [pkg, setPkg] = useState<PurchasesPackage | null>(null);
   const [loading, setLoading] = useState(false);
   const [priceString, setPriceString] = useState("19,99€/año");
 
   const headerOpacity = useRef(new Animated.Value(0)).current;
   const headerY = useRef(new Animated.Value(20)).current;
-  const planOpacity = useRef(new Animated.Value(0)).current;
   const timelineOpacity = useRef(new Animated.Value(0)).current;
   const timelineY = useRef(new Animated.Value(16)).current;
 
   useEffect(() => {
-    async function load() {
-      const [n, s, m, c] = await Promise.all([
-        OnboardingSession.getName(),
-        OnboardingSession.getSport(),
-        OnboardingSession.getRecommendedMode(),
-        OnboardingSession.getNotifCount(),
-      ]);
-      setName(n);
-      setSport(s || "running");
-      setMode(m || "impulso");
-      setNotifCount(c);
-    }
-    load();
+    track("onboarding_paywall_viewed");
 
     getAnnualPackage().then((p) => {
       if (p) {
@@ -97,14 +64,6 @@ export default function Paywall() {
     ]).start();
 
     const t1 = setTimeout(() => {
-      Animated.timing(planOpacity, {
-        toValue: 1,
-        duration: 350,
-        useNativeDriver: true,
-      }).start();
-    }, 300);
-
-    const t2 = setTimeout(() => {
       Animated.parallel([
         Animated.timing(timelineOpacity, {
           toValue: 1,
@@ -117,9 +76,9 @@ export default function Paywall() {
           useNativeDriver: true,
         }),
       ]).start();
-    }, 600);
+    }, 300);
 
-    return () => [t1, t2].forEach(clearTimeout);
+    return () => clearTimeout(t1);
   }, []);
 
   async function finishOnboarding(hasPremium: boolean = false) {
@@ -145,7 +104,12 @@ export default function Paywall() {
     await Storage.setLastOpen(new Date().toISOString());
     await Storage.setTotalViews(0);
 
-    if (!hasPremium) {
+    if (hasPremium) {
+      const preferredTheme = await OnboardingSession.getPreferredTheme();
+      const preferredIcon = await OnboardingSession.getPreferredIcon();
+      if (preferredTheme) await Storage.setTheme(preferredTheme as ThemeId);
+      if (preferredIcon) await setAppIcon(preferredIcon as AppIconId);
+    } else {
       await Storage.setColorScheme("system");
       await Storage.setSelectedIcon("default");
     }
@@ -157,6 +121,7 @@ export default function Paywall() {
   async function handleStartTrial() {
     setLoading(true);
     await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    track("onboarding_paywall_trial_started");
     if (pkg) {
       const success = await purchasePackage(pkg);
       if (success) await Storage.setPremium(true);
@@ -177,56 +142,50 @@ export default function Paywall() {
       await finishOnboarding(true);
     } else {
       setLoading(false);
-      Alert.alert(
-        "Sin compras",
-        "No encontramos compras anteriores asociadas a tu cuenta de App Store.",
-      );
     }
   }
 
-  async function handleSkip() {
+  async function handleClose() {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    track("onboarding_paywall_dismissed");
     await finishOnboarding();
   }
-
-  const PLAN_ITEMS = [
-    {
-      icon: "flash-outline" as const,
-      text: `Modo ${MODE_LABEL[mode] ?? mode} — personalizado para ti`,
-    },
-    {
-      icon: "barbell-outline" as const,
-      text: `${SPORT_LABEL[sport] ?? sport} — frases específicas`,
-    },
-    {
-      icon: "notifications-outline" as const,
-      text: `${notifCount} recordatorios diarios`,
-    },
-  ];
 
   const TIMELINE = [
     {
       icon: TIMELINE_ICONS[0],
+      day: t("onboarding.paywall.timeline_today_day"),
       title: t("onboarding.paywall.timeline_today_title"),
       desc: t("onboarding.paywall.timeline_today_desc"),
       active: true,
     },
     {
       icon: TIMELINE_ICONS[1],
+      day: t("onboarding.paywall.timeline_day2_day"),
       title: t("onboarding.paywall.timeline_day2_title"),
       desc: t("onboarding.paywall.timeline_day2_desc"),
       active: false,
     },
     {
       icon: TIMELINE_ICONS[2],
-      title: t("onboarding.paywall.timeline_day3_title"),
-      desc: t("onboarding.paywall.timeline_day3_desc"),
+      day: t("onboarding.paywall.timeline_day4_day"),
+      title: t("onboarding.paywall.timeline_day4_title"),
+      desc: t("onboarding.paywall.timeline_day4_desc", { price: priceString }),
       active: false,
     },
   ];
 
   return (
     <SafeAreaView style={styles.container}>
+      <TouchableOpacity
+        style={styles.closeButton}
+        onPress={handleClose}
+        disabled={loading}
+        hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+      >
+        <Ionicons name="close" size={22} color="#8B5E3C" />
+      </TouchableOpacity>
+
       <ScrollView
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
@@ -237,31 +196,10 @@ export default function Paywall() {
             { opacity: headerOpacity, transform: [{ translateY: headerY }] },
           ]}
         >
-          <Text style={styles.eyebrow}>{t("onboarding.paywall.eyebrow")}</Text>
-          <Text style={styles.heading}>
-            {t("onboarding.paywall.heading_1")}{" "}
-            <Text style={styles.headingAccent}>
-              {t("onboarding.paywall.heading_accent")}
-            </Text>
-          </Text>
+          <Text style={styles.heading}>{t("onboarding.paywall.heading")}</Text>
           <Text style={styles.subheading}>
             {t("onboarding.paywall.subheading")}
           </Text>
-        </Animated.View>
-
-        <Animated.View style={[styles.planCard, { opacity: planOpacity }]}>
-          <Text style={styles.planLabel}>
-            {t("onboarding.paywall.plan_label")}
-          </Text>
-          {PLAN_ITEMS.map((item, i) => (
-            <View key={i}>
-              {i > 0 && <View style={styles.separator} />}
-              <View style={styles.planRow}>
-                <Ionicons name={item.icon} size={16} color="#D4521C" />
-                <Text style={styles.planItemText}>{item.text}</Text>
-              </View>
-            </View>
-          ))}
         </Animated.View>
 
         <Animated.View
@@ -282,17 +220,21 @@ export default function Paywall() {
                     step.active && styles.timelineCircleActive,
                   ]}
                 >
-                  <Ionicons
-                    name={step.icon}
-                    size={18}
-                    color={step.active ? "#FFF5EE" : "#8B5E3C"}
-                  />
+                  <Text style={styles.timelineEmoji}>{step.icon}</Text>
                 </View>
                 {i < TIMELINE.length - 1 && (
                   <View style={styles.timelineConnector} />
                 )}
               </View>
               <View style={styles.timelineContent}>
+                <Text
+                  style={[
+                    styles.timelineDay,
+                    step.active && styles.timelineDayActive,
+                  ]}
+                >
+                  {step.day}
+                </Text>
                 <Text style={styles.timelineTitle}>{step.title}</Text>
                 <Text style={styles.timelineDesc}>{step.desc}</Text>
               </View>
@@ -300,28 +242,28 @@ export default function Paywall() {
           ))}
         </Animated.View>
 
-        <Text style={styles.price}>{priceString} · Cancela cuando quieras</Text>
+        <Text style={styles.priceNote}>
+          {t("onboarding.paywall.after_trial", { price: priceString })}
+        </Text>
       </ScrollView>
 
       <View style={styles.bottom}>
-        <Text style={styles.noPayment}>
-          {t("onboarding.paywall.no_payment")}
-        </Text>
-        <OnboardingButton
-          label={
-            loading ? "Procesando..." : t("onboarding.paywall.button_trial")
-          }
+        <TouchableOpacity
+          style={styles.cta}
           onPress={handleStartTrial}
           disabled={loading}
-          variant="primary"
-        />
-        <OnboardingButton
-          label={t("onboarding.paywall.button_skip")}
-          onPress={handleSkip}
-          variant="text"
-        />
+          activeOpacity={0.9}
+        >
+          <Text style={styles.ctaText}>
+            {loading
+              ? t("onboarding.paywall.processing")
+              : t("onboarding.paywall.button_trial")}
+          </Text>
+        </TouchableOpacity>
         <TouchableOpacity onPress={handleRestore} disabled={loading}>
-          <Text style={styles.restore}>Restaurar compras</Text>
+          <Text style={styles.restore}>
+            {t("onboarding.paywall.restore")}
+          </Text>
         </TouchableOpacity>
         <Text style={styles.legal}>{t("onboarding.paywall.legal")}</Text>
       </View>
@@ -331,70 +273,64 @@ export default function Paywall() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#F5F0E8" },
-  scroll: { paddingBottom: 8 },
-  header: { paddingHorizontal: 28, paddingTop: 40 },
-  eyebrow: {
-    fontSize: 12,
-    color: "#C8A882",
-    letterSpacing: 1,
-    textTransform: "uppercase",
-    marginBottom: 8,
+  closeButton: {
+    position: "absolute",
+    top: 16,
+    right: 20,
+    zIndex: 10,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: "#E8DCC8",
+    alignItems: "center",
+    justifyContent: "center",
   },
+  scroll: { paddingBottom: 8 },
+  header: { paddingHorizontal: 28, paddingTop: 56 },
   heading: {
     fontSize: 26,
     fontWeight: "700",
     color: "#2D1F0E",
     lineHeight: 32,
   },
-  headingAccent: { color: "#D4521C" },
   subheading: { fontSize: 14, color: "#6B5A40", marginTop: 10, lineHeight: 20 },
-  planCard: {
-    backgroundColor: "#2D1F0E",
-    borderRadius: 20,
-    marginHorizontal: 24,
-    marginTop: 24,
-    padding: 20,
-  },
-  planLabel: {
-    fontSize: 10,
-    color: "#8B5E3C",
-    letterSpacing: 1.5,
-    textTransform: "uppercase",
-    marginBottom: 12,
-  },
-  planRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    paddingVertical: 10,
-  },
-  planItemText: { fontSize: 13, color: "#F5F0E8", flex: 1 },
-  separator: { height: 0.5, backgroundColor: "#3A3226" },
-  timeline: { marginHorizontal: 24, marginTop: 24 },
+  timeline: { marginHorizontal: 24, marginTop: 32 },
   timelineRow: { flexDirection: "row", gap: 16 },
   timelineLeft: { alignItems: "center", width: 40 },
   timelineCircle: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#E8DCC8",
+    backgroundColor: "transparent",
+    borderWidth: 2,
+    borderColor: "#D4521C",
     alignItems: "center",
     justifyContent: "center",
   },
   timelineCircleActive: { backgroundColor: "#D4521C" },
+  timelineEmoji: { fontSize: 16 },
   timelineConnector: {
     width: 2,
     flex: 1,
-    minHeight: 16,
-    backgroundColor: "#E8DCC8",
+    minHeight: 20,
+    backgroundColor: "#D4521C",
     marginVertical: 4,
   },
-  timelineContent: { flex: 1, paddingBottom: 20 },
+  timelineContent: { flex: 1, paddingBottom: 22 },
+  timelineDay: {
+    fontSize: 11,
+    fontWeight: "600",
+    color: "#8B5E3C",
+    letterSpacing: 1,
+    textTransform: "uppercase",
+    marginTop: 8,
+  },
+  timelineDayActive: { color: "#D4521C" },
   timelineTitle: {
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: "600",
     color: "#2D1F0E",
-    marginTop: 10,
+    marginTop: 3,
   },
   timelineDesc: {
     fontSize: 13,
@@ -402,25 +338,25 @@ const styles = StyleSheet.create({
     marginTop: 3,
     lineHeight: 18,
   },
-  price: {
+  priceNote: {
     fontSize: 13,
     color: "#8B5E3C",
     textAlign: "center",
-    marginTop: 20,
-    marginBottom: 8,
+    marginTop: 12,
   },
   bottom: { paddingHorizontal: 24, paddingBottom: 16, paddingTop: 8 },
-  noPayment: {
-    fontSize: 13,
-    color: "#8B5E3C",
-    textAlign: "center",
-    marginBottom: 12,
+  cta: {
+    backgroundColor: "#D4521C",
+    borderRadius: 16,
+    padding: 18,
+    alignItems: "center",
   },
+  ctaText: { fontSize: 16, fontWeight: "600", color: "#FFF5EE" },
   restore: {
     fontSize: 12,
     color: "#C8A882",
     textAlign: "center",
-    marginTop: 8,
+    marginTop: 14,
   },
   legal: { fontSize: 11, color: "#C8A882", textAlign: "center", marginTop: 8 },
 });

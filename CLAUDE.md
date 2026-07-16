@@ -29,6 +29,7 @@ App de frases motivadoras para fitness dirigida a principiantes. El usuario elig
 | `expo-sharing`                              | Compartir frases                               |
 | `expo-haptics`                              | Feedback táctil                                |
 | `react-native-view-shot`                    | Captura de pantalla para compartir como imagen |
+| `posthog-react-native`                      | Analítica de producto (eventos, funnels)       |
 
 ---
 
@@ -58,17 +59,22 @@ MotivaApp/
 │       ├── 02-solution.tsx      # Pantalla 2 — solución que ofrece Thrive
 │       ├── 03-name.tsx          # Pantalla 3 — nombre del usuario
 │       ├── 04-sport.tsx         # Pantalla 4 — elegir deporte
-│       ├── 05-barrier.tsx       # Pantalla 5 — barrera principal
-│       ├── 06-commitment.tsx    # Pantalla 6 — compromiso
-│       ├── 07-loading.tsx       # Pantalla 7 — loading/personalización (animado)
-│       ├── 08-summary.tsx       # Pantalla 8 — resumen del perfil creado
-│       ├── 09-streak.tsx        # Pantalla 9 — explicación de racha
-│       ├── 10-graph.tsx         # Pantalla 10 — gráfico social proof
-│       ├── 11-notifications.tsx # Pantalla 11 — avisos/día (1/3/5) + rango horario
-│       └── 12-paywall.tsx       # Pantalla 12 — paywall (freemium)
+│       ├── 05-age.tsx           # Pantalla 5 — rango de edad
+│       ├── 06-gender.tsx        # Pantalla 6 — sexo/identidad
+│       ├── 07-goal.tsx          # Pantalla 7 — objetivo principal
+│       ├── 08-frequency.tsx     # Pantalla 8 — frecuencia de entrenamiento objetivo
+│       ├── 09-barrier.tsx       # Pantalla 9 — barrera + nivel de compromiso (fusionadas)
+│       ├── 10-loading.tsx       # Pantalla 10 — loading/personalización (animado, 3s, tap-to-skip)
+│       ├── 11-summary.tsx       # Pantalla 11 — resumen del perfil creado (deporte, objetivo, frecuencia, modo, reto)
+│       ├── 12-streak.tsx        # Pantalla 12 — explicación de racha
+│       ├── 13-graph.tsx         # Pantalla 13 — gráfico social proof
+│       ├── 14-style.tsx         # Pantalla 14 — elige tema visual + icono de app
+│       ├── 15-trial.tsx         # Pantalla 15 — prueba gratuita 3 días
+│       ├── 16-notification.tsx  # Pantalla 16 — recordatorio antes de que termine la prueba
+│       └── 17-paywall.tsx       # Pantalla 17 — paywall con cronología (freemium)
 ├── components/
 │   ├── OnboardingButton.tsx     # Botón reutilizable del onboarding (primary/secondary/text)
-│   ├── OnboardingProgress.tsx   # Barra de progreso superior del onboarding (1-12)
+│   ├── OnboardingProgress.tsx   # Barra de progreso superior del onboarding (1-17)
 │   ├── ProgressDots.tsx         # Indicador de progreso del onboarding (legacy, puede eliminarse)
 │   ├── ScreenHeader.tsx         # Header compartido: ← título centrado + slot derecha opcional (usado en settings, saved)
 │   ├── ShareCard.tsx            # Tarjeta cuadrada 1:1 para compartir frase como imagen (capturada con ViewShot)
@@ -78,6 +84,7 @@ MotivaApp/
 │   ├── storage.ts               # Helpers de AsyncStorage (todas las operaciones)
 │   ├── quotes.ts                # Lógica de frases: filtrado, anti-repetición, modo sesión
 │   ├── notifications.ts        # Programar/cancelar notificaciones locales diarias
+│   ├── analytics.ts             # Cliente PostHog compartido + track()/identify()/screen()
 │   └── share.ts                 # Helper captureAndShare: captura ViewShot ref y llama expo-sharing
 ├── locales/
 │   ├── es/
@@ -230,14 +237,19 @@ Las frases se cargan dinámicamente según deporte e idioma:
 │   ├── /onboarding/02-solution
 │   ├── /onboarding/03-name
 │   ├── /onboarding/04-sport
-│   ├── /onboarding/05-barrier
-│   ├── /onboarding/06-commitment
-│   ├── /onboarding/07-loading    (animado, no back)
-│   ├── /onboarding/08-summary
-│   ├── /onboarding/09-streak
-│   ├── /onboarding/10-graph
-│   ├── /onboarding/11-notifications
-│   └── /onboarding/12-paywall    → guarda todo → /(tabs)/home
+│   ├── /onboarding/05-age
+│   ├── /onboarding/06-gender
+│   ├── /onboarding/07-goal
+│   ├── /onboarding/08-frequency
+│   ├── /onboarding/09-barrier        (barrera + compromiso fusionados)
+│   ├── /onboarding/10-loading        (animado, 3s, tap-to-skip, no back)
+│   ├── /onboarding/11-summary
+│   ├── /onboarding/12-streak
+│   ├── /onboarding/13-graph
+│   ├── /onboarding/14-style          (tema visual + icono de app)
+│   ├── /onboarding/15-trial          (prueba gratuita 3 días)
+│   ├── /onboarding/16-notification   (recordatorio antes de que termine la prueba)
+│   └── /onboarding/17-paywall        → guarda todo → /(tabs)/home
 │
 └── Si onboarding completado → /(tabs)/home
     ├── /(tabs)/home           # Home inmersivo pantalla completa
@@ -260,9 +272,15 @@ import { OnboardingSession } from "@/src/onboardingSession";
 // Guardar:
 await OnboardingSession.setName("Juan");
 await OnboardingSession.setSport("running");
+await OnboardingSession.setAge("26-35");
+await OnboardingSession.setGender("male");
+await OnboardingSession.setGoal("consistency");
+await OnboardingSession.setFrequency("4-5");
 await OnboardingSession.setBarrier("motivation");
 await OnboardingSession.setCommitment("ready");
 await OnboardingSession.setRecommendedMode("impulso");
+await OnboardingSession.setPreferredTheme("oceano");
+await OnboardingSession.setPreferredIcon("thrive-naranja");
 await OnboardingSession.setNotifCount(3);
 
 // Leer:
@@ -270,39 +288,44 @@ const name = await OnboardingSession.getName();
 const sport = await OnboardingSession.getSport();
 const mode = await OnboardingSession.getRecommendedMode();
 
-// Limpieza al finalizar onboarding (llamado en 12-paywall):
+// Limpieza al finalizar onboarding (llamado en 17-paywall):
 await OnboardingSession.clear();
 ```
 
-Claves `ob_name`, `ob_sport`, `ob_barrier`, `ob_commitment`, `ob_mode`, `ob_notif_count`. Se borran todas al llamar `clear()`.
+Claves `ob_name`, `ob_sport`, `ob_age`, `ob_gender`, `ob_goal`, `ob_frequency`, `ob_barrier`, `ob_commitment`, `ob_mode`, `ob_theme`, `ob_icon`, `ob_notif_count`. Se borran todas al llamar `clear()`.
 
-La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos definitivos.
+La pantalla 17 (paywall) es la única que llama a `Storage` y persiste los datos definitivos. `preferredTheme`/`preferredIcon` (elegidos en `14-style`) solo se aplican a `Storage` si el usuario se suscribe; si no, se descartan y el home usa los valores por defecto (`noche` / `default`).
 
 ---
 
 ## Componentes de onboarding
 
 - **`OnboardingButton`** — `variant: 'primary' | 'secondary' | 'text'`, `disabled` desactiva con color gris
-- **`OnboardingProgress`** — barra lineal `current/total` (total=12 por defecto), naranja `#D4521C`
+- **`OnboardingProgress`** — barra lineal `current/total` (total=17 por defecto), naranja `#D4521C`
 
 ---
 
 ## Features implementadas
 
-- Onboarding completo — 12 pantallas con diseño tierra:
-  - `01-problem` → gancho emocional con animación secuencial palabra a palabra + haptics
-  - `02-solution` → propuesta de valor en fondo oscuro `#1C1510`, misma animación
+- Onboarding completo — 17 pantallas con diseño tierra, personalización profunda y paywall de 3 pasos:
+  - `01-problem` → gancho emocional con animación secuencial palabra a palabra + haptics (delays 500ms)
+  - `02-solution` → propuesta de valor en fondo oscuro `#1C1510`, misma animación (delays 500ms)
   - `03-name` → input nombre con KeyboardAvoidingView, borde naranja al focus
   - `04-sport` → grid 2×2 con tarjetas animadas (spring scale), selección única
-  - `05-barrier` → lista de 5 opciones, avance automático a 600ms tras selección
-  - `06-commitment` → igual que barrier, guarda `commitment` + `recommendedMode`
-  - `07-loading` → círculo porcentaje animado + checks secuenciales + haptics
-  - `08-summary` → 3 tarjetas animadas con deporte, modo y reto personalizados
-  - `09-streak` → círculo naranja con aura pulsante + raios giratorios + mini calendario
-  - `10-graph` → gráfico SVG con 2 líneas animadas (react-native-svg) + pills flotantes
-  - `11-notifications` → stepper 1-10x + timepicker + switch racha, guarda Reminder
-  - `12-paywall` → plan card + timeline 3 pasos + CTA prueba gratuita → `finishOnboarding()`
-- `finishOnboarding()` en `12-paywall`: guarda nombre, deporte, modos, racha=1, fecha, vistas=0 → navega a `/(tabs)/home`
+  - `05-age` → pills de rango de edad (grid 2 columnas), avance automático
+  - `06-gender` → 3 opciones horizontales, avance automático
+  - `07-goal` → tarjetas verticales icono + título + descripción, avance automático
+  - `08-frequency` → 3 tarjetas grandes (2-3/4-5/diaria), avance automático
+  - `09-barrier` → barrera + nivel de compromiso fusionados en una sola pantalla; el botón Continuar aparece tras seleccionar ambas
+  - `10-loading` → círculo porcentaje animado (3s) + checks secuenciales actualizados + tap-to-skip
+  - `11-summary` → tarjetas animadas con deporte, objetivo, frecuencia, modo y reto personalizados
+  - `12-streak` → círculo naranja con aura pulsante + rayos giratorios + mini calendario
+  - `13-graph` → gráfico SVG con 2 líneas animadas (react-native-svg) + pills flotantes
+  - `14-style` → selector de tema visual (8 temas de `THEMES`, sin candados) + icono de app (9 iconos de `APP_ICONS`); guarda preferencia en `OnboardingSession`, se aplica solo si el usuario se suscribe
+  - `15-trial` → fondo oscuro, checklist de beneficios de la prueba de 3 días, CTA "Empezar mi prueba"
+  - `16-notification` → permiso de notificaciones + recordatorio antes de que termine la prueba (día 2); también guarda el `Reminder` diario por defecto
+  - `17-paywall` → cronología vertical de 3 pasos (Hoy/Día 2/Día 4) + CTA único (sin botón "continuar sin premium", solo icono × de cierre) → `finishOnboarding()`
+- `finishOnboarding()` en `17-paywall`: guarda nombre, deporte, modos, racha=1, fecha, vistas=0; aplica `preferredTheme`/`preferredIcon` solo si `hasPremium` → navega a `/(tabs)/home`
 - Selección de deporte con estado activo
 - TimePicker nativo iOS para hora de notificación
 - Home inmersivo pantalla completa fondo `#1C1510`
@@ -358,7 +381,7 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
   - Migración: si hay `notification_hour` pero no `reminders`, crea un recordatorio por defecto (L-V, 1 aviso)
   - `scheduleReminders(reminders, sport)` — cancela todas las `type:'reminder'`, reprograma semanalmente
   - Tarjeta "Recordatorios" en settings muestra el conteo de recordatorios activos con `useFocusEffect`
-  - Onboarding crea un Reminder L-V con el count y rango horario elegidos por el usuario
+  - Onboarding (`16-notification`) crea un Reminder por defecto L-V, 3 avisos, 09:00–21:00
 
 ---
 
@@ -397,7 +420,16 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
   - Se llama en `app/_layout.tsx` al arrancar la app
   - Se llama en `src/usePremium.ts` al detectar pérdida de premium (local=true pero RC=false)
 - **`src/usePremium.ts`** — verifica RC si hay premium local; si RC dice false, llama `enforceFreeLimit()` y baja a free
-- **`app/onboarding/12-paywall.tsx`** — `finishOnboarding(hasPremium)` aplica free defaults si `hasPremium=false`
+- **`app/onboarding/17-paywall.tsx`** — `finishOnboarding(hasPremium)` aplica free defaults si `hasPremium=false`; si `hasPremium=true` aplica `preferredTheme`/`preferredIcon` guardados en `14-style`
+
+---
+
+## Analytics (PostHog)
+
+- **`src/analytics.ts`** — cliente `posthogClient` compartido (host `eu.i.posthog.com`) + helpers `track(event, props)`, `identify(userId, props)`, `screen(name, props)`
+- **`app/_layout.tsx`** — envuelve la app en `<PostHogProvider client={posthogClient}>` (fuera de `ThemeProvider`)
+- API key vía `process.env.EXPO_PUBLIC_POSTHOG_API_KEY`, con fallback hardcodeado para builds nativos
+- Eventos de onboarding: `onboarding_age_selected`, `onboarding_gender_selected`, `onboarding_goal_selected`, `onboarding_frequency_selected`, `onboarding_style_viewed`, `onboarding_style_theme_selected`, `onboarding_style_icon_selected`, `onboarding_trial_viewed`, `onboarding_trial_reminder_enabled`, `onboarding_trial_reminder_skipped`, `onboarding_paywall_viewed`, `onboarding_paywall_trial_started`, `onboarding_paywall_dismissed`
 
 ---
 
@@ -406,8 +438,8 @@ La pantalla 12 (paywall) es la única que llama a `Storage` y persiste los datos
 1. ~~**Modo sesión**~~ — implementado
 2. **Widget iOS** — pendiente de integración nativa con Xcode; los archivos Swift están en `widgets/` listos para añadir manualmente al proyecto Xcode; `src/widgetData.ts` simplificado (AsyncStorage, sin App Groups)
 3. ~~**Compartir frase como imagen**~~ — implementado (`ShareCard` + `captureAndShare`; disponible en home y favoritas)
-4. ~~**Paywall**~~ — implementado con RevenueCat (`/paywall` modal + onboarding `12-paywall`)
-5. **Icono de app** — pendiente, requiere `expo-dynamic-app-icon` estable; tarjeta en settings muestra "Próximamente"
+4. ~~**Paywall**~~ — implementado con RevenueCat (`/paywall` modal + onboarding `17-paywall`)
+5. **Icono de app** — pendiente, requiere `expo-dynamic-app-icon` estable; tarjeta en settings muestra "Próximamente" (se puede elegir en el onboarding `14-style`, pero solo se aplica de verdad si se reinstala el paquete)
 6. **Supabase** — sincronización en la nube cuando haya usuarios reales
 
 ---

@@ -7,38 +7,87 @@
       "body": "No estás solo. El 80% de las personas que quieren entrenar más fallan por falta de motivación en el momento justo, no por falta de ganas.",
       "button": "Lo reconozco →"
     },
-    "paywall": {
-      "eyebrow": "última pregunta",
-      "heading_1": "No se trata de",
-      "heading_accent": "fuerza de voluntad",
-      "subheading": "Se trata de tener la motivación correcta en el momento exacto. Eso es Thrive.",
-      "plan_label": "TU PLAN",
-      "timeline_today_title": "Hoy",
-      "timeline_today_desc": "3 días de acceso total, completamente gratis.",
-      "timeline_day2_title": "En 2 días",
-      "timeline_day2_desc": "Te avisamos antes de que termine tu prueba.",
-      "timeline_day3_title": "En 3 días",
-      "timeline_day3_desc": "Continúa con acceso total o cancela sin coste.",
-      "price": "Solo 2,99€/mes · Cancela cuando quieras",
-      "no_payment": "✓ No se requiere pago hoy",
-      "button_trial": "Prueba gratis 3 días →",
-      "button_skip": "Continuar sin premium",
-      "legal": "Después de la prueba, 2,99€/mes. Cancela en cualquier momento."
+    "age": {
+      "heading": "¿Cuántos años tienes?",
+      "heading_with_name": "¿Cuántos años tienes, %{name}?",
+      "subheading": "Adaptamos las frases a tu momento vital",
+      "under18": "Menos de 18",
+      "18-25": "18 – 25",
+      "26-35": "26 – 35",
+      "36-45": "36 – 45",
+      "over45": "Más de 45"
     },
-    "notifications_setup": {
-      "heading_1": "Recibe frases",
-      "heading_accent": "durante el día",
-      "subheading": "Pequeños empujones para que no pierdas el hilo.",
-      "how_many": "Cuántas",
-      "start_at": "Comenzar a las",
-      "end_at": "Terminar a las",
-      "at": "A las",
-      "summary": "Recibirás %{count} avisos entre las %{from} y las %{to}",
-      "summary_one": "Recibirás 1 aviso a las %{from}",
-      "streak_reminder": "Recordatorio de racha diaria",
-      "streak_reminder_desc": "Aviso vespertino para mantener tu racha",
-      "button_allow": "Permitir y guardar →",
-      "button_skip": "Ahora no"
+    "gender": {
+      "heading": "¿Cómo te identificas?",
+      "subheading": "Solo para personalizar mejor tu experiencia",
+      "male": "Hombre",
+      "female": "Mujer",
+      "other": "Prefiero no decir"
+    },
+    "goal": {
+      "heading": "¿Cuál es tu objetivo principal?",
+      "consistency_label": "Entrenar más seguido",
+      "consistency_desc": "Quiero ser más constante",
+      "restart_label": "Recuperar el hábito",
+      "restart_desc": "Lo dejé y quiero volver",
+      "start_label": "Empezar desde cero",
+      "start_desc": "Nunca he tenido rutina",
+      "maintain_label": "Mantener lo que tengo",
+      "maintain_desc": "Ya entreno, quiero motivación extra"
+    },
+    "frequency": {
+      "heading": "¿Cuánto quieres entrenar?",
+      "subheading": "Tu racha se adaptará a tu objetivo",
+      "2-3_label": "2-3 días / semana",
+      "2-3_desc": "Empezando poco a poco",
+      "4-5_label": "4-5 días / semana",
+      "4-5_desc": "Con compromiso serio",
+      "daily_label": "Cada día",
+      "daily_desc": "Máxima dedicación"
+    },
+    "style": {
+      "heading": "Hazla tuya, %{name}",
+      "subheading": "Elige cómo quieres que se vea Thrive",
+      "theme_label": "Tema",
+      "icon_label": "Icono",
+      "button": "Continuar →"
+    },
+    "trial": {
+      "heading": "Prueba Thrive\ncompletamente gratis",
+      "subheading": "3 días sin coste. Sin compromisos.",
+      "check_1": "Acceso total a todos los deportes y modos",
+      "check_2": "Sin límites durante la prueba",
+      "check_3": "Cancela cuando quieras",
+      "button": "Empezar mi prueba →",
+      "no_charge": "No se cobra nada hoy"
+    },
+    "notification": {
+      "heading": "Te avisamos antes\nde que termine",
+      "subheading": "El día antes de que acaben tus 3 días gratis, recibirás un recordatorio para que puedas decidir con calma.",
+      "preview_app": "Thrive",
+      "preview_title": "Tu prueba termina mañana",
+      "preview_body": "¿Quieres continuar con Thrive Premium?",
+      "push_body": "Tu prueba termina mañana. ¿Quieres continuar con Thrive Premium?",
+      "button_enable": "Activar recordatorio →",
+      "button_skip": "Continuar sin recordatorio"
+    },
+    "paywall": {
+      "heading": "Empieza hoy, decide después",
+      "subheading": "Tu prueba gratuita comienza ahora",
+      "timeline_today_day": "Hoy",
+      "timeline_today_title": "Acceso total gratis",
+      "timeline_today_desc": "Todos los deportes, modos e iconos desbloqueados.",
+      "timeline_day2_day": "Día 2",
+      "timeline_day2_title": "Te recordamos",
+      "timeline_day2_desc": "Recibirás un aviso antes de que termine tu prueba.",
+      "timeline_day4_day": "Día 4",
+      "timeline_day4_title": "Decides tú",
+      "timeline_day4_desc": "Continúa por %{price}/año o cancela sin coste.",
+      "after_trial": "Después de la prueba, %{price}/año.",
+      "button_trial": "Empezar prueba gratis →",
+      "processing": "Procesando...",
+      "restore": "Restaurar compras",
+      "legal": "Cancela cuando quieras desde el App Store."
     },
     "graph": {
       "heading_1": "La escritura está",
@@ -63,6 +112,8 @@
       "heading_accent": "tu plan personalizado",
       "subheading": "Basándonos en tus respuestas, hemos diseñado tu experiencia en Thrive.",
       "sport_label": "TU DEPORTE",
+      "goal_label": "TU OBJETIVO",
+      "frequency_label": "TU FRECUENCIA",
       "mode_label": "MODO RECOMENDADO",
       "barrier_label": "TU RETO",
       "metric": "El 78% de usuarios de Thrive mantienen su racha más de 30 días.",
@@ -78,23 +129,12 @@
       "barrier_consistency": "Motivación constante para que no abandones."
     },
     "loading": {
-      "step_1": "Analizando tu deporte...",
-      "step_2": "Identificando tu barrera...",
+      "step_1": "Analizando tu perfil...",
+      "step_2": "Evaluando tu objetivo...",
       "step_3": "Configurando tu modo...",
-      "step_4": "Creando tu perfil...",
-      "done": "Perfil listo"
-    },
-    "commitment": {
-      "eyebrow": "casi listo, %{name}",
-      "heading_1": "¿Qué tan",
-      "heading_accent": "comprometido",
-      "heading_2": "estás para cambiar esto?",
-      "all_in": "¡Voy con todo!",
-      "ready": "Estoy listo para comprometerme",
-      "trying": "Quiero intentarlo",
-      "curious": "Tengo curiosidad",
-      "browsing": "Solo estoy viendo",
-      "hint": "Elige una opción para continuar"
+      "step_4": "Creando tu plan personalizado...",
+      "done": "Perfil listo",
+      "skip": "Toca para continuar"
     },
     "barrier": {
       "eyebrow": "sé honesto",
@@ -105,7 +145,14 @@
       "energy": "No tengo energía cuando llega el momento",
       "habit": "No he logrado crear el hábito",
       "consistency": "Empiezo fuerte pero no me mantengo",
-      "hint": "Elige una opción para continuar"
+      "commitment_heading_1": "¿Qué tan",
+      "commitment_heading_accent": "comprometido estás",
+      "commitment_all_in": "¡Voy con todo!",
+      "commitment_ready": "Estoy listo para comprometerme",
+      "commitment_trying": "Quiero intentarlo",
+      "commitment_curious": "Tengo curiosidad",
+      "commitment_browsing": "Solo estoy viendo",
+      "button": "Continuar →"
     },
     "sport": {
       "eyebrow_with_name": "Hola, %{name}",

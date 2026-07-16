@@ -1,9 +1,11 @@
+import { posthogClient } from "@/src/analytics";
 import { enforceFreeLimit } from "@/src/premiumGuard";
 import { initRevenueCat } from "@/src/revenue";
 import { ThemeProvider } from "@/src/ThemeContext";
 import { isRunningInExpoGo } from "expo";
 import * as Notifications from "expo-notifications";
 import { Stack } from "expo-router";
+import { PostHogProvider } from "posthog-react-native";
 import { useEffect } from "react";
 
 export default function RootLayout() {
@@ -31,20 +33,22 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <ThemeProvider>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="settings" />
-        <Stack.Screen name="reminders" />
-        <Stack.Screen name="feedback" />
-        <Stack.Screen name="icon-selector" />
-        <Stack.Screen
-          name="paywall"
-          options={{ presentation: "modal", headerShown: false }}
-        />
-      </Stack>
-    </ThemeProvider>
+    <PostHogProvider client={posthogClient}>
+      <ThemeProvider>
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="settings" />
+          <Stack.Screen name="reminders" />
+          <Stack.Screen name="feedback" />
+          <Stack.Screen name="icon-selector" />
+          <Stack.Screen
+            name="paywall"
+            options={{ presentation: "modal", headerShown: false }}
+          />
+        </Stack>
+      </ThemeProvider>
+    </PostHogProvider>
   );
 }

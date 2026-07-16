@@ -2,11 +2,20 @@ import { t } from "@/src/i18n";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { Animated, Easing, StyleSheet, Text, View } from "react-native";
+import {
+    Animated,
+    Easing,
+    StyleSheet,
+    Text,
+    TouchableWithoutFeedback,
+    View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const STEP_KEYS = ["step_1", "step_2", "step_3", "step_4"] as const;
-const STEP_TIMINGS = [800, 1800, 2900, 4000];
+const STEP_TIMINGS = [400, 1000, 1700, 2400];
+const DONE_DELAY = 2800;
+const NAV_DELAY = 3000;
 
 function CheckItem({ label, visible }: { label: string; visible: boolean }) {
   const opacity = useRef(new Animated.Value(0)).current;
@@ -19,16 +28,19 @@ function CheckItem({ label, visible }: { label: string; visible: boolean }) {
       Animated.parallel([
         Animated.timing(opacity, {
           toValue: 1,
-          duration: 300,
+          duration: 250,
           useNativeDriver: true,
         }),
         Animated.timing(translateX, {
           toValue: 0,
-          duration: 300,
+          duration: 250,
           easing: Easing.out(Easing.quad),
           useNativeDriver: true,
         }),
       ]).start();
+    } else if (visible) {
+      opacity.setValue(1);
+      translateX.setValue(0);
     }
   }, [visible]);
 
@@ -49,16 +61,25 @@ export default function Loading() {
   const [progress, setProgress] = useState(0);
   const [visibleSteps, setVisibleSteps] = useState(0);
   const [showDone, setShowDone] = useState(false);
+  const skipped = useRef(false);
+  const navigated = useRef(false);
 
   const animatedProgress = useRef(new Animated.Value(0)).current;
   const circlePulse = useRef(new Animated.Value(1)).current;
   const doneOpacity = useRef(new Animated.Value(0)).current;
 
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  function goToSummary() {
+    if (navigated.current) return;
+    navigated.current = true;
+    router.replace("/onboarding/11-summary");
+  }
+
   useEffect(() => {
-    // Progress counter
     Animated.timing(animatedProgress, {
       toValue: 100,
-      duration: 5000,
+      duration: NAV_DELAY,
       easing: Easing.inOut(Easing.quad),
       useNativeDriver: false,
     }).start();
@@ -67,25 +88,23 @@ export default function Loading() {
       setProgress(Math.round(value));
     });
 
-    // Circle pulse loop
     Animated.loop(
       Animated.sequence([
         Animated.timing(circlePulse, {
           toValue: 1.04,
-          duration: 800,
+          duration: 500,
           easing: Easing.inOut(Easing.sin),
           useNativeDriver: true,
         }),
         Animated.timing(circlePulse, {
           toValue: 1,
-          duration: 800,
+          duration: 500,
           easing: Easing.inOut(Easing.sin),
           useNativeDriver: true,
         }),
       ]),
     ).start();
 
-    // Steps
     const stepTimers = STEP_TIMINGS.map((delay, i) =>
       setTimeout(() => {
         setVisibleSteps(i + 1);
@@ -93,59 +112,77 @@ export default function Loading() {
       }, delay),
     );
 
-    // Done text
     const doneTimer = setTimeout(() => {
       setShowDone(true);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       Animated.timing(doneOpacity, {
         toValue: 1,
-        duration: 400,
+        duration: 300,
         useNativeDriver: true,
       }).start();
-    }, 4800);
+    }, DONE_DELAY);
 
-    // Navigate
-    const navTimer = setTimeout(() => {
-      router.replace("/onboarding/08-summary");
-    }, 5400);
+    const navTimer = setTimeout(goToSummary, NAV_DELAY);
+
+    timers.current = [...stepTimers, doneTimer, navTimer];
 
     return () => {
       animatedProgress.removeListener(listener);
-      stepTimers.forEach(clearTimeout);
-      clearTimeout(doneTimer);
-      clearTimeout(navTimer);
+      timers.current.forEach(clearTimeout);
     };
   }, []);
 
+  function handleSkip() {
+    if (skipped.current || navigated.current) return;
+    skipped.current = true;
+    timers.current.forEach(clearTimeout);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+
+    animatedProgress.stopAnimation();
+    animatedProgress.setValue(100);
+    setProgress(100);
+    setVisibleSteps(STEP_KEYS.length);
+    setShowDone(true);
+    doneOpacity.setValue(1);
+
+    setTimeout(goToSummary, 200);
+  }
+
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <Animated.View
-          style={[
-            styles.circleWrapper,
-            { transform: [{ scale: circlePulse }] },
-          ]}
-        >
-          <View style={styles.circle}>
-            <Text style={styles.percentage}>{progress}%</Text>
+    <TouchableWithoutFeedback onPress={handleSkip}>
+      <SafeAreaView style={styles.container}>
+        <View style={styles.content}>
+          <Animated.View
+            style={[
+              styles.circleWrapper,
+              { transform: [{ scale: circlePulse }] },
+            ]}
+          >
+            <View style={styles.circle}>
+              <Text style={styles.percentage}>{progress}%</Text>
+            </View>
+          </Animated.View>
+
+          <View style={styles.steps}>
+            {STEP_KEYS.map((key, i) => (
+              <CheckItem
+                key={key}
+                label={t(`onboarding.loading.${key}`)}
+                visible={visibleSteps > i}
+              />
+            ))}
           </View>
-        </Animated.View>
 
-        <View style={styles.steps}>
-          {STEP_KEYS.map((key, i) => (
-            <CheckItem
-              key={key}
-              label={t(`onboarding.loading.${key}`)}
-              visible={visibleSteps > i}
-            />
-          ))}
+          <Animated.Text style={[styles.done, { opacity: doneOpacity }]}>
+            {t("onboarding.loading.done")}
+          </Animated.Text>
+
+          {!showDone && (
+            <Text style={styles.skipHint}>{t("onboarding.loading.skip")}</Text>
+          )}
         </View>
-
-        <Animated.Text style={[styles.done, { opacity: doneOpacity }]}>
-          {t("onboarding.loading.done")}
-        </Animated.Text>
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </TouchableWithoutFeedback>
   );
 }
 
@@ -209,5 +246,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "500",
     color: "#2D1F0E",
+  },
+  skipHint: {
+    marginTop: 28,
+    fontSize: 12,
+    color: "#C8A882",
   },
 });

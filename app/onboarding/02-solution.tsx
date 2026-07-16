@@ -36,7 +36,7 @@ export default function Solution() {
       Animated.timing(animatedValues[i], {
         toValue: 1,
         duration: 800,
-        delay: i * 900,
+        delay: i * 500,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
@@ -45,7 +45,7 @@ export default function Solution() {
     const bodyAnim = Animated.timing(bodyOpacity, {
       toValue: 1,
       duration: 1000,
-      delay: n * 900 + 200,
+      delay: n * 500 + 200,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: true,
     });
@@ -53,7 +53,7 @@ export default function Solution() {
     const hintAnim = Animated.timing(hintOpacity, {
       toValue: 1,
       duration: 800,
-      delay: n * 900 + 1000,
+      delay: n * 500 + 1000,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: true,
     });
@@ -63,13 +63,13 @@ export default function Solution() {
     SEGMENTS.forEach((_, i) => {
       setTimeout(() => {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-      }, i * 900 + 400);
+      }, i * 500 + 400);
     });
 
     const doneTimer = setTimeout(() => {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
       setAllVisible(true);
-    }, n * 900 + 1000);
+    }, n * 500 + 1000);
 
     return () => clearTimeout(doneTimer);
   }, []);

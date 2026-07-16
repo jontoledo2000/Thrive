@@ -24,6 +24,8 @@ const SPORT_ICONS: Record<
   gym: "barbell-outline",
   yoga: "leaf-outline",
   cycling: "bicycle-outline",
+  pilates: "fitness-outline",
+  crossfit: "flash-outline",
 };
 
 function AnimatedCard({
@@ -71,22 +73,28 @@ export default function Summary() {
   const [sport, setSport] = useState("running");
   const [barrier, setBarrier] = useState("motivation");
   const [mode, setMode] = useState("impulso");
+  const [goal, setGoal] = useState("consistency");
+  const [frequency, setFrequency] = useState("2-3");
 
   const headerOpacity = useRef(new Animated.Value(0)).current;
   const headerY = useRef(new Animated.Value(8)).current;
 
   useEffect(() => {
     async function load() {
-      const [n, s, b, m] = await Promise.all([
+      const [n, s, b, m, g, f] = await Promise.all([
         OnboardingSession.getName(),
         OnboardingSession.getSport(),
         OnboardingSession.getBarrier(),
         OnboardingSession.getRecommendedMode(),
+        OnboardingSession.getGoal(),
+        OnboardingSession.getFrequency(),
       ]);
       setName(n);
       setSport(s || "running");
       setBarrier(b || "motivation");
       setMode(m || "impulso");
+      setGoal(g || "consistency");
+      setFrequency(f || "2-3");
     }
     load();
 
@@ -108,7 +116,7 @@ export default function Summary() {
 
   function handleContinue() {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace("/onboarding/09-streak");
+    router.replace("/onboarding/12-streak");
   }
 
   const sportName = t(`onboarding.sport.${sport}`);
@@ -116,12 +124,14 @@ export default function Summary() {
   const modeName = t(`modes.${mode}`);
   const modeDesc = t(`onboarding.summary.mode_desc_${mode}`);
   const barrierText = t(`onboarding.summary.barrier_${barrier}`);
+  const goalName = t(`onboarding.goal.${goal}_label`);
+  const frequencyName = t(`onboarding.frequency.${frequency}_label`);
   const buttonLabel = t("onboarding.summary.button", { name });
   const heading1 = t("onboarding.summary.heading_1", { name });
 
   return (
     <SafeAreaView style={styles.container}>
-      <OnboardingProgress current={8} />
+      <OnboardingProgress current={11} />
 
       <ScrollView
         contentContainerStyle={styles.scroll}
@@ -145,7 +155,7 @@ export default function Summary() {
           </Text>
         </Animated.View>
 
-        <AnimatedCard delay={400} style={styles.cardDark}>
+        <AnimatedCard delay={300} style={styles.cardDark}>
           <Text style={styles.cardLabel}>
             {t("onboarding.summary.sport_label")}
           </Text>
@@ -155,7 +165,27 @@ export default function Summary() {
           </View>
         </AnimatedCard>
 
+        <AnimatedCard delay={450} style={styles.cardLight}>
+          <Text style={styles.cardLabel}>
+            {t("onboarding.summary.goal_label")}
+          </Text>
+          <View style={styles.cardRow}>
+            <Ionicons name="flag-outline" size={28} color="#D4521C" />
+            <Text style={styles.cardValueDark}>{goalName}</Text>
+          </View>
+        </AnimatedCard>
+
         <AnimatedCard delay={600} style={styles.cardLight}>
+          <Text style={styles.cardLabel}>
+            {t("onboarding.summary.frequency_label")}
+          </Text>
+          <View style={styles.cardRow}>
+            <Ionicons name="calendar-outline" size={28} color="#D4521C" />
+            <Text style={styles.cardValueDark}>{frequencyName}</Text>
+          </View>
+        </AnimatedCard>
+
+        <AnimatedCard delay={750} style={styles.cardLight}>
           <Text style={styles.cardLabel}>
             {t("onboarding.summary.mode_label")}
           </Text>
@@ -166,14 +196,14 @@ export default function Summary() {
           <Text style={styles.modeDesc}>{modeDesc}</Text>
         </AnimatedCard>
 
-        <AnimatedCard delay={800} style={styles.cardLight}>
+        <AnimatedCard delay={900} style={styles.cardLight}>
           <Text style={styles.cardLabel}>
             {t("onboarding.summary.barrier_label")}
           </Text>
           <Text style={styles.barrierText}>{barrierText}</Text>
         </AnimatedCard>
 
-        <AnimatedCard delay={1000} style={styles.metric}>
+        <AnimatedCard delay={1050} style={styles.metric}>
           <Text style={styles.metricText}>
             {t("onboarding.summary.metric")}
           </Text>
