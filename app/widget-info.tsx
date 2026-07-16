@@ -3,8 +3,10 @@ import { t } from "@/src/i18n";
 import { useTheme } from "@/src/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+const STEP_KEYS = ["step_1", "step_2", "step_3", "step_4", "step_5"] as const;
 
 export default function WidgetInfo() {
   const { theme } = useTheme();
@@ -16,36 +18,50 @@ export default function WidgetInfo() {
         onBack={() => router.back()}
       />
 
-      <View style={styles.content}>
+      <ScrollView
+        contentContainerStyle={styles.scroll}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={[styles.iconWrap, { backgroundColor: theme.backgroundCard }]}>
           <Ionicons name="grid-outline" size={40} color="#D4521C" />
         </View>
 
-        <Text style={[styles.subtitle, { color: theme.text }]}>
-          {t("widget_info.subtitle") as string}
+        <Text style={[styles.heading, { color: theme.text }]}>
+          {t("widget_info.heading") as string}
         </Text>
-        <Text style={[styles.body, { color: theme.textMuted }]}>
-          {t("widget_info.body") as string}
+        <Text style={[styles.subheading, { color: theme.textMuted }]}>
+          {t("widget_info.subheading") as string}
         </Text>
 
-        <TouchableOpacity
-          style={styles.cta}
-          onPress={() => router.back()}
-          activeOpacity={0.85}
-        >
-          <Text style={styles.ctaText}>{t("widget_info.cta") as string}</Text>
-        </TouchableOpacity>
-      </View>
+        <View style={styles.steps}>
+          {STEP_KEYS.map((key, i) => (
+            <View key={key} style={styles.stepRow}>
+              <View style={styles.stepNumber}>
+                <Text style={styles.stepNumberText}>{i + 1}</Text>
+              </View>
+              <Text style={[styles.stepText, { color: theme.text }]}>
+                {t(`widget_info.${key}`) as string}
+              </Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={[styles.noteCard, { backgroundColor: theme.backgroundCard }]}>
+          <Ionicons name="information-circle-outline" size={18} color="#D4521C" />
+          <Text style={[styles.noteText, { color: theme.textMuted }]}>
+            {t("widget_info.note") as string}
+          </Text>
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  content: {
-    flex: 1,
+  scroll: {
+    padding: 24,
+    paddingBottom: 40,
     alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 32,
   },
   iconWrap: {
     width: 88,
@@ -55,29 +71,58 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: 24,
   },
-  subtitle: {
+  heading: {
     fontSize: 20,
     fontWeight: "500",
     textAlign: "center",
-    marginBottom: 12,
+    marginBottom: 8,
   },
-  body: {
+  subheading: {
     fontSize: 15,
     lineHeight: 22,
     textAlign: "center",
     marginBottom: 32,
   },
-  cta: {
-    backgroundColor: "#D4521C",
-    borderRadius: 12,
-    paddingVertical: 16,
-    paddingHorizontal: 32,
+  steps: {
     alignSelf: "stretch",
-    alignItems: "center",
+    gap: 20,
+    marginBottom: 28,
   },
-  ctaText: {
+  stepRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 14,
+  },
+  stepNumber: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: "#D4521C",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  stepNumberText: {
     color: "#FFF5EE",
-    fontSize: 16,
-    fontWeight: "500",
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  stepText: {
+    flex: 1,
+    fontSize: 15,
+    lineHeight: 21,
+    paddingTop: 3,
+  },
+  noteCard: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 10,
+    alignSelf: "stretch",
+    borderRadius: 14,
+    padding: 16,
+  },
+  noteText: {
+    flex: 1,
+    fontSize: 13,
+    lineHeight: 19,
   },
 });

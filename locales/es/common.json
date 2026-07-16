@@ -238,10 +238,15 @@
       "en": "English"
     },
     "widget_info": {
-      "title": "Widgets",
-      "subtitle": "Añade Thrive a tu pantalla de inicio",
-      "body": "Los widgets de Thrive están en camino. Cuando estén disponibles, podrás añadir tu frase del día y tu racha directamente a la pantalla de inicio o bloqueo de tu iPhone.",
-      "cta": "Entendido"
+      "title": "Widget",
+      "heading": "Añade Thrive a tu pantalla de inicio",
+      "subheading": "Recibe una frase motivadora cada vez que mires el móvil.",
+      "step_1": "Mantén pulsada la pantalla de inicio hasta que los iconos tiemblen.",
+      "step_2": "Pulsa el botón + en la esquina superior izquierda.",
+      "step_3": "Busca \"Thrive\" en la lista de widgets.",
+      "step_4": "Elige el tamaño — pequeño o mediano.",
+      "step_5": "Pulsa \"Añadir widget\" y colócalo donde quieras.",
+      "note": "El widget muestra la frase más reciente de Thrive y se actualiza cada hora automáticamente."
     }
   },
   "modes": {

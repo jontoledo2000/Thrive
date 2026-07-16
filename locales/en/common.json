@@ -238,10 +238,15 @@
       "en": "English"
     },
     "widget_info": {
-      "title": "Widgets",
-      "subtitle": "Add Thrive to your home screen",
-      "body": "Thrive widgets are on their way. Once available, you'll be able to add your quote of the day and streak straight to your iPhone's home or lock screen.",
-      "cta": "Got it"
+      "title": "Widget",
+      "heading": "Add Thrive to your home screen",
+      "subheading": "Get a motivational quote every time you check your phone.",
+      "step_1": "Long press the home screen until the icons start wiggling.",
+      "step_2": "Tap the + button in the top left corner.",
+      "step_3": "Search for \"Thrive\" in the widget list.",
+      "step_4": "Choose the size — small or medium.",
+      "step_5": "Tap \"Add Widget\" and place it wherever you like.",
+      "note": "The widget shows your latest Thrive quote and updates automatically every hour."
     }
   },
   "modes": {
