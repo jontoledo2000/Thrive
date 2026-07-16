@@ -1,21 +1,21 @@
 import { ScreenHeader } from "@/components/ScreenHeader";
 import StreakCalendar from "@/components/StreakCalendar";
-import { track } from "@/src/analytics";
-import { useDeviceType } from "@/src/device";
 import i18n, { t } from "@/src/i18n";
 import { scheduleReminders } from "@/src/notifications";
+import { OnboardingSession } from "@/src/onboardingSession";
 import { FREE_LIMITS } from "@/src/premium";
+import { enforceFreeLimit } from "@/src/premiumGuard";
 import { Mode } from "@/src/quotes";
 import { Storage } from "@/src/storage";
 import { useTheme } from "@/src/ThemeContext";
 import { usePremium } from "@/src/usePremium";
 import { Ionicons } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
 import * as Linking from "expo-linking";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
-    ActivityIndicator,
     Alert,
     Animated,
     Dimensions,
@@ -28,9 +28,8 @@ import {
     Text,
     TextInput,
     TouchableOpacity,
-    View
+    View,
 } from "react-native";
-import Purchases from "react-native-purchases";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const { width: screenWidth } = Dimensions.get("window");
@@ -244,15 +243,11 @@ function SheetOption({
 export default function Settings() {
   const { theme, themeMode, setThemeMode } = useTheme();
   const { isPremium, refresh: refreshPremium } = usePremium();
-  const { maxWidth, width: deviceWidth } = useDeviceType();
-  const effectiveWidth = Math.min(deviceWidth, maxWidth);
-  const cardWidth = (effectiveWidth - 52) / 2;
   const [sport, setSport] = useState<SportKey>("running");
   const [modes, setModes] = useState<Mode[]>(["impulso"]);
   const [streak, setStreak] = useState(0);
   const [userName, setUserName] = useState("");
   const [language, setLanguage] = useState<LangKey>("es");
-  const [restoringPurchases, setRestoringPurchases] = useState(false);
 
   const [sportSheetVisible, setSportSheetVisible] = useState(false);
   const [modeSheetVisible, setModeSheetVisible] = useState(false);
@@ -299,7 +294,6 @@ export default function Settings() {
   }
 
   useEffect(() => {
-    track('settings_opened');
     (async () => {
       const [storedSport, storedStreak, storedModes, storedName, storedLang] =
         await Promise.all([
@@ -439,39 +433,23 @@ export default function Settings() {
   const QUICK_ACTIONS = [
     {
       icon: "apps-outline" as const,
-      labelKey: "profile.icon_app",
-      onPress: () => {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-        if (isPremium) {
-          router.push("/icon-selector");
-        } else {
-          router.push("/paywall");
-        }
-      },
+      labelKey: "settings.app_icon",
+      badge: true,
     },
     {
       icon: "notifications-outline" as const,
       labelKey: "settings.reminders",
-      route: "/reminders" as const,
+      route: "/reminders",
     },
     {
       icon: "grid-outline" as const,
       labelKey: "profile.widgets",
-      onPress: () => {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-        router.push("/widget-info");
-      },
-    },
-    {
-      icon: "watch-outline" as const,
-      labelKey: "profile.apple_watch",
       badge: true,
     },
   ];
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.background }]}>
-      <View style={[styles.responsiveWrapper, { maxWidth }]}>
       <ScreenHeader
         title={t("settings.profile")}
         onBack={() => router.back()}
@@ -514,7 +492,7 @@ export default function Settings() {
                 key={item.labelKey}
                 style={[
                   styles.quickCard,
-                  { width: cardWidth, backgroundColor: theme.backgroundCard },
+                  { width: CARD_WIDTH, backgroundColor: theme.backgroundCard },
                 ]}
                 onPress={
                   hasOnPress
@@ -531,7 +509,7 @@ export default function Settings() {
                             });
                           } else {
                             router.push(
-                              (item as { route: "/reminders" }).route,
+                              (item as { route: string }).route as string,
                             );
                           }
                         }
@@ -557,51 +535,6 @@ export default function Settings() {
             );
           })}
         </View>
-
-        {/* Restaurar compras — solo para usuarios no premium */}
-        {!isPremium && (
-          <TouchableOpacity
-            style={[
-              styles.restoreButton,
-              { backgroundColor: theme.backgroundCard, borderColor: theme.border },
-            ]}
-            onPress={async () => {
-              try {
-                setRestoringPurchases(true);
-                const customerInfo = await Purchases.restorePurchases();
-                if (customerInfo.entitlements.active["premium"]) {
-                  await Storage.setPremium(true);
-                  refreshPremium();
-                  Alert.alert(
-                    t("settings.restore_success_title") as string,
-                    t("settings.restore_success_message") as string,
-                  );
-                } else {
-                  Alert.alert(
-                    t("settings.restore_none_title") as string,
-                    t("settings.restore_none_message") as string,
-                  );
-                }
-              } catch (e) {
-                Alert.alert(
-                  t("common.error") as string,
-                  t("settings.restore_error") as string,
-                );
-              } finally {
-                setRestoringPurchases(false);
-              }
-            }}
-            activeOpacity={0.7}
-          >
-            {restoringPurchases ? (
-              <ActivityIndicator size="small" color={theme.textMuted} />
-            ) : (
-              <Text style={[styles.restoreText, { color: theme.textMuted }]}>
-                {t("settings.restore_purchases") as string}
-              </Text>
-            )}
-          </TouchableOpacity>
-        )}
 
         {/* Configuración */}
         <Text style={[styles.sectionHeader, { color: theme.textMuted }]}>
@@ -722,7 +655,7 @@ export default function Settings() {
             onPress={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
               Linking.openURL(
-                "https://apps.apple.com/app/thrive-sport/id0000000000",
+                "https://apps.apple.com/app/thrive-sport/id6761429619",
               );
             }}
             activeOpacity={0.7}
@@ -742,12 +675,104 @@ export default function Settings() {
               {t("profile.version") as string}
             </Text>
             <Text style={[styles.configValue, { color: theme.textMuted }]}>
-              1.0.3
+              1.0.0
             </Text>
           </View>
         </View>
+
+        {__DEV__ && (
+          <View style={{ marginHorizontal: 20, marginTop: 24, gap: 10 }}>
+            <Text
+              style={{
+                fontSize: 11,
+                color: theme.textMuted,
+                letterSpacing: 1,
+                textTransform: "uppercase",
+                marginBottom: 4,
+              }}
+            >
+              Debug
+            </Text>
+            <TouchableOpacity
+              style={{
+                backgroundColor: "#A32D2D",
+                borderRadius: 12,
+                padding: 14,
+                alignItems: "center",
+              }}
+              onPress={async () => {
+                await Storage.setPremium(false);
+                await enforceFreeLimit();
+                await refreshPremium();
+                Alert.alert(
+                  "Debug",
+                  "Premium desactivado y límites aplicados.",
+                );
+              }}
+            >
+              <Text style={{ color: "#FFF", fontSize: 13, fontWeight: "500" }}>
+                Desactivar premium (debug)
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                backgroundColor: "#1A5C2D",
+                borderRadius: 12,
+                padding: 14,
+                alignItems: "center",
+              }}
+              onPress={async () => {
+                await Storage.setPremium(true);
+                await refreshPremium();
+                Alert.alert("Debug", "Premium activado.");
+              }}
+            >
+              <Text style={{ color: "#FFF", fontSize: 13, fontWeight: "500" }}>
+                Activar premium (debug)
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                backgroundColor: "#A32D2D",
+                borderRadius: 12,
+                padding: 14,
+                alignItems: "center",
+                borderWidth: 1,
+                borderColor: "#A32D2D",
+              }}
+              onPress={async () => {
+                await AsyncStorage.clear();
+                router.replace("/");
+              }}
+            >
+              <Text style={{ color: "#FFF", fontSize: 13, fontWeight: "500" }}>
+                Reset app completo (debug)
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={{
+                backgroundColor: "#2D1F0E",
+                borderRadius: 12,
+                padding: 14,
+                alignItems: "center",
+                borderWidth: 1,
+                borderColor: "#8B5E3C",
+              }}
+              onPress={async () => {
+                await AsyncStorage.removeItem("onboarding_done");
+                await OnboardingSession.clear();
+                router.replace("/onboarding/01-problem");
+              }}
+            >
+              <Text
+                style={{ color: "#F5F0E8", fontSize: 13, fontWeight: "500" }}
+              >
+                Ver onboarding (debug)
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </ScrollView>
-      </View>
 
       {/* Name sheet */}
       <BottomSheet
@@ -991,11 +1016,6 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#F5F0E8",
   },
-  responsiveWrapper: {
-    flex: 1,
-    width: "100%",
-    alignSelf: "center",
-  },
   scroll: {
     paddingBottom: 40,
   },
@@ -1015,17 +1035,6 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 10,
     marginHorizontal: 20,
-  },
-  restoreButton: {
-    marginHorizontal: 20,
-    marginTop: 8,
-    padding: 14,
-    borderRadius: 12,
-    alignItems: "center",
-    borderWidth: 0.5,
-  },
-  restoreText: {
-    fontSize: 13,
   },
   quickCard: {
     height: 90,
@@ -1100,7 +1109,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: 14,
     paddingHorizontal: 16,
-    minHeight: 52,
   },
   configIcon: {
     marginRight: 10,
@@ -1241,18 +1249,5 @@ const styles = StyleSheet.create({
     fontSize: 9,
     fontWeight: "600",
     color: "#FFF5EE",
-  },
-  debugBtn: {
-    marginHorizontal: 20,
-    marginTop: 12,
-    marginBottom: 32,
-    backgroundColor: "#3A3226",
-    borderRadius: 12,
-    padding: 14,
-    alignItems: "center",
-  },
-  debugBtnText: {
-    fontSize: 13,
-    color: "#C8A882",
   },
 });
