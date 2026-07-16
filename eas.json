@@ -16,6 +16,12 @@
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "appleId": "thrivefitness.app@gmail.com",
+        "ascAppId": "6761429619",
+        "appleTeamId": "N6NYR8QHUG"
+      }
+    }
   }
 }
