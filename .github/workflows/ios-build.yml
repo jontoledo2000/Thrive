@@ -1,14 +1,12 @@
 name: iOS Production Build
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'app/**'
-      - 'src/**'
-      - 'components/**'
-      - 'locales/**'
-      - 'package.json'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number (e.g. 1.0.3)'
+        required: true
+        default: '1.0.3'
 
 jobs:
   build:
