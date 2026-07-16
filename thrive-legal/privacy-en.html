@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Thrive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F5F0E8;
+      --dark: #2D1F0E;
+      --orange: #D4521C;
+      --muted: #6B5A40;
+      --sand: #E8DCC8;
+      --roble: #8B5E3C;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+    header {
+      background: var(--dark);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+    .logo {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 400;
+      color: #F5F0E8;
+      line-height: 1.2;
+    }
+    .date {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--roble);
+      letter-spacing: 0.5px;
+    }
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+    .intro {
+      background: var(--sand);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 48px;
+      border-left: 3px solid var(--orange);
+    }
+    .intro p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    section { margin-bottom: 44px; }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--sand);
+    }
+    p { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+    ul { list-style: none; margin: 12px 0; }
+    ul li {
+      font-size: 15px;
+      color: var(--muted);
+      padding: 6px 0 6px 20px;
+      position: relative;
+    }
+    ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+    }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      background: var(--dark);
+      font-size: 13px;
+      color: var(--roble);
+    }
+    footer span { color: var(--orange); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Thrive</div>
+  <h1>Privacy Policy</h1>
+  <p class="date">Last updated: April 2026</p>
+</header>
+
+<main>
+  <div class="intro">
+    <p>At Thrive, we take your privacy seriously. This policy clearly explains what data we collect, how we use it, and what rights you have. If you have any questions, contact us at <a href="mailto:thrivefitness.app@gmail.com">thrivefitness.app@gmail.com</a>.</p>
+  </div>
+
+  <section>
+    <h2>1. Information We Collect</h2>
+    <p>Thrive is designed to work primarily locally on your device. We collect the minimum information necessary:</p>
+    <p><strong>Information you provide directly:</strong></p>
+    <ul>
+      <li>Name entered during onboarding (stored locally)</li>
+      <li>Sport and motivation mode selected (stored locally)</li>
+      <li>Notification and reminder preferences (stored locally)</li>
+      <li>Daily streak and usage statistics (stored locally)</li>
+      <li>Saved favourite quotes (stored locally)</li>
+    </ul>
+    <p>All of this information is stored exclusively on your device using AsyncStorage and <strong>is never sent to our servers</strong>.</p>
+    <p><strong>Information automatically collected:</strong></p>
+    <ul>
+      <li>Subscription and payment data processed through RevenueCat and Apple's payment systems</li>
+      <li>Basic technical data (app version, operating system) for error monitoring</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Subscription Data</h2>
+    <p>If you purchase Thrive Premium, payment processing is handled through Apple App Store and RevenueCat. We do not have access to your payment details or credit card information.</p>
+    <ul>
+      <li>Apple handles payment processing according to their own terms</li>
+      <li>RevenueCat manages your subscription status</li>
+      <li>You can cancel your subscription at any time from your iPhone Settings</li>
+    </ul>
+    <p>For more information on how Apple handles your data: <a href="https://www.apple.com/privacy/" target="_blank">apple.com/privacy</a></p>
+    <p>RevenueCat privacy policy: <a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></p>
+  </section>
+
+  <section>
+    <h2>3. Notifications</h2>
+    <p>Thrive can send you local notifications with motivational quotes based on your chosen configuration. These notifications are scheduled directly on your device and do not require an internet connection or data transmission to external servers.</p>
+    <p>You can disable notifications at any time from Settings → Notifications → Thrive on your iPhone.</p>
+  </section>
+
+  <section>
+    <h2>4. Analytics and Third Parties</h2>
+    <p>Thrive does not use third-party analytics tools that collect behavioural data. We do not share, sell, or transfer your personal data to any third party.</p>
+    <p>The only third-party service we use is RevenueCat for subscription management. No other external service has access to your data.</p>
+  </section>
+
+  <section>
+    <h2>5. Your Rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li>Access all your data — it is on your device, always available to you</li>
+      <li>Delete your data — uninstall the app and all local data is erased</li>
+      <li>Cancel your subscription at any time without penalty</li>
+      <li>Contact us for any privacy-related questions</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. European Users (GDPR)</h2>
+    <p>If you are located in the European Union, you have the following additional rights under the General Data Protection Regulation (GDPR):</p>
+    <ul>
+      <li><strong>Right of access (Article 15):</strong> Obtain confirmation of data processing and access to your data</li>
+      <li><strong>Right to rectification (Article 16):</strong> Correct inaccurate or incomplete data</li>
+      <li><strong>Right to erasure (Article 17):</strong> Request deletion of your data ("right to be forgotten")</li>
+      <li><strong>Right to restriction (Article 18):</strong> Limit how we use your data</li>
+      <li><strong>Right to data portability (Article 20):</strong> Receive your data in a structured, machine-readable format</li>
+      <li><strong>Right to object (Article 21):</strong> Object to processing based on legitimate interests</li>
+      <li><strong>Right to lodge a complaint:</strong> File a complaint with your local supervisory authority</li>
+    </ul>
+    <p>To exercise these rights, please contact us at <a href="mailto:thrivefitness.app@gmail.com">thrivefitness.app@gmail.com</a>. We will respond within one month of receipt of your request, as required by GDPR.</p>
+  </section>
+
+  <section>
+    <h2>7. Children's Privacy</h2>
+    <p>Thrive is not directed at children under the age of 13. If you are under 13, please do not use this application. If you are a parent or guardian and believe your child has provided personal data, please contact us immediately.</p>
+  </section>
+
+  <section>
+    <h2>8. Data Security</h2>
+    <p>Since all personal data is stored locally on your device, the security of that data depends on your device's own security measures. We do not transmit personal data to external servers, which significantly reduces the risk of data breaches on our end.</p>
+  </section>
+
+  <section>
+    <h2>9. Changes to This Policy</h2>
+    <p>We may update this policy occasionally. We will notify you of significant changes through the app. Your continued use of Thrive after changes take effect implies acceptance of the updated policy.</p>
+  </section>
+
+  <section>
+    <h2>10. Contact</h2>
+    <p>For any privacy-related questions:</p>
+    <ul>
+      <li>Email: <a href="mailto:thrivefitness.app@gmail.com">thrivefitness.app@gmail.com</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 <span>Thrive</span> · Sport Motivation · All rights reserved</p>
+</footer>
+
+</body>
+</html>

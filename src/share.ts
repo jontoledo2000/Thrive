@@ -1,0 +1,23 @@
+import * as Sharing from "expo-sharing";
+import React from "react";
+import ViewShot from "react-native-view-shot";
+
+export async function captureAndShare(
+  ref: React.RefObject<ViewShot>,
+  onStart?: () => void,
+  onEnd?: () => void,
+): Promise<void> {
+  try {
+    onStart?.();
+    const uri = await ref.current?.capture?.();
+    if (!uri) return;
+    await Sharing.shareAsync(uri, {
+      mimeType: "image/png",
+      dialogTitle: "Compartir frase",
+    });
+  } catch (error) {
+    console.error("Share error:", error);
+  } finally {
+    onEnd?.();
+  }
+}

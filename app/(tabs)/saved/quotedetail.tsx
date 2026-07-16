@@ -1,0 +1,170 @@
+import { t } from "@/src/i18n";
+import { Storage } from "@/src/storage";
+import { Ionicons } from "@expo/vector-icons";
+import * as Haptics from "expo-haptics";
+import { router, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
+import {
+    Dimensions,
+    Share,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
+} from "react-native";
+
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
+
+export default function QuoteDetail() {
+  const { quote, sport, myQuoteId, author } = useLocalSearchParams<{
+    quote: string;
+    sport?: string;
+    myQuoteId?: string;
+    author?: string;
+  }>();
+  const [isLiked, setIsLiked] = useState(false);
+
+  useEffect(() => {
+    if (!quote) return;
+    Storage.getLikedQuotes().then((liked) => setIsLiked(liked.includes(quote)));
+  }, [quote]);
+
+  const handleToggleLike = async () => {
+    if (!quote) return;
+    const nowLiked = await Storage.toggleLike(quote);
+    setIsLiked(nowLiked);
+  };
+
+  const handleShare = async () => {
+    if (!quote) return;
+    const message =
+      (t("home.share_message", { quote }) as string) || `${quote} — Thrive`;
+    await Share.share({ message });
+  };
+
+  if (!quote) return null;
+
+  const isMyQuote = !!myQuoteId;
+  const sportLabel =
+    !isMyQuote && sport
+      ? (
+          (t(`onboarding.sport.sports.${sport}`) as string) ?? sport
+        ).toUpperCase()
+      : null;
+
+  return (
+    <View style={styles.screen}>
+      {/* Botón cerrar */}
+      <TouchableOpacity
+        style={styles.closeBtn}
+        onPress={() => {
+          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+          router.back();
+        }}
+        activeOpacity={0.7}
+        hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      >
+        <Ionicons name="close" size={24} color="#8B5E3C" />
+      </TouchableOpacity>
+
+      {/* Etiqueta deporte (solo para frases del banco) */}
+      {sportLabel ? <Text style={styles.sportLabel}>{sportLabel}</Text> : null}
+
+      {/* Frase centrada */}
+      <View style={styles.center} pointerEvents="none">
+        <Text style={styles.quoteText}>{quote}</Text>
+        {author ? <Text style={styles.authorText}>— {author}</Text> : null}
+        <View style={styles.accentLine} />
+      </View>
+
+      {/* Acciones flotantes */}
+      <View style={styles.actions}>
+        <TouchableOpacity
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+            handleToggleLike();
+          }}
+          style={styles.actionBtn}
+          hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+        >
+          <Ionicons
+            name={isLiked ? "heart" : "heart-outline"}
+            size={32}
+            color="#D4521C"
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            handleShare();
+          }}
+          style={styles.actionBtn}
+          hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+        >
+          <Ionicons name="share-outline" size={32} color="#D4521C" />
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: {
+    width: SCREEN_WIDTH,
+    height: SCREEN_HEIGHT,
+    backgroundColor: "#1C1510",
+  },
+  closeBtn: {
+    position: "absolute",
+    top: 56,
+    right: 24,
+    zIndex: 10,
+    padding: 4,
+  },
+  sportLabel: {
+    position: "absolute",
+    top: 60,
+    left: 24,
+    fontSize: 11,
+    letterSpacing: 2,
+    color: "#D4521C",
+    textTransform: "uppercase",
+    fontWeight: "600",
+    zIndex: 10,
+  },
+  center: {
+    flex: 1,
+    justifyContent: "center",
+    paddingHorizontal: 32,
+  },
+  quoteText: {
+    fontSize: 28,
+    fontWeight: "500",
+    color: "#F5F0E8",
+    lineHeight: 38,
+  },
+  authorText: {
+    fontSize: 16,
+    color: "#8B5E3C",
+    fontStyle: "italic",
+    marginTop: 16,
+  },
+  accentLine: {
+    width: 32,
+    height: 2,
+    backgroundColor: "#D4521C",
+    marginTop: 32,
+  },
+  actions: {
+    position: "absolute",
+    bottom: 80,
+    left: 0,
+    right: 0,
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 36,
+  },
+  actionBtn: {
+    padding: 10,
+  },
+});

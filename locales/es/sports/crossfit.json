@@ -1,0 +1,2545 @@
+[
+  {
+    "id": "crossfit_calma_pre_001",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Antes de cada WOD, recuerda: viniste aquí por una razón.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_002",
+    "mode": "calma",
+    "context": "pre",
+    "text": "El box es tu dojo. Entra con respeto y sal transformado.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_003",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Cada entrenamiento comienza con una decisión. Ya la tomaste.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_004",
+    "mode": "calma",
+    "context": "pre",
+    "text": "La barra no pesa nada comparado con las dudas que dejaste en la puerta.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_005",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Cuando llegas al box, ya ganaste la mitad.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_006",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Antes del primer rep, respira. Después, confía.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_007",
+    "mode": "calma",
+    "context": "pre",
+    "text": "El WOD de hoy es solo un capítulo de la historia que estás escribiendo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_008",
+    "mode": "calma",
+    "context": "pre",
+    "text": "No necesitas ser el más fuerte. Solo necesitas ser tú, pero mejor.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_009",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Cada calentamiento es una promesa que te haces a ti mismo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_010",
+    "mode": "calma",
+    "context": "pre",
+    "text": "El box te espera. Tus límites también. Decide cuál rompes hoy.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_calma_during_001",
+    "mode": "calma",
+    "context": "during",
+    "text": "En el dolor, encuentra tu centro. Ahí está tu fuerza real.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_002",
+    "mode": "calma",
+    "context": "during",
+    "text": "Un rep más no es una orden. Es una invitación.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_003",
+    "mode": "calma",
+    "context": "during",
+    "text": "Cuando el cuerpo grita, el alma susurra: puedes más.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_004",
+    "mode": "calma",
+    "context": "during",
+    "text": "La fatiga es temporal. Lo que construyes hoy, dura.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_005",
+    "mode": "calma",
+    "context": "during",
+    "text": "No luches contra el esfuerzo, fluye a través de él.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_006",
+    "mode": "calma",
+    "context": "during",
+    "text": "Cada movimiento tiene su ritmo. Encuentra el tuyo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_007",
+    "mode": "calma",
+    "context": "during",
+    "text": "El tiempo del reloj no define tu valor. Tu presencia sí.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_008",
+    "mode": "calma",
+    "context": "during",
+    "text": "Respira entre cada rep. El oxígeno es tu aliado, no tu lujo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_009",
+    "mode": "calma",
+    "context": "during",
+    "text": "Cuando más duele, más cerca estás de quien quieres ser.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_010",
+    "mode": "calma",
+    "context": "during",
+    "text": "El box te da lo que traes. Trae todo.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_calma_both_001",
+    "mode": "calma",
+    "context": "both",
+    "text": "CrossFit no te cambia el cuerpo primero. Te cambia la mente.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_002",
+    "mode": "calma",
+    "context": "both",
+    "text": "Cada vez que cruzas esa puerta, eliges crecer.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_003",
+    "mode": "calma",
+    "context": "both",
+    "text": "La constancia supera al talento. Siempre.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_004",
+    "mode": "calma",
+    "context": "both",
+    "text": "No busques el WOD perfecto. Busca el movimiento honesto.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_005",
+    "mode": "calma",
+    "context": "both",
+    "text": "El progreso no siempre se ve. Pero siempre se siente.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_006",
+    "mode": "calma",
+    "context": "both",
+    "text": "Eres más que tus tiempos. Eres la persona que sigue apareciendo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_007",
+    "mode": "calma",
+    "context": "both",
+    "text": "La comunidad del box es un espejo. Ver lo mejor en otros te recuerda lo mejor en ti.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_008",
+    "mode": "calma",
+    "context": "both",
+    "text": "No se trata de RX o scaled. Se trata de hacer el trabajo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_009",
+    "mode": "calma",
+    "context": "both",
+    "text": "Cada cicatriz de callosa es una medalla invisible.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_010",
+    "mode": "calma",
+    "context": "both",
+    "text": "El box te enseña que eres capaz de más de lo que imaginabas. Ese saber, nadie te lo quita.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_impulso_pre_001",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "El WOD te está esperando. ¿Qué le vas a dar hoy?",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_002",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Carga la barra. Carga la mente. Sal a romperlo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_003",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Hoy vas a dejar todo en el box. Sin reservas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_004",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "No preguntes si puedes. Pregunta cuánto.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_005",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "El reloj va a correr. Asegúrate de que tú también.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_006",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Hoy no hay excusas. Hay barras, hay tiempo, hay ganas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_007",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "El calentamiento terminó. Ahora empieza lo bueno.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_008",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Entrenas para ser funcional, fuerte y libre. Eso se gana hoy.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_009",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Más peso, más reps, más tú. Entra.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_010",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "El box no es un gym. Es un campo de batalla. ¿Listo para la guerra?",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_impulso_during_001",
+    "mode": "impulso",
+    "context": "during",
+    "text": "¡Sigue moviendo! El peso no se va a levantar solo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_002",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Duele porque importa. Muévete.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_003",
+    "mode": "impulso",
+    "context": "during",
+    "text": "No pares. Solo respira y vuelve a la barra.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_004",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Tres, dos, uno. Otra vez. Sin pensar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_005",
+    "mode": "impulso",
+    "context": "during",
+    "text": "El reloj corre, tú más. ¡Vamos!",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_006",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Cuando quieras parar, da cinco reps más. Ahí comienza el cambio.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_007",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Tu cuerpo puede. Tu cabeza duda. ¿A cuál le haces caso?",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_008",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Cada rep que quieras saltarte, hazla doble en la mente.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_009",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Nadie recuerda el tiempo que hiciste. Todos recuerdan que terminaste.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_010",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Respira, carga, sube. Repite hasta que el reloj diga stop.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_impulso_both_001",
+    "mode": "impulso",
+    "context": "both",
+    "text": "CrossFit no es para todos. Pero puede serlo para ti si decides serlo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_002",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Cada WOD es un test. Cada test, una oportunidad.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_003",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Levanta más. Muévete más rápido. Sé más tú.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_004",
+    "mode": "impulso",
+    "context": "both",
+    "text": "La comunidad te empuja cuando tú no puedes. Después, tú la empujas a ella.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_005",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Los resultados no mienten. Tampoco el esfuerzo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_006",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Un día malo en el box sigue siendo mejor que un día sin el box.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_007",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Progresa, no persigas perfección. La perfección paraliza. El progreso libera.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_008",
+    "mode": "impulso",
+    "context": "both",
+    "text": "El box cambia cuerpos. Pero sobre todo, cambia mentalidades.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_009",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Hoy entrenas el cuerpo. Mañana, la vida te lo agradece.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_010",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Cada día que apareces eres mejor que ayer. Eso no tiene precio.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_humor_pre_001",
+    "mode": "humor",
+    "context": "pre",
+    "text": "El WOD de hoy incluye dolor, sudor y la satisfacción de que mañana no puedes subir escaleras.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_002",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Podrías estar en el sofá ahora mismo. Pero mira qué héroe eres.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_003",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Calentamiento completado. Ahora el dolor real puede comenzar. ¡Que disfrutes!",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_004",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Antes de empezar, recuerda: el box te eligió. O eso te dijiste cuando pagaste la mensualidad.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_005",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Hoy vas a hacer cosas que la semana pasada juraste que no podías. Spoiler: puedes.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_006",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Tu yo del futuro te dará las gracias. Tu yo del ahora te odia. Equilibrio.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_007",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Dicen que el CrossFit duele. Dicen muchas cosas. ¿Cargamos?",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_008",
+    "mode": "humor",
+    "context": "pre",
+    "text": "El burpee no te hizo nada. Tú tampoco has de hacerle nada... ah, espera.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_009",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Sonríe. Es lo único que va a costar poca energía hoy.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_010",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Mira el WOD. Respira hondo. Procede a entrar en modo pánico controlado.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_humor_during_001",
+    "mode": "humor",
+    "context": "during",
+    "text": "Si el sudor fuera dinero, serías millonario. Sigue sudando.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_002",
+    "mode": "humor",
+    "context": "during",
+    "text": "Ese grito que salió no fue de dolor. Fue de emoción. Eso es lo que vas a decirle a todos.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_003",
+    "mode": "humor",
+    "context": "during",
+    "text": "Los burpees son el karma de algo que hiciste en otra vida. Págalo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_004",
+    "mode": "humor",
+    "context": "during",
+    "text": "Tus piernas dicen que no. Tu cabeza dice que sí. El WOD no opina. Solo cuenta.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_005",
+    "mode": "humor",
+    "context": "during",
+    "text": "Un rep más y me voy. (Has repetido esto 10 veces. Sigue.)",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_006",
+    "mode": "humor",
+    "context": "during",
+    "text": "Cuando termines esto te vas a sentir invencible. Ahora mismo, pareces roto. Normal.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_007",
+    "mode": "humor",
+    "context": "during",
+    "text": "La cara que pones al hacer un thruster es completamente normal. No te han sacado foto... seguro.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_008",
+    "mode": "humor",
+    "context": "during",
+    "text": "El peso no es tanto. Solo que tu sistema nervioso está teniendo una pequeña crisis. Continúa.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_009",
+    "mode": "humor",
+    "context": "during",
+    "text": "Apenas queda. Y con 'apenas' quiero decir 'lo suficiente para sufrir un poco más'.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_010",
+    "mode": "humor",
+    "context": "during",
+    "text": "Si puedes leer esto, es que estás descansando demasiado. ¡Muévete!",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_humor_both_001",
+    "mode": "humor",
+    "context": "both",
+    "text": "CrossFit: el único deporte donde todo el mundo llora y luego vuelve al día siguiente.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_002",
+    "mode": "humor",
+    "context": "both",
+    "text": "Tu suscripción al box incluye: músculo, dolor y la necesidad de explicarle a todos lo que es CrossFit.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_003",
+    "mode": "humor",
+    "context": "both",
+    "text": "¿Escaleras? Gracias, prefiero el ascensor. Dijo alguien que no hace CrossFit.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_004",
+    "mode": "humor",
+    "context": "both",
+    "text": "Los que no hacen CrossFit no entienden por qué lo haces. Los que sí, también. Y aun así siguen.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_005",
+    "mode": "humor",
+    "context": "both",
+    "text": "El WOD del lunes te prepara para el del martes, que te prepara para odiar el del miércoles.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_006",
+    "mode": "humor",
+    "context": "both",
+    "text": "Tus músculos crecen. Tu ego también. Ambos son aceptables en dosis moderadas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_007",
+    "mode": "humor",
+    "context": "both",
+    "text": "CrossFit te hace tan fuerte que abres frascos a la primera. Ese es el verdadero RX.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_008",
+    "mode": "humor",
+    "context": "both",
+    "text": "Malas noticias: hoy hay thrusters. Buenas noticias: se acaban llegando al rep 21.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_009",
+    "mode": "humor",
+    "context": "both",
+    "text": "Todo el mundo tiene un PR que batir. El tuyo de hoy es aparecer y no irte.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_010",
+    "mode": "humor",
+    "context": "both",
+    "text": "Llevas aquí suficiente tiempo para saber que va a doler. Y aun así viniste. Eso ya es un PR de actitud.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_militar_pre_001",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No vine al box a pasarlo bien. Vine a hacerme mejor. Hay diferencia.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_002",
+    "mode": "militar",
+    "context": "pre",
+    "text": "El WOD de hoy no te pidió permiso. Tú tampoco se lo pides a él.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_003",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Entrena como si tu vida dependiera de ello. Un día podría depender.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_004",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Sin excusas. Sin escapes. Solo tú, la barra y el reloj.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_005",
+    "mode": "militar",
+    "context": "pre",
+    "text": "¿Cansado? Bien. Los débiles no llegan hasta aquí.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_006",
+    "mode": "militar",
+    "context": "pre",
+    "text": "El calentamiento es la preparación para la batalla. No lo subestimes.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_007",
+    "mode": "militar",
+    "context": "pre",
+    "text": "RX o nada. La mediocridad no te trajo hasta aquí.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_008",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Cada músculo en tu cuerpo va a ser puesto a prueba. Prepárate.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_009",
+    "mode": "militar",
+    "context": "pre",
+    "text": "El box es un templo. Se entra con hambre de superarse, no de sobrevivir.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_010",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Tienes exactamente el tiempo del WOD para demostrar de qué estás hecho.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_militar_during_001",
+    "mode": "militar",
+    "context": "during",
+    "text": "¡No te pares! El dolor es debilidad abandonando tu cuerpo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_002",
+    "mode": "militar",
+    "context": "during",
+    "text": "Cada rep que quieras saltarte es exactamente el que más necesitas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_003",
+    "mode": "militar",
+    "context": "during",
+    "text": "Las excusas se quedaron fuera. Aquí solo entra el trabajo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_004",
+    "mode": "militar",
+    "context": "during",
+    "text": "Si puedes pensar en parar, puedes pensar en continuar. Elige bien.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_005",
+    "mode": "militar",
+    "context": "during",
+    "text": "El tiempo no espera. La barra no baja sola. Levanta.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_006",
+    "mode": "militar",
+    "context": "during",
+    "text": "Estás en el suelo. Perfecto. Ahora levántate y termina.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_007",
+    "mode": "militar",
+    "context": "during",
+    "text": "No vine a ver cómo te rindes. Nadie en este box lo hizo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_008",
+    "mode": "militar",
+    "context": "during",
+    "text": "Dolor de músculo o dolor de arrepentimiento. Tú eliges cuál prefieres mañana.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_009",
+    "mode": "militar",
+    "context": "during",
+    "text": "Falta poco. Eso no es excusa para menguar. Es razón para apretar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_010",
+    "mode": "militar",
+    "context": "during",
+    "text": "El último rep es el más importante. Es el que transforma el esfuerzo en resultado.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_militar_both_001",
+    "mode": "militar",
+    "context": "both",
+    "text": "CrossFit no es un pasatiempo. Es un estilo de vida para los que eligen no conformarse.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_002",
+    "mode": "militar",
+    "context": "both",
+    "text": "La gente normal descansa el fin de semana. Tú lo aprovechas para trabajar lo que la semana dejó pendiente.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_003",
+    "mode": "militar",
+    "context": "both",
+    "text": "Forjado en el box. Indestructible fuera de él.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_004",
+    "mode": "militar",
+    "context": "both",
+    "text": "Si no te incomoda, no te mejora. Busca la incomodidad.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_005",
+    "mode": "militar",
+    "context": "both",
+    "text": "El atleta que quieres ser construye su cuerpo hoy, no mañana.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_006",
+    "mode": "militar",
+    "context": "both",
+    "text": "Tu mayor competidor eres tú de ayer. Supéralo sin piedad.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_007",
+    "mode": "militar",
+    "context": "both",
+    "text": "No hay WOD fácil. Hay atletas que se hacen mejores afrontando los difíciles.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_008",
+    "mode": "militar",
+    "context": "both",
+    "text": "La comunidad del box no es familia por ser amable. Es familia porque sabe lo que cuesta.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_009",
+    "mode": "militar",
+    "context": "both",
+    "text": "Cada kilo levantado es un voto por la persona que estás construyendo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_010",
+    "mode": "militar",
+    "context": "both",
+    "text": "Entrena duro. Vive fuerte. Sin excepciones.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_calma_pre_011",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Hoy no compites con nadie. Solo apareces.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_012",
+    "mode": "calma",
+    "context": "pre",
+    "text": "El box no juzga. Solo te da lo que le das.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_013",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Un paso hacia el box ya es un acto de cuidado.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_014",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Hoy no necesitas ser rápido. Solo presente.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_015",
+    "mode": "calma",
+    "context": "pre",
+    "text": "El cuerpo recuerda cada vez que le dices sí.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_016",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Antes de la primera rep, hay quietud. Vívela.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_017",
+    "mode": "calma",
+    "context": "pre",
+    "text": "No hace falta que todo salga bien. Solo que lo intentes.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_018",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Llegas. Eso ya es mucho más de lo que hacen otros.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_019",
+    "mode": "calma",
+    "context": "pre",
+    "text": "El WOD no sabe tu nombre. Tú sí sabes el tuyo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_020",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Respeta el proceso. El proceso te respeta de vuelta.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_021",
+    "mode": "calma",
+    "context": "pre",
+    "text": "No hace falta estar al cien. Solo estar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_022",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Hoy el box es tuyo. Úsalo con gratitud.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_023",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Tus manos ya saben lo que tienen que hacer.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_024",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Quince minutos dentro y ya serás otro.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_025",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Lo que traes hoy al box es suficiente.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_026",
+    "mode": "calma",
+    "context": "pre",
+    "text": "El silencio antes del primer rep vale mucho.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_027",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Cada sesión es un regalo que te haces.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_028",
+    "mode": "calma",
+    "context": "pre",
+    "text": "No vine a perder el tiempo. Vine a ganármelo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_029",
+    "mode": "calma",
+    "context": "pre",
+    "text": "El movimiento honesto siempre vale más que el rápido.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_pre_030",
+    "mode": "calma",
+    "context": "pre",
+    "text": "Hoy también eres capaz. Solo empieza.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_calma_during_011",
+    "mode": "calma",
+    "context": "during",
+    "text": "Este rep también pasa. Como todos los anteriores.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_012",
+    "mode": "calma",
+    "context": "during",
+    "text": "Tu respiración es la guía. Síguele el ritmo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_013",
+    "mode": "calma",
+    "context": "during",
+    "text": "El cuerpo sabe más de lo que crees. Escúchalo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_014",
+    "mode": "calma",
+    "context": "during",
+    "text": "No estás peleando. Estás fluyendo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_015",
+    "mode": "calma",
+    "context": "during",
+    "text": "Dentro del esfuerzo también hay calma. Búscala.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_016",
+    "mode": "calma",
+    "context": "during",
+    "text": "Cada segundo que aguantas te pertenece para siempre.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_017",
+    "mode": "calma",
+    "context": "during",
+    "text": "No mires el reloj. Mira dónde tienes los pies.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_018",
+    "mode": "calma",
+    "context": "during",
+    "text": "Lo que sientes ahora construye lo que serás mañana.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_019",
+    "mode": "calma",
+    "context": "during",
+    "text": "Mueve solo el músculo que toca. El resto, quieto.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_020",
+    "mode": "calma",
+    "context": "during",
+    "text": "Estás en el lugar exacto donde debes estar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_021",
+    "mode": "calma",
+    "context": "during",
+    "text": "El suelo no es derrota. Es una pausa con intención.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_022",
+    "mode": "calma",
+    "context": "during",
+    "text": "Confía en lo que tu cuerpo ya aprendió.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_023",
+    "mode": "calma",
+    "context": "during",
+    "text": "Poco a poco también es avanzar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_024",
+    "mode": "calma",
+    "context": "during",
+    "text": "El esfuerzo sin drama es el más noble.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_025",
+    "mode": "calma",
+    "context": "during",
+    "text": "Casi. Ya casi. Eso es todo lo que necesitas saber.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_026",
+    "mode": "calma",
+    "context": "during",
+    "text": "Tu cuerpo trabaja. Tu mente observa. Así se crece.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_027",
+    "mode": "calma",
+    "context": "during",
+    "text": "Nada de lo que sientes ahora dura para siempre.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_028",
+    "mode": "calma",
+    "context": "during",
+    "text": "La pausa consciente no es rendirse. Es estrategia.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_029",
+    "mode": "calma",
+    "context": "during",
+    "text": "Un rep más con buena forma vale diez a lo loco.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_during_030",
+    "mode": "calma",
+    "context": "during",
+    "text": "Termina este round con la misma calma que empezaste.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_calma_both_011",
+    "mode": "calma",
+    "context": "both",
+    "text": "El box no te llena de energía. Te recuerda la que ya tenías.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_012",
+    "mode": "calma",
+    "context": "both",
+    "text": "No hay WOD que valga más que tu paz mental.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_013",
+    "mode": "calma",
+    "context": "both",
+    "text": "Llevar la barra también es un acto meditativo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_014",
+    "mode": "calma",
+    "context": "both",
+    "text": "Los días difíciles también cuentan. Quizá más.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_015",
+    "mode": "calma",
+    "context": "both",
+    "text": "Entrenar no es castigo. Es la cosa más amable que puedes hacer por ti.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_016",
+    "mode": "calma",
+    "context": "both",
+    "text": "Los músculos crecen descansando. La mente, reflexionando.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_017",
+    "mode": "calma",
+    "context": "both",
+    "text": "Nadie lleva tu cuerpo mejor que tú. Cuídalo bien.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_018",
+    "mode": "calma",
+    "context": "both",
+    "text": "Un buen entrenamiento deja huella. La mala actitud también.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_019",
+    "mode": "calma",
+    "context": "both",
+    "text": "El box te devuelve siempre algo que no esperabas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_020",
+    "mode": "calma",
+    "context": "both",
+    "text": "Hoy me entreno a mí. Todo lo demás puede esperar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_021",
+    "mode": "calma",
+    "context": "both",
+    "text": "La técnica perfecta es lenta y duradera. La prisa, no.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_022",
+    "mode": "calma",
+    "context": "both",
+    "text": "Cada kilo ganado con paciencia pesa más que el siguiente.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_023",
+    "mode": "calma",
+    "context": "both",
+    "text": "El box enseña humildad incluso en los mejores días.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_024",
+    "mode": "calma",
+    "context": "both",
+    "text": "No se trata de ganar al cronómetro. Se trata de ganar confianza.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_025",
+    "mode": "calma",
+    "context": "both",
+    "text": "Tu cuerpo es la única herramienta que nunca te falla si la cuidas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_026",
+    "mode": "calma",
+    "context": "both",
+    "text": "El progreso suave también es progreso.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_027",
+    "mode": "calma",
+    "context": "both",
+    "text": "Cuando el box se vuelve rutina, la rutina se vuelve poder.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_028",
+    "mode": "calma",
+    "context": "both",
+    "text": "Cada vez que apareces sin ganas y lo haces igual, ganas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_029",
+    "mode": "calma",
+    "context": "both",
+    "text": "Lo que no se aprecia no se sostiene. Aprecia cada rep.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_calma_both_030",
+    "mode": "calma",
+    "context": "both",
+    "text": "Entrenar en calma no es debilidad. Es precisión.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_impulso_pre_011",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Ya estás aquí. Ahora demuéstrate algo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_012",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "El WOD no se escribe solo. Escríbelo tú.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_013",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Hoy hay una versión de ti que está esperando nacer.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_014",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "La barra ya está cargada. El único que falta eres tú.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_015",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "No entres al box a sobrevivir. Entra a arrasar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_016",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Nadie llegó lejos entrenando con el freno puesto.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_017",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Cada minuto que esperas es un minuto que pierdes.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_018",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "El box premia a quien llega con hambre. Trae hambre.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_019",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Este WOD no es para el de ayer. Es para el de mañana.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_020",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Agarra la barra. Respira. Ahora sí. Vamos.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_021",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "No hay sitio para la duda cuando empieza el reloj.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_022",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Hoy rompemos el PR o lo intentamos de verdad.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_023",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "El box espera a los valientes. Sé uno de ellos.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_024",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Cada WOD es una oportunidad de reescribir lo que creías posible.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_025",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Muévete antes de que la cabeza te convenza de no hacerlo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_026",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Que el miedo al WOD sea menor que las ganas de terminarlo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_027",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Carga más. Tu cuerpo aguanta más de lo que crees.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_028",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Nadie recuerda los entrenamientos fáciles. Haz uno memorable.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_029",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "Pon el temporizador. Eso es todo lo que necesitas para empezar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_pre_030",
+    "mode": "impulso",
+    "context": "pre",
+    "text": "El box no te regala nada. Te lo ganas rep a rep.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_impulso_during_011",
+    "mode": "impulso",
+    "context": "during",
+    "text": "No hay tiempo para pensar. Solo para mover.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_012",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Queda poco y tú tienes todo para terminarlo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_013",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Más rápido. Más fuerte. Sin excusas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_014",
+    "mode": "impulso",
+    "context": "during",
+    "text": "El dolor es la señal de que algo está cambiando. Bienvenido.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_015",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Esta ronda también tiene fin. Dale todo hasta que llegue.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_016",
+    "mode": "impulso",
+    "context": "during",
+    "text": "No pienses en cuánto queda. Piensa en el siguiente rep.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_017",
+    "mode": "impulso",
+    "context": "during",
+    "text": "El que para pierde impulso. El que sigue lo multiplica.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_018",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Empuja. Eso es todo. Empuja.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_019",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Tu PR está un rep más allá de donde querías parar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_020",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Siente el peso. Siente el tiempo. Ahora véncelol.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_021",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Baja hasta el suelo y súbete con más fuerza todavía.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_022",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Cada rep en llamas es un rep que recordarás.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_023",
+    "mode": "impulso",
+    "context": "during",
+    "text": "No hay nadie mirando. Pero sabes lo que estás haciendo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_024",
+    "mode": "impulso",
+    "context": "during",
+    "text": "El sudor de ahora es el músculo de mañana. Sigue.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_025",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Cómo te vas del box depende de cómo terminas esto.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_026",
+    "mode": "impulso",
+    "context": "during",
+    "text": "El cuerpo cede cuando la mente lo permite. No lo permitas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_027",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Un rep malo es mejor que ninguno. Hazlo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_028",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Este es el momento que separa a los que hablan de los que hacen.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_029",
+    "mode": "impulso",
+    "context": "during",
+    "text": "Carga, arranca, termina. Sin pararse.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_during_030",
+    "mode": "impulso",
+    "context": "during",
+    "text": "El reloj no miente. Tú tampoco puedes ahora.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_impulso_both_011",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Si lo haces a medias, solo te cansas a medias.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_012",
+    "mode": "impulso",
+    "context": "both",
+    "text": "La diferencia entre tú y quien admiras es trabajo. Solo eso.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_013",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Cada WOD que terminas dice algo de ti. Que nunca diga poco.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_014",
+    "mode": "impulso",
+    "context": "both",
+    "text": "El box no tiene días fáciles. Los fáciles están en otro sitio.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_015",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Sé el que empuja al compañero cuando él no puede más.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_016",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Un atleta de CrossFit no busca comodidad. La construye.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_017",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Cada sesión bien hecha es un ladrillo más en tu base.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_018",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Mide tu progreso en semanas, no en días. Pero no pierdas ningún día.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_019",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Lo que más cuesta siempre es lo que más lejos te lleva.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_020",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Tu PR de hoy es el calentamiento del año que viene.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_021",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Entrena sin ego. Compite contra ayer.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_022",
+    "mode": "impulso",
+    "context": "both",
+    "text": "El box es el único lugar donde fallar es progresar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_023",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Cuerpo de CrossFit no se pide. Se construye con trabajo diario.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_024",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Cuando duela, recuerda por qué empezaste.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_025",
+    "mode": "impulso",
+    "context": "both",
+    "text": "No busques el WOD perfecto. Busca el esfuerzo real.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_026",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Cada kilo en la barra es una promesa que te haces a ti.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_027",
+    "mode": "impulso",
+    "context": "both",
+    "text": "El trabajo honesto siempre da de comer.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_028",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Primero termina. Luego quéjate. Ese es el orden.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_029",
+    "mode": "impulso",
+    "context": "both",
+    "text": "El único techo que tienes es el que te pones tú.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_impulso_both_030",
+    "mode": "impulso",
+    "context": "both",
+    "text": "Hoy más que ayer. Mañana más que hoy. Esa es la ecuación.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_humor_pre_011",
+    "mode": "humor",
+    "context": "pre",
+    "text": "El WOD de hoy tiene buena pinta. Miente, pero buena pinta.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_012",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Tu cuerpo es un templo. Hoy toca renovación agresiva.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_013",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Viniste al box por voluntad propia. Ahora aguanta las consecuencias.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_014",
+    "mode": "humor",
+    "context": "pre",
+    "text": "El coach pone el WOD. Tú pones la cara de horror. Todo en orden.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_015",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Los burpees están esperando. Qué detallistas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_016",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Hoy vas a odiar al inventor del wall ball. Una vez más.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_017",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Prepárate mentalmente para el WOD. O no, total tampoco sirve de nada.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_018",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Recuerda: sufrir en el box tiene más glamour que en el sofá.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_019",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Hoy será duro. O sea, como siempre. Bienvenido.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_020",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Échale un vistazo al WOD. Ahora ríete nervioso. Es normal.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_021",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Hoy tampoco es el día fácil. Spoiler: ese día no existe.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_022",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Estiras, calientas, lees el WOD y piensas en irte. Te quedas. Bien.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_023",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Tu yo del futuro te bendice. Tu yo del presente te maldice. Empate.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_024",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Nadie llega al box diciendo 'qué ganas de sufrir'. Pero todos vuelven.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_025",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Si el WOD tiene thrusters y burpees, alguien en algún lugar se está riendo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_026",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Hoy tal vez batas un PR. O al menos uno de sufrimiento.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_027",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Tu cara calentando: tranquila. Tu cara durante el AMRAP: obra de arte.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_028",
+    "mode": "humor",
+    "context": "pre",
+    "text": "Sí, hay power cleans. No, no te vas a ir a casa ahora.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_029",
+    "mode": "humor",
+    "context": "pre",
+    "text": "El box es el único lugar donde te alegras de no haber desayunado tanto.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_pre_030",
+    "mode": "humor",
+    "context": "pre",
+    "text": "El WOD no sabe que te da miedo. Es información privilegiada.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_humor_during_011",
+    "mode": "humor",
+    "context": "during",
+    "text": "Si sigues así de intenso, en diez años serás leyenda o fisioterapeuta.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_012",
+    "mode": "humor",
+    "context": "during",
+    "text": "Ese ruido que haces al levantarte del suelo es perfectamente normal. Sigue.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_013",
+    "mode": "humor",
+    "context": "during",
+    "text": "Cuenta bien los reps. El box no tiene revisores pero tú sí tienes conciencia.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_014",
+    "mode": "humor",
+    "context": "during",
+    "text": "Las piernas tiemblan. Eso significa que están trabajando. Genial.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_015",
+    "mode": "humor",
+    "context": "during",
+    "text": "El olor a sudor colectivo es el perfume oficial del progreso.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_016",
+    "mode": "humor",
+    "context": "during",
+    "text": "Ya dijiste 'último rep' cuatro veces. Esta es la definitiva. De verdad.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_017",
+    "mode": "humor",
+    "context": "during",
+    "text": "El chaleco de peso es una mala idea que tomaste tú solito. Bien.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_018",
+    "mode": "humor",
+    "context": "during",
+    "text": "Tu cara en el box merece un documental. Sigue adelante de todas formas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_019",
+    "mode": "humor",
+    "context": "during",
+    "text": "Solo quedan X reps. Ese número es relativo pero el esfuerzo no.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_020",
+    "mode": "humor",
+    "context": "during",
+    "text": "Los que miran en silencio no saben que por dentro también sufren.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_021",
+    "mode": "humor",
+    "context": "during",
+    "text": "El double under también es un juego. Un juego muy malo. Pero juego.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_022",
+    "mode": "humor",
+    "context": "during",
+    "text": "No te caigas. O cáete y levántate sin perder la cuenta.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_023",
+    "mode": "humor",
+    "context": "during",
+    "text": "Alguien inventó el muscle-up y no tuvo consecuencias. Injusto. Sigue.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_024",
+    "mode": "humor",
+    "context": "during",
+    "text": "Los demás también están sufriendo. Consuelo gratuito incluido.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_025",
+    "mode": "humor",
+    "context": "during",
+    "text": "Cuando acabes esto te vas a sentir ridículamente orgulloso. Merece la pena.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_026",
+    "mode": "humor",
+    "context": "during",
+    "text": "Mira al de al lado. También está sufriendo. Todos estamos en esto.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_027",
+    "mode": "humor",
+    "context": "during",
+    "text": "Rep 18 de 21. Ya casi. Pero este 'casi' dura eternamente.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_028",
+    "mode": "humor",
+    "context": "during",
+    "text": "El ánimo del coach suena muy lejos. Es que lo está.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_029",
+    "mode": "humor",
+    "context": "during",
+    "text": "No hay mal WOD del que no sobrevivas. Estadística irreversible.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_during_030",
+    "mode": "humor",
+    "context": "during",
+    "text": "Cuando termines, alardea. Te lo has ganado con creces.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_humor_both_011",
+    "mode": "humor",
+    "context": "both",
+    "text": "CrossFit: porque el dolor es más divertido en grupo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_012",
+    "mode": "humor",
+    "context": "both",
+    "text": "Tus callos en las manos son las medallas que no caben en el cajón.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_013",
+    "mode": "humor",
+    "context": "both",
+    "text": "Llevas meses viniendo. Tus músculos lo saben. Tu mente se sorprende igual.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_014",
+    "mode": "humor",
+    "context": "both",
+    "text": "La gente normal no sabe lo que es un Fran. Tú sí y aun así vuelves.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_015",
+    "mode": "humor",
+    "context": "both",
+    "text": "Un día sin box es un día sin gritar descontroladamente por razones deportivas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_016",
+    "mode": "humor",
+    "context": "both",
+    "text": "Has explicado el CrossFit tantas veces que ya tienes un speech de dos minutos.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_017",
+    "mode": "humor",
+    "context": "both",
+    "text": "El unique selling point del box: puedes estar con gente sin tener que hablar mucho.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_018",
+    "mode": "humor",
+    "context": "both",
+    "text": "Al menos los pantalones te quedan mejor. Eso es innegable.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_019",
+    "mode": "humor",
+    "context": "both",
+    "text": "Hoy tocaba descanso. Pero aquí estás, mirando el WOD con cara seria.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_020",
+    "mode": "humor",
+    "context": "both",
+    "text": "No todos los superhéroes llevan capa. Algunos llevan chaleco de peso.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_021",
+    "mode": "humor",
+    "context": "both",
+    "text": "CrossFit te quita el miedo a muchas cosas. Principalmente al dolor.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_022",
+    "mode": "humor",
+    "context": "both",
+    "text": "Tus compañeros de box son los únicos que entienden lo que le pides a tu cuerpo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_023",
+    "mode": "humor",
+    "context": "both",
+    "text": "El WOD parece imposible. Luego lo haces. Luego lo olvidas y piensas que era fácil.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_024",
+    "mode": "humor",
+    "context": "both",
+    "text": "Nadie llegó al box pensando que sería su hobby principal. Y aquí todos estamos.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_025",
+    "mode": "humor",
+    "context": "both",
+    "text": "Si el CrossFit fuera fácil, lo llamarían otra cosa. Algo así como cardio suave.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_026",
+    "mode": "humor",
+    "context": "both",
+    "text": "Hay dos tipos de personas: las que hacen CrossFit y las que no entienden.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_027",
+    "mode": "humor",
+    "context": "both",
+    "text": "Tu cuerpo en el box es un proyecto en obras. Las obras nunca se terminan.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_028",
+    "mode": "humor",
+    "context": "both",
+    "text": "El gym convencional se aburre. El box te dice que te queden cinco reps más.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_029",
+    "mode": "humor",
+    "context": "both",
+    "text": "Cada vez que ves un WOD con pistols sabes que mañana vas a andar gracioso.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_humor_both_030",
+    "mode": "humor",
+    "context": "both",
+    "text": "Tu relación con el box es complicada pero duradera. Como todas las buenas.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_militar_pre_011",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No vine a calentar. Vine a rendir al máximo desde el primer segundo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_012",
+    "mode": "militar",
+    "context": "pre",
+    "text": "La comodidad quedó en casa. Aquí solo entra la disciplina.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_013",
+    "mode": "militar",
+    "context": "pre",
+    "text": "El mejor momento para empezar era ayer. El segundo mejor es ahora.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_014",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Entra con cara de guerra. El box lo merece.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_015",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Hoy te exijo más que ayer porque hoy puedes más que ayer.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_016",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Lo duro no espera. Tú tampoco deberías.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_017",
+    "mode": "militar",
+    "context": "pre",
+    "text": "¿Listo? No importa. Empieza igualmente.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_018",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Cada día que apareces sin ganas y entrenas igual, eres más fuerte.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_019",
+    "mode": "militar",
+    "context": "pre",
+    "text": "El WOD no negocia. Tú tampoco lo hagas con él.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_020",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Carga la barra con lo que tengas. No con lo que te apetezca.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_021",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Aquí no hay espectadores. Solo atletas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_022",
+    "mode": "militar",
+    "context": "pre",
+    "text": "El dolor de hoy es el músculo de la semana que viene. Págatelo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_023",
+    "mode": "militar",
+    "context": "pre",
+    "text": "No vengas a probar. Ven a dominar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_024",
+    "mode": "militar",
+    "context": "pre",
+    "text": "El reloj ya está listo. ¿Lo estás tú?",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_025",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Hoy te entrenas para el momento en que la vida te exija todo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_026",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Sin calentar no se entra al campo. Sin comprometerse tampoco.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_027",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Pon tu mejor barra. Hoy no es día de compromisos a medias.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_028",
+    "mode": "militar",
+    "context": "pre",
+    "text": "La disciplina no es inspiración. Es presentarse igual cuando no tienes ganas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_029",
+    "mode": "militar",
+    "context": "pre",
+    "text": "El que se prepara poco, falla mucho. Prepárate bien.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_pre_030",
+    "mode": "militar",
+    "context": "pre",
+    "text": "Hoy no hay excusa que justifique menos del cien por cien.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_militar_during_011",
+    "mode": "militar",
+    "context": "during",
+    "text": "Baja más. Sube más. Nada de medias tintas.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_012",
+    "mode": "militar",
+    "context": "during",
+    "text": "El cansancio es una opinión. El rep es un hecho. Haz el hecho.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_013",
+    "mode": "militar",
+    "context": "during",
+    "text": "Tienes más dentro. Lo sabes. úsalo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_014",
+    "mode": "militar",
+    "context": "during",
+    "text": "Los que terminan son los que no se permiten parar.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_015",
+    "mode": "militar",
+    "context": "during",
+    "text": "Cuando el cuerpo diga basta, la mente dice uno más.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_016",
+    "mode": "militar",
+    "context": "during",
+    "text": "No hay posición cómoda bajo una barra pesada. Levántala igual.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_017",
+    "mode": "militar",
+    "context": "during",
+    "text": "La velocidad no importa cuando falta la forma. La forma siempre importa.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_018",
+    "mode": "militar",
+    "context": "during",
+    "text": "Cada rep en llamas es deuda pagada con tu futuro.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_019",
+    "mode": "militar",
+    "context": "during",
+    "text": "Muévete con intención. Cada rep cuenta doble si lo decides.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_020",
+    "mode": "militar",
+    "context": "during",
+    "text": "No hay nadie que pueda hacer este rep por ti. Solo tú.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_021",
+    "mode": "militar",
+    "context": "during",
+    "text": "Respira. Muévete. No pares. En ese orden.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_022",
+    "mode": "militar",
+    "context": "during",
+    "text": "El suelo no es tu sitio. Levántate y termina.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_023",
+    "mode": "militar",
+    "context": "during",
+    "text": "El último round se gana con lo que queda, no con lo que sobra.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_024",
+    "mode": "militar",
+    "context": "during",
+    "text": "Duele porque vale. Si no doliera, no serviría.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_025",
+    "mode": "militar",
+    "context": "during",
+    "text": "Quedan reps. No vales excusas. Sigue.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_026",
+    "mode": "militar",
+    "context": "during",
+    "text": "El atleta que quieres ser no para a medio WOD.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_027",
+    "mode": "militar",
+    "context": "during",
+    "text": "La diferencia entre bueno y grande es no rendirse cuando duele.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_028",
+    "mode": "militar",
+    "context": "during",
+    "text": "Termina limpio. Cada rep hasta el final cuenta.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_029",
+    "mode": "militar",
+    "context": "during",
+    "text": "Aquí no se negocia con el esfuerzo. Se da todo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_during_030",
+    "mode": "militar",
+    "context": "during",
+    "text": "El reloj para. Tú no antes.",
+    "enabled": true
+  },
+
+  {
+    "id": "crossfit_militar_both_011",
+    "mode": "militar",
+    "context": "both",
+    "text": "Los que no entrenan hoy son los que mañana admiran a los que sí.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_012",
+    "mode": "militar",
+    "context": "both",
+    "text": "No te conformes con terminar. Termina bien.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_013",
+    "mode": "militar",
+    "context": "both",
+    "text": "El box no da descuentos por esfuerzo a medias.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_014",
+    "mode": "militar",
+    "context": "both",
+    "text": "Eres tan fuerte como tu peor día. Mejora ese día.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_015",
+    "mode": "militar",
+    "context": "both",
+    "text": "Cada kilo en la barra es una deuda con tu potencial. Págala.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_016",
+    "mode": "militar",
+    "context": "both",
+    "text": "La disciplina que tienes en el box te sigue fuera de él.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_017",
+    "mode": "militar",
+    "context": "both",
+    "text": "No hay atajos en CrossFit. Solo trabajo acumulado.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_018",
+    "mode": "militar",
+    "context": "both",
+    "text": "El verdadero RX es dar el cien por cien sea cual sea el peso.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_019",
+    "mode": "militar",
+    "context": "both",
+    "text": "Sé el atleta que le da vergüenza no aparecer.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_020",
+    "mode": "militar",
+    "context": "both",
+    "text": "Los músculos se construyen. El carácter también. Aquí van los dos.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_021",
+    "mode": "militar",
+    "context": "both",
+    "text": "Las excusas suenan bien. Los resultados se ven. Prioriza lo que se ve.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_022",
+    "mode": "militar",
+    "context": "both",
+    "text": "Nadie consiguió nada extraordinario siendo ordinario en el esfuerzo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_023",
+    "mode": "militar",
+    "context": "both",
+    "text": "El que trabaja sin quejarse llega más lejos que el que trabaja con prisa.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_024",
+    "mode": "militar",
+    "context": "both",
+    "text": "La constancia feroz vence al talento descuidado. Sé fiero.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_025",
+    "mode": "militar",
+    "context": "both",
+    "text": "Construye hoy el cuerpo que necesitas para la vida que quieres.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_026",
+    "mode": "militar",
+    "context": "both",
+    "text": "El box no te pide que seas perfecto. Te exige que lo des todo.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_027",
+    "mode": "militar",
+    "context": "both",
+    "text": "Un atleta serio no elige los WODs que le gustan. Hace todos.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_028",
+    "mode": "militar",
+    "context": "both",
+    "text": "Si no te retas, te oxidas. Rétate cada sesión.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_029",
+    "mode": "militar",
+    "context": "both",
+    "text": "Las medallas no se regalan. En el box tampoco.",
+    "enabled": true
+  },
+  {
+    "id": "crossfit_militar_both_030",
+    "mode": "militar",
+    "context": "both",
+    "text": "Sé la razón por la que el compañero no se rinde. Eso también te hace más fuerte.",
+    "enabled": true
+  }
+]

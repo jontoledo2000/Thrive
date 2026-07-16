@@ -1,0 +1,25 @@
+{
+  "onboarding": {},
+  "home": {
+    "streak_good_morning": "Guten Morgen",
+    "streak_good_afternoon": "Guten Tag",
+    "streak_good_evening": "Guten Abend",
+    "streak_subtitle": "Noch ein Tag geschafft. Weiter so!",
+    "streak_continue": "Weiter"
+  },
+  "settings": {},
+  "modes": {},
+  "calendar": {},
+  "saved": {},
+  "my_quotes": {},
+  "premium": {
+    "locked_sport": "Diese Sportart ist exklusiv für Thrive Premium.",
+    "locked_mode": "Dieser Modus ist exklusiv für Thrive Premium.",
+    "locked_theme": "Das Ändern des Designs ist exklusiv für Thrive Premium.",
+    "locked_icon": "Alternative App-Icons sind exklusiv für Thrive Premium.",
+    "locked_reminders": "Im kostenlosen Plan ist nur 1 Erinnerung möglich.",
+    "locked_saved": "Du hast das Limit von 10 gespeicherten Zitaten erreicht.",
+    "cta": "Premium ansehen",
+    "dismiss": "Nicht jetzt"
+  }
+}
