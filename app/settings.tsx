@@ -434,7 +434,10 @@ export default function Settings() {
     {
       icon: "apps-outline" as const,
       labelKey: "settings.app_icon",
-      badge: true,
+      onPress: () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+        router.push(isPremium ? "/icon-selector" : "/paywall");
+      },
     },
     {
       icon: "notifications-outline" as const,
@@ -444,7 +447,10 @@ export default function Settings() {
     {
       icon: "grid-outline" as const,
       labelKey: "profile.widgets",
-      badge: true,
+      onPress: () => {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+        router.push("/widget-info");
+      },
     },
   ];
 

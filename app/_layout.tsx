@@ -43,6 +43,7 @@ export default function RootLayout() {
           <Stack.Screen name="reminders" />
           <Stack.Screen name="feedback" />
           <Stack.Screen name="icon-selector" />
+          <Stack.Screen name="widget-info" />
           <Stack.Screen
             name="paywall"
             options={{ presentation: "modal", headerShown: false }}

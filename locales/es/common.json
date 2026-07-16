@@ -236,6 +236,12 @@
     "languages": {
       "es": "Español",
       "en": "English"
+    },
+    "widget_info": {
+      "title": "Widgets",
+      "subtitle": "Añade Thrive a tu pantalla de inicio",
+      "body": "Los widgets de Thrive están en camino. Cuando estén disponibles, podrás añadir tu frase del día y tu racha directamente a la pantalla de inicio o bloqueo de tu iPhone.",
+      "cta": "Entendido"
     }
   },
   "modes": {

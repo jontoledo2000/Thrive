@@ -236,6 +236,12 @@
     "languages": {
       "es": "Español",
       "en": "English"
+    },
+    "widget_info": {
+      "title": "Widgets",
+      "subtitle": "Add Thrive to your home screen",
+      "body": "Thrive widgets are on their way. Once available, you'll be able to add your quote of the day and streak straight to your iPhone's home or lock screen.",
+      "cta": "Got it"
     }
   },
   "modes": {
