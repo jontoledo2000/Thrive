@@ -1,5 +1,5 @@
 import { ScreenHeader } from "@/components/ScreenHeader";
-import i18n, { t } from "@/src/i18n";
+import { t } from "@/src/i18n";
 import { useTheme } from "@/src/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -10,11 +10,6 @@ const STEP_KEYS = ["step_1", "step_2", "step_3", "step_4", "step_5"] as const;
 
 export default function WidgetInfo() {
   const { theme } = useTheme();
-
-  console.log("i18n locale:", i18n.locale);
-  console.log("widget_info keys:", JSON.stringify(i18n.translations));
-  console.log("t(widget_info.heading):", t("settings.widget_info.heading"));
-  console.log("t(widget_info.step_1):", t("settings.widget_info.step_1"));
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
