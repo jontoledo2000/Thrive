@@ -1,5 +1,5 @@
 import { ScreenHeader } from "@/components/ScreenHeader";
-import { t } from "@/src/i18n";
+import i18n, { t } from "@/src/i18n";
 import { useTheme } from "@/src/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -11,10 +11,15 @@ const STEP_KEYS = ["step_1", "step_2", "step_3", "step_4", "step_5"] as const;
 export default function WidgetInfo() {
   const { theme } = useTheme();
 
+  console.log("i18n locale:", i18n.locale);
+  console.log("widget_info keys:", JSON.stringify(i18n.translations));
+  console.log("t(widget_info.heading):", t("settings.widget_info.heading"));
+  console.log("t(widget_info.step_1):", t("settings.widget_info.step_1"));
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
       <ScreenHeader
-        title={t("widget_info.title") as string}
+        title={t("settings.widget_info.title") as string}
         onBack={() => router.back()}
       />
 
@@ -27,10 +32,10 @@ export default function WidgetInfo() {
         </View>
 
         <Text style={[styles.heading, { color: theme.text }]}>
-          {t("widget_info.heading") as string}
+          {t("settings.widget_info.heading") as string}
         </Text>
         <Text style={[styles.subheading, { color: theme.textMuted }]}>
-          {t("widget_info.subheading") as string}
+          {t("settings.widget_info.subheading") as string}
         </Text>
 
         <View style={styles.steps}>
@@ -40,7 +45,7 @@ export default function WidgetInfo() {
                 <Text style={styles.stepNumberText}>{i + 1}</Text>
               </View>
               <Text style={[styles.stepText, { color: theme.text }]}>
-                {t(`widget_info.${key}`) as string}
+                {t(`settings.widget_info.${key}`) as string}
               </Text>
             </View>
           ))}
@@ -49,7 +54,7 @@ export default function WidgetInfo() {
         <View style={[styles.noteCard, { backgroundColor: theme.backgroundCard }]}>
           <Ionicons name="information-circle-outline" size={18} color="#D4521C" />
           <Text style={[styles.noteText, { color: theme.textMuted }]}>
-            {t("widget_info.note") as string}
+            {t("settings.widget_info.note") as string}
           </Text>
         </View>
       </ScrollView>
