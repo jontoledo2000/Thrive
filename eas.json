@@ -12,7 +12,8 @@
       "distribution": "internal"
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "distribution": "store"
     }
   },
   "submit": {
@@ -20,7 +21,10 @@
       "ios": {
         "appleId": "thrivefitness.app@gmail.com",
         "ascAppId": "6761429619",
-        "appleTeamId": "N6NYR8QHUG"
+        "appleTeamId": "N6NYR8QHUG",
+        "ascApiKeyId": "$ASC_API_KEY_ID",
+        "ascApiKeyIssuerId": "$ASC_API_ISSUER_ID",
+        "ascApiKeyPath": "/tmp/AuthKey.p8"
       }
     }
   }
